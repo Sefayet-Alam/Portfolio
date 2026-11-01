@@ -390,12 +390,22 @@
   "experience": {
     "work": [
       {
+        "logo": "/logos/frontier-semiconductor.png",
+        "title": "Software Engineer",
+        "org": "Frontier Semiconductor Bangladesh (FSM) · Dhaka",
+        "date": "Nov 2026 – Present",
+        "bullets": [
+          "Joined Frontier Semiconductor Bangladesh as a full-time Software Engineer",
+          "Building software for a semiconductor engineering company growing its engineering team in Bangladesh"
+        ]
+      },
+      {
         "logo": "/logos/SRBD.png",
         "title": "Software Engineering Intern",
         "org": "Samsung R&D Institute Bangladesh (SRBD) · Dhaka",
-        "date": "Oct 2026 – Present",
+        "date": "Oct 2026",
         "bullets": [
-          "Working on SmartThings, Samsung's IoT / smart-home platform, contributing to development, testing and debugging alongside senior engineers",
+          "Worked on SmartThings, Samsung's IoT / smart-home platform, contributing to development, testing and debugging alongside senior engineers",
           "Learned GDScript and the Godot Engine during the internship and applied them to assigned development work"
         ]
       },
