@@ -106,9 +106,11 @@ Research (`highlights.publications`) renders as cards in the Achievements sectio
 and on `/publication`. Optional per-entry fields: `status` (badge, e.g. "Submitted"),
 `kind` (kicker, e.g. "Conference paper · Multimodal AI") and `media`
 (`{src, label, caption, tag, credit?, creditUrl?}`; defaults to the word2vec plot).
-Never present a submission as accepted/published until it is — e.g. MAGE-SBF is
-**submitted to ICCIT 2026** (29th ICCIT, IEEE Bangladesh Section, 18–20 Dec 2026,
-Cox's Bazar), under review. Its figure is `public/research/mage-sbf-pipeline.jpg`.
+Never present a submission as accepted/published until it is. MAGE-SBF is
+**accepted at ICCIT 2026** (29th ICCIT, IEEE Bangladesh Section, 18–20 Dec 2026,
+Cox's Bazar), confirmed by the owner in Nov 2026. Do not call it "published" or
+add an IEEE Xplore link until the proceedings are out. The IEEE Access manuscript
+is still under review. Its figure is `public/research/mage-sbf-pipeline.jpg`.
 
 Navbar labels (`src/components/layout/Header.tsx`, `nav` array) are deliberately
 formal: About, Experience, Education, Skills, Projects, Achievements, Certifications.

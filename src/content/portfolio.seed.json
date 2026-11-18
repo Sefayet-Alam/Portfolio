@@ -2,7 +2,7 @@
   "profile": {
     "name": "Khandoker Sefayet Alam",
     "title": "AI/ML Engineer • NLP Researcher • Full-Stack Developer",
-    "tagline": "3 active AI research projects (NLP + multimodal) • 2× ICPC Dhaka Regionalist • B.Sc. in CSE",
+    "tagline": "ICCIT 2026 paper accepted • 2 active NLP research projects • 2× ICPC Dhaka Regionalist • B.Sc. in CSE",
     "location": "🇧🇩 Rajshahi, Bangladesh",
     "email": "sefayetalam14@gmail.com",
     "images": {
@@ -207,15 +207,15 @@
       {
         "logo": "/logos/IEEE.png",
         "title": "MAGE-SBF: Leakage-Audited Similarity-Boosted Fusion for Out-of-Context Image-Caption Detection",
-        "org": "Submitted to ICCIT 2026 — 29th International Conference on Computer and Information Technology (IEEE Bangladesh Section)",
-        "date": "Under review · 2026",
-        "status": "Submitted",
+        "org": "ICCIT 2026 — 29th International Conference on Computer and Information Technology (IEEE Bangladesh Section)",
+        "date": "Accepted · Dec 2026",
+        "status": "Accepted",
         "kind": "Conference paper · Multimodal AI",
         "bullets": [
           "Fully offline, leakage-audited system that flags real images paired with misleading captions — no web retrieval or API calls",
           "88 dense geometric similarity features from CLIP ViT-L/14 embeddings, fused by a stacked tabular ensemble (Logistic Regression, HistGBDT, ExtraTrees, Random Forest, MLP)",
           "AUROC 87.43% on NewsCLIPpings and 84.21% on MMFakeBench after auditing out leaked forgery-label metadata",
-          "Submission is under review—not presented as accepted or published"
+          "To be presented at ICCIT 2026, 18–20 Dec 2026, Cox's Bazar"
         ],
         "media": {
           "src": "/research/mage-sbf-pipeline.jpg",
@@ -392,11 +392,12 @@
       {
         "logo": "/logos/frontier-semiconductor.png",
         "title": "Software Engineer",
-        "org": "Frontier Semiconductor Bangladesh (FSM) · Dhaka",
+        "org": "Frontier Semiconductor Bangladesh (FSMB) · Dhaka",
         "date": "Nov 2026 – Present",
         "bullets": [
-          "Joined Frontier Semiconductor Bangladesh as a full-time Software Engineer",
-          "Building software for a semiconductor engineering company growing its engineering team in Bangladesh"
+          "Picked up the MFC (C++) framework to work on FSMB's Windows desktop software",
+          "Built a data analyzer application",
+          "Added a roughness-measurement probe to the existing main software"
         ]
       },
       {

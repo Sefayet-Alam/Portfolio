@@ -194,9 +194,9 @@ export function Publications({
             Active NLP work, without inflated claims.
           </h1>
           <p className="mt-5 max-w-2xl text-sm leading-7 text-muted md:text-base">
-            Two manuscripts are in motion. Submission targets are shown
-            transparently; neither project is presented as accepted or
-            published.
+            MAGE-SBF is accepted at ICCIT 2026. The NLP manuscripts are
+            still under review or in progress, and each status is shown
+            as it stands.
           </p>
         </div>
         <a
