@@ -1,16 +1,16 @@
 # Graph Report - sefayet-portfolio  (2026-12-05)
 
 ## Corpus Check
-- 83 files · ~1,491,708 words
+- 84 files · ~1,493,793 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 509 nodes · 801 edges · 28 communities (24 shown, 4 thin omitted)
+- 524 nodes · 822 edges · 34 communities (30 shown, 4 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `4ac59500`
+- Built from commit: `087b3287`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -39,6 +39,12 @@
 - [[_COMMUNITY_Community 21|Community 21]]
 - [[_COMMUNITY_Community 22|Community 22]]
 - [[_COMMUNITY_Community 24|Community 24]]
+- [[_COMMUNITY_Community 28|Community 28]]
+- [[_COMMUNITY_Community 29|Community 29]]
+- [[_COMMUNITY_Community 30|Community 30]]
+- [[_COMMUNITY_Community 31|Community 31]]
+- [[_COMMUNITY_Community 33|Community 33]]
+- [[_COMMUNITY_Community 34|Community 34]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `useOS()` - 21 edges
@@ -53,8 +59,6 @@
 10. `Portfolio Frontend + Fun Site Redesign — Design` - 11 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Media()` --calls--> `youtubeThumb()`  [EXTRACTED]
-  src/components/sections/Work.tsx → src/lib/content.ts
 - `Finder()` --calls--> `useOS()`  [EXTRACTED]
   src/components/os/apps/Finder.tsx → src/components/os/OSContext.tsx
 - `About()` --calls--> `useOS()`  [EXTRACTED]
@@ -63,24 +67,26 @@
   src/components/os/apps/Misc.tsx → src/components/os/OSContext.tsx
 - `Terminal()` --calls--> `useOS()`  [EXTRACTED]
   src/components/os/apps/Terminal.tsx → src/components/os/OSContext.tsx
+- `Shell()` --calls--> `useOS()`  [EXTRACTED]
+  src/components/os/SefOS.tsx → src/components/os/OSContext.tsx
 
 ## Import Cycles
 - 1-file cycle: `src/lib/ai/groq.ts -> src/lib/ai/groq.ts`
 - 1-file cycle: `src/lib/motion/lenis.ts -> src/lib/motion/lenis.ts`
 
-## Communities (28 total, 4 thin omitted)
+## Communities (34 total, 4 thin omitted)
 
 ### Community 0 - "Community 0"
-Cohesion: 0.05
-Nodes (57): metadata, Footer(), socials, BaseProps, Line(), Reveal(), Rise(), ScaleIn() (+49 more)
+Cohesion: 0.21
+Nodes (10): Achievements(), rankLabel(), Award, awards, CpProfile, cpProfiles, data, LinkItem (+2 more)
 
 ### Community 1 - "Community 1"
 Cohesion: 0.06
-Nodes (43): AppContent(), FAVOURITES, Finder(), About(), Browser(), Resume(), Settings(), VideoPlayer() (+35 more)
+Nodes (45): FAVOURITES, Finder(), About(), Browser(), Resume(), Settings(), VideoPlayer(), Photos() (+37 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.08
-Nodes (38): metadata, BootScreen(), Desktop(), Pos, Dock(), APP_TILES, AppTile(), DOC_TAGS (+30 more)
+Nodes (39): metadata, AppContent(), BootScreen(), Desktop(), Pos, Dock(), APP_TILES, AppTile() (+31 more)
 
 ### Community 3 - "Community 3"
 Cohesion: 0.06
@@ -147,11 +153,35 @@ Cohesion: 0.29
 Nodes (6): Files, Higgsfield AI — media generation, Notes, Setup, Use from server code (recommended), Use via the API route
 
 ### Community 19 - "Community 19"
-Cohesion: 0.33
-Nodes (5): buildGraph(), Commit, CommitGraph(), Edge, rng()
+Cohesion: 0.23
+Nodes (7): metadata, ResearchField(), Footer(), socials, Publications(), Profile, publications
+
+### Community 28 - "Community 28"
+Cohesion: 0.22
+Nodes (5): ICONS, ROWS, Toolbox(), Work(), skills
+
+### Community 29 - "Community 29"
+Cohesion: 0.19
+Nodes (11): Reveal(), Certificates(), PaperCard(), Research(), statusLabel(), statusTone(), SectionHead(), SectionHeadProps (+3 more)
+
+### Community 30 - "Community 30"
+Cohesion: 0.31
+Nodes (7): BaseProps, Line(), Rise(), ScaleIn(), ScrubText(), useGsap(), About()
+
+### Community 31 - "Community 31"
+Cohesion: 0.16
+Nodes (14): buildWorld(), CAPTION, drawMotif(), Edge, frac(), KINDS, Motif, MotifKind (+6 more)
+
+### Community 33 - "Community 33"
+Cohesion: 0.16
+Nodes (6): Hero(), LINES, NAME_SPARKLES, Sparkles(), SparkleSpec, boldSegments()
+
+### Community 34 - "Community 34"
+Cohesion: 0.23
+Nodes (12): Education(), gradeOf(), StudyCard(), CaseCard(), Experience(), initials(), Logo(), Entry (+4 more)
 
 ## Knowledge Gaps
-- **242 isolated node(s):** `eslintConfig`, `nextConfig`, `name`, `version`, `private` (+237 more)
+- **250 isolated node(s):** `eslintConfig`, `nextConfig`, `name`, `version`, `private` (+245 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **4 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
@@ -162,13 +192,13 @@ _Questions this graph is uniquely positioned to answer:_
   _High betweenness centrality (0.060) - this node is a cross-community bridge._
 - **Why does `lenis` connect `Community 5` to `Community 3`?**
   _High betweenness centrality (0.059) - this node is a cross-community bridge._
-- **Why does `Profile` connect `Community 0` to `Community 1`?**
-  _High betweenness centrality (0.020) - this node is a cross-community bridge._
+- **Why does `Profile` connect `Community 19` to `Community 0`, `Community 1`, `Community 33`, `Community 28`, `Community 30`?**
+  _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **What connects `eslintConfig`, `nextConfig`, `name` to the rest of the system?**
-  _242 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `Community 0` be split into smaller, more focused modules?**
-  _Cohesion score 0.05185779203421545 - nodes in this community are weakly interconnected._
+  _250 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.06352087114337568 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.061016949152542375 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.07764876632801161 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.07547169811320754 - nodes in this community are weakly interconnected._
+- **Should `Community 3` be split into smaller, more focused modules?**
+  _Cohesion score 0.06060606060606061 - nodes in this community are weakly interconnected._

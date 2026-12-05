@@ -570,7 +570,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_page",
-      "community": 0,
+      "community": 28,
       "norm_label": "page.tsx"
     },
     {
@@ -580,7 +580,7 @@
       "source_location": "L15",
       "_origin": "ast",
       "id": "src_app_page_container",
-      "community": 0,
+      "community": 28,
       "norm_label": "container()"
     },
     {
@@ -590,7 +590,7 @@
       "source_location": "L24",
       "_origin": "ast",
       "id": "src_app_page_homepage",
-      "community": 0,
+      "community": 28,
       "norm_label": "homepage()"
     },
     {
@@ -620,7 +620,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_app_publication_page",
-      "community": 0,
+      "community": 19,
       "norm_label": "page.tsx"
     },
     {
@@ -630,7 +630,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_app_publication_page_metadata",
-      "community": 0,
+      "community": 19,
       "norm_label": "metadata"
     },
     {
@@ -640,78 +640,178 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_app_publication_page_publicationspage",
-      "community": 0,
+      "community": 19,
       "norm_label": "publicationspage()"
     },
     {
-      "label": "CommitGraph.tsx",
+      "label": "ResearchField.tsx",
       "file_type": "code",
-      "source_file": "src/components/background/CommitGraph.tsx",
+      "source_file": "src/components/background/ResearchField.tsx",
       "source_location": "L1",
       "_origin": "ast",
-      "id": "src_components_background_commitgraph",
-      "community": 19,
-      "norm_label": "commitgraph.tsx"
+      "id": "src_components_background_researchfield",
+      "community": 31,
+      "norm_label": "researchfield.tsx"
     },
     {
-      "label": "Commit",
+      "label": "RGB",
       "file_type": "code",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L15",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L22",
       "_origin": "ast",
-      "id": "src_components_background_commitgraph_commit",
-      "community": 19,
-      "norm_label": "commit"
+      "id": "src_components_background_researchfield_rgb",
+      "community": 31,
+      "norm_label": "rgb"
+    },
+    {
+      "label": "Node",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L23",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_node",
+      "community": 31,
+      "norm_label": "node"
     },
     {
       "label": "Edge",
       "file_type": "code",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L16",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L24",
       "_origin": "ast",
-      "id": "src_components_background_commitgraph_edge",
-      "community": 19,
+      "id": "src_components_background_researchfield_edge",
+      "community": 31,
       "norm_label": "edge"
+    },
+    {
+      "label": "MotifKind",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L25",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_motifkind",
+      "community": 31,
+      "norm_label": "motifkind"
+    },
+    {
+      "label": "Motif",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_motif",
+      "community": 31,
+      "norm_label": "motif"
+    },
+    {
+      "label": "KINDS",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L32",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_kinds",
+      "community": 31,
+      "norm_label": "kinds"
+    },
+    {
+      "label": "CAPTION",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L33",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_caption",
+      "community": 31,
+      "norm_label": "caption"
     },
     {
       "label": "rng()",
       "file_type": "code",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L20",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L41",
       "_origin": "ast",
-      "id": "src_components_background_commitgraph_rng",
-      "community": 19,
+      "id": "src_components_background_researchfield_rng",
+      "community": 31,
       "norm_label": "rng()"
     },
     {
       "label": "parseColor()",
       "file_type": "code",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L28",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L49",
       "_origin": "ast",
-      "id": "src_components_background_commitgraph_parsecolor",
-      "community": 19,
+      "id": "src_components_background_researchfield_parsecolor",
+      "community": 31,
       "norm_label": "parsecolor()"
     },
     {
-      "label": "buildGraph()",
+      "label": "rgba()",
       "file_type": "code",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L41",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L61",
       "_origin": "ast",
-      "id": "src_components_background_commitgraph_buildgraph",
-      "community": 19,
-      "norm_label": "buildgraph()"
+      "id": "src_components_background_researchfield_rgba",
+      "community": 31,
+      "norm_label": "rgba()"
     },
     {
-      "label": "CommitGraph()",
+      "label": "frac()",
       "file_type": "code",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L85",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L62",
       "_origin": "ast",
-      "id": "src_components_background_commitgraph_commitgraph",
+      "id": "src_components_background_researchfield_frac",
+      "community": 31,
+      "norm_label": "frac()"
+    },
+    {
+      "label": "star()",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L65",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_star",
+      "community": 31,
+      "norm_label": "star()"
+    },
+    {
+      "label": "buildWorld()",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L76",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_buildworld",
+      "community": 31,
+      "norm_label": "buildworld()"
+    },
+    {
+      "label": "Palette",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L145",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_palette",
+      "community": 31,
+      "norm_label": "palette"
+    },
+    {
+      "label": "drawMotif()",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L147",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_drawmotif",
+      "community": 31,
+      "norm_label": "drawmotif()"
+    },
+    {
+      "label": "ResearchField()",
+      "file_type": "code",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L347",
+      "_origin": "ast",
+      "id": "src_components_background_researchfield_researchfield",
       "community": 19,
-      "norm_label": "commitgraph()"
+      "norm_label": "researchfield()"
     },
     {
       "label": "Footer.tsx",
@@ -720,7 +820,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_layout_footer",
-      "community": 0,
+      "community": 19,
       "norm_label": "footer.tsx"
     },
     {
@@ -730,7 +830,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_layout_footer_socials",
-      "community": 0,
+      "community": 19,
       "norm_label": "socials"
     },
     {
@@ -740,7 +840,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_layout_footer_footer",
-      "community": 0,
+      "community": 19,
       "norm_label": "footer()"
     },
     {
@@ -830,7 +930,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_motion_primitives",
-      "community": 0,
+      "community": 30,
       "norm_label": "primitives.tsx"
     },
     {
@@ -840,7 +940,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_components_motion_primitives_reducedmotion",
-      "community": 0,
+      "community": 30,
       "norm_label": "reducedmotion()"
     },
     {
@@ -850,7 +950,7 @@
       "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_motion_primitives_usegsap",
-      "community": 0,
+      "community": 30,
       "norm_label": "usegsap()"
     },
     {
@@ -860,7 +960,7 @@
       "source_location": "L33",
       "_origin": "ast",
       "id": "src_components_motion_primitives_baseprops",
-      "community": 0,
+      "community": 30,
       "norm_label": "baseprops"
     },
     {
@@ -870,7 +970,7 @@
       "source_location": "L43",
       "_origin": "ast",
       "id": "src_components_motion_primitives_reveal",
-      "community": 0,
+      "community": 29,
       "norm_label": "reveal()"
     },
     {
@@ -880,7 +980,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "src_components_motion_primitives_rise",
-      "community": 0,
+      "community": 30,
       "norm_label": "rise()"
     },
     {
@@ -890,7 +990,7 @@
       "source_location": "L102",
       "_origin": "ast",
       "id": "src_components_motion_primitives_line",
-      "community": 0,
+      "community": 30,
       "norm_label": "line()"
     },
     {
@@ -900,7 +1000,7 @@
       "source_location": "L114",
       "_origin": "ast",
       "id": "src_components_motion_primitives_scrubtext",
-      "community": 0,
+      "community": 30,
       "norm_label": "scrubtext()"
     },
     {
@@ -910,7 +1010,7 @@
       "source_location": "L150",
       "_origin": "ast",
       "id": "src_components_motion_primitives_scalein",
-      "community": 0,
+      "community": 30,
       "norm_label": "scalein()"
     },
     {
@@ -930,7 +1030,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_os_appcontent_appcontent",
-      "community": 1,
+      "community": 2,
       "norm_label": "appcontent()"
     },
     {
@@ -1550,7 +1650,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_about",
-      "community": 0,
+      "community": 30,
       "norm_label": "about.tsx"
     },
     {
@@ -1560,7 +1660,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_sections_about_about",
-      "community": 0,
+      "community": 30,
       "norm_label": "about()"
     },
     {
@@ -1577,7 +1677,7 @@
       "label": "rankLabel()",
       "file_type": "code",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_sections_achievements_ranklabel",
       "community": 0,
@@ -1587,7 +1687,7 @@
       "label": "fieldLabel()",
       "file_type": "code",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "_origin": "ast",
       "id": "src_components_sections_achievements_fieldlabel",
       "community": 0,
@@ -1597,7 +1697,7 @@
       "label": "CategoryTag()",
       "file_type": "code",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "src_components_sections_achievements_categorytag",
       "community": 0,
@@ -1607,7 +1707,7 @@
       "label": "Achievements()",
       "file_type": "code",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "_origin": "ast",
       "id": "src_components_sections_achievements_achievements",
       "community": 0,
@@ -1620,7 +1720,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_certificates",
-      "community": 0,
+      "community": 29,
       "norm_label": "certificates.tsx"
     },
     {
@@ -1630,7 +1730,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_components_sections_certificates_certificates",
-      "community": 0,
+      "community": 29,
       "norm_label": "certificates()"
     },
     {
@@ -1640,7 +1740,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_education",
-      "community": 0,
+      "community": 34,
       "norm_label": "education.tsx"
     },
     {
@@ -1650,7 +1750,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_components_sections_education_gradeof",
-      "community": 0,
+      "community": 34,
       "norm_label": "gradeof()"
     },
     {
@@ -1660,17 +1760,17 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_sections_education_studycard",
-      "community": 0,
+      "community": 34,
       "norm_label": "studycard()"
     },
     {
       "label": "Education()",
       "file_type": "code",
       "source_file": "src/components/sections/Education.tsx",
-      "source_location": "L51",
+      "source_location": "L49",
       "_origin": "ast",
       "id": "src_components_sections_education_education",
-      "community": 0,
+      "community": 34,
       "norm_label": "education()"
     },
     {
@@ -1680,7 +1780,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_experience",
-      "community": 0,
+      "community": 34,
       "norm_label": "experience.tsx"
     },
     {
@@ -1690,7 +1790,7 @@
       "source_location": "L10",
       "_origin": "ast",
       "id": "src_components_sections_experience_initials",
-      "community": 0,
+      "community": 34,
       "norm_label": "initials()"
     },
     {
@@ -1700,7 +1800,7 @@
       "source_location": "L21",
       "_origin": "ast",
       "id": "src_components_sections_experience_logo",
-      "community": 0,
+      "community": 34,
       "norm_label": "logo()"
     },
     {
@@ -1710,7 +1810,7 @@
       "source_location": "L38",
       "_origin": "ast",
       "id": "src_components_sections_experience_casecard",
-      "community": 0,
+      "community": 34,
       "norm_label": "casecard()"
     },
     {
@@ -1720,7 +1820,7 @@
       "source_location": "L75",
       "_origin": "ast",
       "id": "src_components_sections_experience_experience",
-      "community": 0,
+      "community": 34,
       "norm_label": "experience()"
     },
     {
@@ -1730,77 +1830,87 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_hero",
-      "community": 0,
+      "community": 33,
       "norm_label": "hero.tsx"
+    },
+    {
+      "label": "NAME_SPARKLES",
+      "file_type": "code",
+      "source_file": "src/components/sections/Hero.tsx",
+      "source_location": "L7",
+      "_origin": "ast",
+      "id": "src_components_sections_hero_name_sparkles",
+      "community": 33,
+      "norm_label": "name_sparkles"
     },
     {
       "label": "K()",
       "file_type": "code",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L7",
+      "source_location": "L16",
       "_origin": "ast",
       "id": "src_components_sections_hero_k",
-      "community": 0,
+      "community": 33,
       "norm_label": "k()"
     },
     {
       "label": "S()",
       "file_type": "code",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L8",
+      "source_location": "L17",
       "_origin": "ast",
       "id": "src_components_sections_hero_s",
-      "community": 0,
+      "community": 33,
       "norm_label": "s()"
     },
     {
       "label": "N()",
       "file_type": "code",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L9",
+      "source_location": "L18",
       "_origin": "ast",
       "id": "src_components_sections_hero_n",
-      "community": 0,
+      "community": 33,
       "norm_label": "n()"
     },
     {
       "label": "P()",
       "file_type": "code",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L10",
+      "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_sections_hero_p",
-      "community": 0,
+      "community": 33,
       "norm_label": "p()"
     },
     {
       "label": "C()",
       "file_type": "code",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L11",
+      "source_location": "L20",
       "_origin": "ast",
       "id": "src_components_sections_hero_c",
-      "community": 0,
+      "community": 33,
       "norm_label": "c()"
     },
     {
       "label": "LINES",
       "file_type": "code",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L13",
+      "source_location": "L22",
       "_origin": "ast",
       "id": "src_components_sections_hero_lines",
-      "community": 0,
+      "community": 33,
       "norm_label": "lines"
     },
     {
       "label": "Hero()",
       "file_type": "code",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L48",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "src_components_sections_hero_hero",
-      "community": 0,
+      "community": 33,
       "norm_label": "hero()"
     },
     {
@@ -1810,7 +1920,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_publications",
-      "community": 0,
+      "community": 19,
       "norm_label": "publications.tsx"
     },
     {
@@ -1820,7 +1930,7 @@
       "source_location": "L6",
       "_origin": "ast",
       "id": "src_components_sections_publications_tone",
-      "community": 0,
+      "community": 19,
       "norm_label": "tone()"
     },
     {
@@ -1830,7 +1940,7 @@
       "source_location": "L13",
       "_origin": "ast",
       "id": "src_components_sections_publications_publications",
-      "community": 0,
+      "community": 19,
       "norm_label": "publications()"
     },
     {
@@ -1840,7 +1950,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_research",
-      "community": 0,
+      "community": 29,
       "norm_label": "research.tsx"
     },
     {
@@ -1850,7 +1960,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_sections_research_statustone",
-      "community": 0,
+      "community": 29,
       "norm_label": "statustone()"
     },
     {
@@ -1860,7 +1970,7 @@
       "source_location": "L14",
       "_origin": "ast",
       "id": "src_components_sections_research_statuslabel",
-      "community": 0,
+      "community": 29,
       "norm_label": "statuslabel()"
     },
     {
@@ -1870,7 +1980,7 @@
       "source_location": "L19",
       "_origin": "ast",
       "id": "src_components_sections_research_papercard",
-      "community": 0,
+      "community": 29,
       "norm_label": "papercard()"
     },
     {
@@ -1880,7 +1990,7 @@
       "source_location": "L96",
       "_origin": "ast",
       "id": "src_components_sections_research_research",
-      "community": 0,
+      "community": 29,
       "norm_label": "research()"
     },
     {
@@ -1890,7 +2000,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_toolbox",
-      "community": 0,
+      "community": 28,
       "norm_label": "toolbox.tsx"
     },
     {
@@ -1900,7 +2010,7 @@
       "source_location": "L28",
       "_origin": "ast",
       "id": "src_components_sections_toolbox_rows",
-      "community": 0,
+      "community": 28,
       "norm_label": "rows"
     },
     {
@@ -1910,7 +2020,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_components_sections_toolbox_icons",
-      "community": 0,
+      "community": 28,
       "norm_label": "icons"
     },
     {
@@ -1920,7 +2030,7 @@
       "source_location": "L61",
       "_origin": "ast",
       "id": "src_components_sections_toolbox_chip",
-      "community": 0,
+      "community": 28,
       "norm_label": "chip()"
     },
     {
@@ -1930,7 +2040,7 @@
       "source_location": "L77",
       "_origin": "ast",
       "id": "src_components_sections_toolbox_toolbox",
-      "community": 0,
+      "community": 28,
       "norm_label": "toolbox()"
     },
     {
@@ -1940,7 +2050,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_sections_work",
-      "community": 0,
+      "community": 29,
       "norm_label": "work.tsx"
     },
     {
@@ -1950,7 +2060,7 @@
       "source_location": "L8",
       "_origin": "ast",
       "id": "src_components_sections_work_media",
-      "community": 0,
+      "community": 1,
       "norm_label": "media()"
     },
     {
@@ -1960,7 +2070,7 @@
       "source_location": "L37",
       "_origin": "ast",
       "id": "src_components_sections_work_row",
-      "community": 0,
+      "community": 29,
       "norm_label": "row()"
     },
     {
@@ -1970,7 +2080,7 @@
       "source_location": "L103",
       "_origin": "ast",
       "id": "src_components_sections_work_work",
-      "community": 0,
+      "community": 28,
       "norm_label": "work()"
     },
     {
@@ -2040,7 +2150,7 @@
       "source_location": "L1",
       "_origin": "ast",
       "id": "src_components_ui_sectionhead",
-      "community": 0,
+      "community": 29,
       "norm_label": "sectionhead.tsx"
     },
     {
@@ -2050,7 +2160,7 @@
       "source_location": "L3",
       "_origin": "ast",
       "id": "src_components_ui_sectionhead_sectionheadprops",
-      "community": 0,
+      "community": 29,
       "norm_label": "sectionheadprops"
     },
     {
@@ -2060,8 +2170,48 @@
       "source_location": "L11",
       "_origin": "ast",
       "id": "src_components_ui_sectionhead_sectionhead",
-      "community": 0,
+      "community": 29,
       "norm_label": "sectionhead()"
+    },
+    {
+      "label": "Sparkles.tsx",
+      "file_type": "code",
+      "source_file": "src/components/ui/Sparkles.tsx",
+      "source_location": "L1",
+      "_origin": "ast",
+      "id": "src_components_ui_sparkles",
+      "community": 33,
+      "norm_label": "sparkles.tsx"
+    },
+    {
+      "label": "SparkleSpec",
+      "file_type": "code",
+      "source_file": "src/components/ui/Sparkles.tsx",
+      "source_location": "L4",
+      "_origin": "ast",
+      "id": "src_components_ui_sparkles_sparklespec",
+      "community": 33,
+      "norm_label": "sparklespec"
+    },
+    {
+      "label": "Sparkle()",
+      "file_type": "code",
+      "source_file": "src/components/ui/Sparkles.tsx",
+      "source_location": "L6",
+      "_origin": "ast",
+      "id": "src_components_ui_sparkles_sparkle",
+      "community": 33,
+      "norm_label": "sparkle()"
+    },
+    {
+      "label": "Sparkles()",
+      "file_type": "code",
+      "source_file": "src/components/ui/Sparkles.tsx",
+      "source_location": "L26",
+      "_origin": "ast",
+      "id": "src_components_ui_sparkles_sparkles",
+      "community": 33,
+      "norm_label": "sparkles()"
     },
     {
       "label": "ThemeToggle.tsx",
@@ -2280,7 +2430,7 @@
       "source_location": "L7",
       "_origin": "ast",
       "id": "src_lib_content_entry",
-      "community": 0,
+      "community": 34,
       "norm_label": "entry"
     },
     {
@@ -2290,7 +2440,7 @@
       "source_location": "L16",
       "_origin": "ast",
       "id": "src_lib_content_publication",
-      "community": 0,
+      "community": 29,
       "norm_label": "publication"
     },
     {
@@ -2320,7 +2470,7 @@
       "source_location": "L44",
       "_origin": "ast",
       "id": "src_lib_content_project",
-      "community": 0,
+      "community": 1,
       "norm_label": "project"
     },
     {
@@ -2330,7 +2480,7 @@
       "source_location": "L59",
       "_origin": "ast",
       "id": "src_lib_content_certification",
-      "community": 0,
+      "community": 29,
       "norm_label": "certification"
     },
     {
@@ -2340,7 +2490,7 @@
       "source_location": "L69",
       "_origin": "ast",
       "id": "src_lib_content_profile",
-      "community": 0,
+      "community": 19,
       "norm_label": "profile"
     },
     {
@@ -2370,7 +2520,7 @@
       "source_location": "L81",
       "_origin": "ast",
       "id": "src_lib_content_studies",
-      "community": 0,
+      "community": 34,
       "norm_label": "studies"
     },
     {
@@ -2380,7 +2530,7 @@
       "source_location": "L82",
       "_origin": "ast",
       "id": "src_lib_content_publications",
-      "community": 0,
+      "community": 19,
       "norm_label": "publications"
     },
     {
@@ -2410,7 +2560,7 @@
       "source_location": "L85",
       "_origin": "ast",
       "id": "src_lib_content_projects",
-      "community": 0,
+      "community": 1,
       "norm_label": "projects"
     },
     {
@@ -2420,7 +2570,7 @@
       "source_location": "L86",
       "_origin": "ast",
       "id": "src_lib_content_certifications",
-      "community": 0,
+      "community": 29,
       "norm_label": "certifications"
     },
     {
@@ -2430,7 +2580,7 @@
       "source_location": "L87",
       "_origin": "ast",
       "id": "src_lib_content_skills",
-      "community": 0,
+      "community": 28,
       "norm_label": "skills"
     },
     {
@@ -2440,7 +2590,7 @@
       "source_location": "L90",
       "_origin": "ast",
       "id": "src_lib_content_splitorg",
-      "community": 0,
+      "community": 34,
       "norm_label": "splitorg()"
     },
     {
@@ -2470,7 +2620,7 @@
       "source_location": "L110",
       "_origin": "ast",
       "id": "src_lib_content_boldsegments",
-      "community": 0,
+      "community": 33,
       "norm_label": "boldsegments()"
     },
     {
@@ -2480,7 +2630,7 @@
       "source_location": "L119",
       "_origin": "ast",
       "id": "src_lib_content_yearof",
-      "community": 0,
+      "community": 34,
       "norm_label": "yearof()"
     },
     {
@@ -2840,7 +2990,7 @@
       "source_location": "L175",
       "_origin": "ast",
       "id": "src_lib_os_fs_buildtree",
-      "community": 0,
+      "community": 34,
       "norm_label": "buildtree()"
     },
     {
@@ -3517,7 +3667,7 @@
       "label": "Commands",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L36",
+      "source_location": "L46",
       "_origin": "ast",
       "id": "claude_commands",
       "community": 13,
@@ -3527,7 +3677,7 @@
       "label": "Stack",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L47",
+      "source_location": "L57",
       "_origin": "ast",
       "id": "claude_stack",
       "community": 13,
@@ -3537,7 +3687,7 @@
       "label": "Layout",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L58",
+      "source_location": "L68",
       "_origin": "ast",
       "id": "claude_layout",
       "community": 13,
@@ -3547,7 +3697,7 @@
       "label": "Content changes go in JSON, not JSX",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L108",
+      "source_location": "L122",
       "_origin": "ast",
       "id": "claude_content_changes_go_in_json_not_jsx",
       "community": 13,
@@ -3557,7 +3707,7 @@
       "label": "The AI assistant",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L173",
+      "source_location": "L187",
       "_origin": "ast",
       "id": "claude_the_ai_assistant",
       "community": 13,
@@ -3567,7 +3717,7 @@
       "label": "Exploring the API in Swagger UI",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L190",
+      "source_location": "L204",
       "_origin": "ast",
       "id": "claude_exploring_the_api_in_swagger_ui",
       "community": 13,
@@ -3577,7 +3727,7 @@
       "label": "Environment",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L201",
+      "source_location": "L215",
       "_origin": "ast",
       "id": "claude_environment",
       "community": 13,
@@ -3587,7 +3737,7 @@
       "label": "Conventions",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L217",
+      "source_location": "L231",
       "_origin": "ast",
       "id": "claude_conventions",
       "community": 13,
@@ -3597,7 +3747,7 @@
       "label": "Known rough edges",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L238",
+      "source_location": "L252",
       "_origin": "ast",
       "id": "claude_known_rough_edges",
       "community": 13,
@@ -3607,7 +3757,7 @@
       "label": "Deployment",
       "file_type": "document",
       "source_file": "CLAUDE.md",
-      "source_location": "L258",
+      "source_location": "L272",
       "_origin": "ast",
       "id": "claude_deployment",
       "community": 13,
@@ -5924,7 +6074,7 @@
       "source_location": "L1",
       "weight": 1.0,
       "source": "src_app_page",
-      "target": "src_components_background_commitgraph",
+      "target": "src_components_background_researchfield",
       "confidence_score": 1.0
     },
     {
@@ -5935,7 +6085,7 @@
       "source_location": "L1",
       "weight": 1.0,
       "source": "src_app_page",
-      "target": "src_components_background_commitgraph_commitgraph",
+      "target": "src_components_background_researchfield_researchfield",
       "confidence_score": 1.0
     },
     {
@@ -6240,7 +6390,7 @@
       "source_location": "L2",
       "weight": 1.0,
       "source": "src_app_publication_page",
-      "target": "src_components_background_commitgraph",
+      "target": "src_components_background_researchfield",
       "confidence_score": 1.0
     },
     {
@@ -6251,7 +6401,7 @@
       "source_location": "L2",
       "weight": 1.0,
       "source": "src_app_publication_page",
-      "target": "src_components_background_commitgraph_commitgraph",
+      "target": "src_components_background_researchfield_researchfield",
       "confidence_score": 1.0
     },
     {
@@ -6345,72 +6495,205 @@
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/components/background/CommitGraph.tsx",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L76",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_buildworld",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L33",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_caption",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L147",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_drawmotif",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_edge",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L62",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_frac",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_kinds",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_motif",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_motifkind",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_node",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L145",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_palette",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_parsecolor",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L347",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_researchfield",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_rgb",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L61",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_rgba",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
       "source_location": "L41",
       "weight": 1.0,
-      "source": "src_components_background_commitgraph",
-      "target": "src_components_background_commitgraph_buildgraph",
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_rng",
       "confidence_score": 1.0
     },
     {
       "relation": "contains",
       "confidence": "EXTRACTED",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L15",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L65",
       "weight": 1.0,
-      "source": "src_components_background_commitgraph",
-      "target": "src_components_background_commitgraph_commit",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L85",
-      "weight": 1.0,
-      "source": "src_components_background_commitgraph",
-      "target": "src_components_background_commitgraph_commitgraph",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L16",
-      "weight": 1.0,
-      "source": "src_components_background_commitgraph",
-      "target": "src_components_background_commitgraph_edge",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L28",
-      "weight": 1.0,
-      "source": "src_components_background_commitgraph",
-      "target": "src_components_background_commitgraph_parsecolor",
-      "confidence_score": 1.0
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L20",
-      "weight": 1.0,
-      "source": "src_components_background_commitgraph",
-      "target": "src_components_background_commitgraph_rng",
+      "source": "src_components_background_researchfield",
+      "target": "src_components_background_researchfield_star",
       "confidence_score": 1.0
     },
     {
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
-      "source_file": "src/components/background/CommitGraph.tsx",
-      "source_location": "L42",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L77",
       "weight": 1.0,
-      "source": "src_components_background_commitgraph_buildgraph",
-      "target": "src_components_background_commitgraph_rng",
+      "source": "src_components_background_researchfield_buildworld",
+      "target": "src_components_background_researchfield_rng",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L154",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield_drawmotif",
+      "target": "src_components_background_researchfield_rgba",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L197",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield_drawmotif",
+      "target": "src_components_background_researchfield_frac",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/background/ResearchField.tsx",
+      "source_location": "L270",
+      "weight": 1.0,
+      "source": "src_components_background_researchfield_drawmotif",
+      "target": "src_components_background_researchfield_star",
       "confidence_score": 1.0
     },
     {
@@ -9036,7 +9319,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L32",
+      "source_location": "L33",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_components_sections_achievements_achievements",
@@ -9046,7 +9329,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_components_sections_achievements_categorytag",
@@ -9056,7 +9339,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_components_sections_achievements_fieldlabel",
@@ -9066,7 +9349,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_components_sections_achievements_ranklabel",
@@ -9102,7 +9385,7 @@
       "source_location": "L5",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
-      "target": "src_lib_content",
+      "target": "src_components_ui_sparkles",
       "confidence_score": 1.0
     },
     {
@@ -9111,6 +9394,28 @@
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
       "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_sections_achievements",
+      "target": "src_components_ui_sparkles_sparkles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/sections/Achievements.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_sections_achievements",
+      "target": "src_lib_content",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/sections/Achievements.tsx",
+      "source_location": "L6",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_lib_content_award",
@@ -9121,7 +9426,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_lib_content_awards",
@@ -9132,7 +9437,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_lib_content_cpprofiles",
@@ -9143,7 +9448,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_lib_content_ordinal",
@@ -9154,7 +9459,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_lib_content_profile",
@@ -9165,7 +9470,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "source": "src_components_sections_achievements",
       "target": "src_lib_content_toppercent",
@@ -9176,7 +9481,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Achievements.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "source": "src_components_sections_achievements_ranklabel",
       "target": "src_lib_content_ordinal",
@@ -9251,7 +9556,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Education.tsx",
-      "source_location": "L51",
+      "source_location": "L49",
       "weight": 1.0,
       "source": "src_components_sections_education",
       "target": "src_components_sections_education_education",
@@ -9563,7 +9868,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L11",
+      "source_location": "L20",
       "weight": 1.0,
       "source": "src_components_sections_hero",
       "target": "src_components_sections_hero_c",
@@ -9573,7 +9878,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L48",
+      "source_location": "L57",
       "weight": 1.0,
       "source": "src_components_sections_hero",
       "target": "src_components_sections_hero_hero",
@@ -9583,7 +9888,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L7",
+      "source_location": "L16",
       "weight": 1.0,
       "source": "src_components_sections_hero",
       "target": "src_components_sections_hero_k",
@@ -9593,7 +9898,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L13",
+      "source_location": "L22",
       "weight": 1.0,
       "source": "src_components_sections_hero",
       "target": "src_components_sections_hero_lines",
@@ -9603,7 +9908,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L9",
+      "source_location": "L18",
       "weight": 1.0,
       "source": "src_components_sections_hero",
       "target": "src_components_sections_hero_n",
@@ -9613,7 +9918,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L10",
+      "source_location": "L7",
+      "weight": 1.0,
+      "source": "src_components_sections_hero",
+      "target": "src_components_sections_hero_name_sparkles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/sections/Hero.tsx",
+      "source_location": "L19",
       "weight": 1.0,
       "source": "src_components_sections_hero",
       "target": "src_components_sections_hero_p",
@@ -9623,10 +9938,32 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L8",
+      "source_location": "L17",
       "weight": 1.0,
       "source": "src_components_sections_hero",
       "target": "src_components_sections_hero_s",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/sections/Hero.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_sections_hero",
+      "target": "src_components_ui_sparkles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/sections/Hero.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "source": "src_components_sections_hero",
+      "target": "src_components_ui_sparkles_sparkles",
       "confidence_score": 1.0
     },
     {
@@ -9668,7 +10005,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "src/components/sections/Hero.tsx",
-      "source_location": "L66",
+      "source_location": "L78",
       "weight": 1.0,
       "source": "src_components_sections_hero_hero",
       "target": "src_lib_content_boldsegments"
@@ -10136,6 +10473,36 @@
       "weight": 1.0,
       "source": "src_components_ui_sectionhead",
       "target": "src_components_ui_sectionhead_sectionheadprops",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Sparkles.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "source": "src_components_ui_sparkles",
+      "target": "src_components_ui_sparkles_sparkle",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Sparkles.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "source": "src_components_ui_sparkles",
+      "target": "src_components_ui_sparkles_sparkles",
+      "confidence_score": 1.0
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/components/ui/Sparkles.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "source": "src_components_ui_sparkles",
+      "target": "src_components_ui_sparkles_sparklespec",
       "confidence_score": 1.0
     },
     {
@@ -11977,7 +12344,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L36",
+      "source_location": "L46",
       "weight": 1.0,
       "source": "claude_claude_md",
       "target": "claude_commands",
@@ -11987,7 +12354,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L108",
+      "source_location": "L122",
       "weight": 1.0,
       "source": "claude_claude_md",
       "target": "claude_content_changes_go_in_json_not_jsx",
@@ -11997,7 +12364,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L217",
+      "source_location": "L231",
       "weight": 1.0,
       "source": "claude_claude_md",
       "target": "claude_conventions",
@@ -12007,7 +12374,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L258",
+      "source_location": "L272",
       "weight": 1.0,
       "source": "claude_claude_md",
       "target": "claude_deployment",
@@ -12017,7 +12384,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L201",
+      "source_location": "L215",
       "weight": 1.0,
       "source": "claude_claude_md",
       "target": "claude_environment",
@@ -12027,7 +12394,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L238",
+      "source_location": "L252",
       "weight": 1.0,
       "source": "claude_claude_md",
       "target": "claude_known_rough_edges",
@@ -12037,7 +12404,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L58",
+      "source_location": "L68",
       "weight": 1.0,
       "source": "claude_claude_md",
       "target": "claude_layout",
@@ -12047,7 +12414,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L47",
+      "source_location": "L57",
       "weight": 1.0,
       "source": "claude_claude_md",
       "target": "claude_stack",
@@ -12057,7 +12424,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L173",
+      "source_location": "L187",
       "weight": 1.0,
       "source": "claude_claude_md",
       "target": "claude_the_ai_assistant",
@@ -12077,7 +12444,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "CLAUDE.md",
-      "source_location": "L190",
+      "source_location": "L204",
       "weight": 1.0,
       "source": "claude_the_ai_assistant",
       "target": "claude_exploring_the_api_in_swagger_ui",
@@ -13475,5 +13842,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "4ac595006416d17d79476c57b86fc1c27d259e7e"
+  "built_at_commit": "087b3287c93072aca53246b04005258e87ce659c"
 }
