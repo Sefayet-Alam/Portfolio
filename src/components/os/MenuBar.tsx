@@ -116,7 +116,7 @@ export function MenuBar() {
     <div
       ref={barRef}
       role="menubar"
-      className="absolute inset-x-0 top-0 z-[9000] flex h-[30px] items-center justify-between border-b-2 border-[#141414] bg-[#faf8f5]/85 px-2 text-[13px] text-[#141414] backdrop-blur-md"
+      className="absolute inset-x-0 top-0 z-[9000] flex h-[28px] items-center justify-between bg-[var(--os-menu)] px-2 text-[13px] text-ink shadow-[0_0.5px_0_rgba(0,0,0,.12)] backdrop-blur-2xl backdrop-saturate-150"
     >
       <div className="flex items-center">
         {menus.map((menu) => (
@@ -128,9 +128,9 @@ export function MenuBar() {
               aria-expanded={open === menu.id}
               onClick={() => setOpen((current) => (current === menu.id ? null : menu.id))}
               onPointerEnter={() => open && setOpen(menu.id)}
-              className={`h-[26px] rounded-md px-2.5 ${menu.bold ? "font-bold" : "font-medium"} ${
-                menu.id === "sa" ? "font-black tracking-tight text-[#d62828]" : ""
-              } ${open === menu.id ? "bg-[#141414] text-white" : "hover:bg-black/5"} ${
+              className={`h-[22px] rounded-[5px] px-2.5 ${menu.bold ? "font-semibold" : "font-normal"} ${
+                menu.id === "sa" ? "font-bold tracking-tight" : ""
+              } ${open === menu.id ? "bg-black/10 dark:bg-white/15" : ""} ${
                 ["view", "window", "go"].includes(menu.id) ? "hidden md:block" : ""
               }`}
             >
@@ -139,13 +139,13 @@ export function MenuBar() {
             {open === menu.id ? (
               <div
                 role="menu"
-                className="absolute left-0 top-[28px] min-w-[210px] rounded-xl border-2 border-[#141414] bg-[#fffdfa] p-1.5 shadow-[5px_5px_0_#141414]"
+                className="absolute left-0 top-[25px] min-w-[220px] rounded-[9px] border border-black/10 bg-[var(--os-popover)] p-[5px] shadow-[0_12px_38px_rgba(0,0,0,.22),0_0_0_0.5px_rgba(0,0,0,.1)] backdrop-blur-2xl dark:border-white/10"
               >
                 {menu.items.map((item, index) =>
                   item === "sep" ? (
-                    <hr key={index} className="my-1 border-[#141414]/15" />
+                    <hr key={index} className="mx-2 my-[5px] border-line" />
                   ) : item.href ? (
-                    <Link key={item.label} href={item.href} role="menuitem" className="block rounded-md px-3 py-1.5 hover:bg-[#d62828] hover:text-white">
+                    <Link key={item.label} href={item.href} role="menuitem" className="block rounded-[5px] px-2.5 py-[3px] hover:bg-[#0a84ff] hover:text-white">
                       {item.label}
                     </Link>
                   ) : (
@@ -158,7 +158,7 @@ export function MenuBar() {
                         setOpen(null);
                         item.onSelect?.();
                       }}
-                      className="block w-full rounded-md px-3 py-1.5 text-left enabled:hover:bg-[#d62828] enabled:hover:text-white disabled:opacity-40"
+                      className="block w-full rounded-[5px] px-2.5 py-[3px] text-left enabled:hover:bg-[#0a84ff] enabled:hover:text-white disabled:opacity-35"
                     >
                       {item.label}
                     </button>
@@ -169,7 +169,7 @@ export function MenuBar() {
           </div>
         ))}
       </div>
-      <div className="flex items-center gap-3 pr-2 font-medium">
+      <div className="flex items-center gap-3 pr-2">
         <Wifi size={15} aria-hidden className="hidden sm:block" />
         <BatteryFull size={18} aria-hidden className="hidden sm:block" />
         <time suppressHydrationWarning>{time}</time>

@@ -26,10 +26,10 @@ export function VideoPlayer({ win }: { win: Win }) {
       ) : (
         <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0" aria-label={`Play ${win.title}`}>
           <Image src={youtubeThumb(win.props.url)!} alt="" fill sizes="860px" className="object-cover opacity-80" />
-          <span className="absolute left-1/2 top-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-[#141414] bg-accent text-white shadow-[4px_4px_0_#141414] transition-transform duration-200 group-hover:scale-105">
+          <span className="absolute left-1/2 top-1/2 grid h-20 w-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-black/55 text-white backdrop-blur-md transition-transform duration-200 group-hover:scale-105">
             <Play size={30} fill="currentColor" className="ml-1" />
           </span>
-          <span className="absolute bottom-4 left-4 rounded-full bg-black/70 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-white">
+          <span className="absolute bottom-4 left-4 rounded-md bg-black/60 px-2.5 py-1 text-[12px] font-medium text-white">
             Press play · streams from YouTube
           </span>
         </button>
@@ -43,7 +43,7 @@ export function Browser() {
   const [key, setKey] = useState(0);
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center gap-2 border-b-2 border-[#141414] bg-paper-2 px-3 py-2">
+      <div className="flex items-center gap-2 border-b border-line bg-[var(--os-titlebar)] px-3 py-2">
         <button
           type="button"
           aria-label="Reload"
@@ -52,7 +52,7 @@ export function Browser() {
         >
           <RotateCw size={15} />
         </button>
-        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full border-2 border-[#141414] bg-card px-3 py-1 text-[13px]">
+        <div className="flex min-w-0 flex-1 items-center gap-2 rounded-lg bg-black/[.06] px-3 py-1 text-[13px] dark:bg-white/10">
           <Lock size={12} className="shrink-0 text-muted" />
           <span className="truncate">sefayet-alam.vercel.app</span>
         </div>
@@ -69,13 +69,13 @@ export function Resume() {
   const href = profile.links.resume;
   return (
     <div className="flex h-full flex-col">
-      <div className="flex items-center justify-between gap-2 border-b-2 border-[#141414] bg-paper-2 px-3 py-2">
+      <div className="flex items-center justify-between gap-2 border-b border-line bg-[var(--os-titlebar)] px-3 py-2">
         <p className="text-[13px] font-semibold">Sefayet_Alam_Resume.pdf</p>
         <div className="flex gap-2">
-          <a href={href} target="_blank" rel="noreferrer" className="inline-flex h-8 items-center gap-1.5 rounded-full border-2 border-[#141414] bg-card px-3 text-[12px] font-semibold">
+          <a href={href} target="_blank" rel="noreferrer" className="os-btn">
             Open <ArrowUpRight size={13} />
           </a>
-          <a href={href} download className="inline-flex h-8 items-center gap-1.5 rounded-full border-2 border-[#141414] bg-accent px-3 text-[12px] font-semibold text-accent-ink">
+          <a href={href} download className="os-btn os-btn-primary">
             Download <Download size={13} />
           </a>
         </div>
@@ -89,28 +89,28 @@ export function About() {
   const { launch } = useOS();
   return (
     <div className="flex h-full flex-col items-center overflow-auto px-6 py-7 text-center">
-      <span className="relative h-24 w-24 overflow-hidden rounded-full border-2 border-[#141414] shadow-[4px_4px_0_#141414]">
+      <span className="relative h-24 w-24 overflow-hidden rounded-full shadow-[0_4px_14px_rgba(0,0,0,.2)]">
         <Image src={profile.portrait ?? "/images/portrait.jpg"} alt="Sefayet Alam" fill sizes="96px" className="object-cover object-top" />
       </span>
-      <h1 className="mt-4 text-2xl font-extrabold tracking-[-0.03em]">{profile.name}</h1>
+      <h1 className="mt-4 text-2xl font-bold tracking-[-0.02em]">{profile.name}</h1>
       <p className="mt-1 text-[14px] text-muted">
         {profile.title} · {profile.location}
       </p>
       <p className="mt-4 max-w-sm text-[14px] leading-6 text-ink/85">{profile.about?.[0]}</p>
       <dl className="mt-5 grid w-full max-w-sm grid-cols-3 gap-2">
         {(profile.stats ?? []).map((stat) => (
-          <div key={stat.label} className="rounded-lg border-2 border-[#141414] bg-paper-2 p-2">
+          <div key={stat.label} className="rounded-lg bg-paper-2 p-2">
             <dt className="sr-only">{stat.label}</dt>
-            <dd className="text-lg font-extrabold">{stat.value}</dd>
+            <dd className="text-lg font-semibold">{stat.value}</dd>
             <p className="text-[10px] leading-tight text-muted">{stat.label}</p>
           </div>
         ))}
       </dl>
       <div className="mt-5 flex flex-wrap justify-center gap-2">
-        <button type="button" onClick={() => launch("resume")} className="hard-btn">
+        <button type="button" onClick={() => launch("resume")} className="os-btn">
           Résumé
         </button>
-        <a href={`mailto:${profile.email}`} className="hard-btn hard-btn-accent">
+        <a href={`mailto:${profile.email}`} className="os-btn os-btn-primary">
           Email me
         </a>
       </div>
@@ -123,7 +123,7 @@ export function Settings() {
   const { resolvedTheme, setTheme } = useTheme();
   return (
     <div className="h-full overflow-auto p-6">
-      <h2 className="text-xl font-extrabold tracking-[-0.02em]">Wallpaper</h2>
+      <h2 className="text-xl font-bold tracking-[-0.01em]">Wallpaper</h2>
       <p className="mt-1 text-[13px] text-muted">Pick one. It is saved on this device. The terminal can do it too: wallpaper next</p>
       <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
         {wallpapers.map((w) => {
@@ -134,14 +134,14 @@ export function Settings() {
                 type="button"
                 aria-pressed={active}
                 onClick={() => setWallpaper(w.id)}
-                className={`block w-full overflow-hidden rounded-xl border-2 text-left transition-transform duration-200 hover:-translate-y-0.5 ${
-                  active ? "border-accent shadow-[4px_4px_0_var(--accent)]" : "border-[#141414] shadow-[3px_3px_0_#141414]"
+                className={`block w-full overflow-hidden rounded-xl text-left transition-transform duration-200 hover:-translate-y-0.5 ${
+                  active ? "ring-[3px] ring-[#0a84ff]" : "ring-1 ring-line shadow-[0_2px_8px_rgba(0,0,0,.08)]"
                 }`}
               >
                 <span className="relative block aspect-[16/10]">
                   <Image src={w.src} alt="" fill sizes="220px" className="object-cover" />
                 </span>
-                <span className="flex items-center justify-between border-t-2 border-[#141414] bg-card px-2.5 py-1.5 text-[12px] font-semibold">
+                <span className="flex items-center justify-between bg-card px-2.5 py-1.5 text-[12px] font-medium">
                   {w.name}
                   {active ? <span className="h-2 w-2 rounded-full bg-accent" aria-hidden /> : null}
                 </span>
@@ -151,16 +151,16 @@ export function Settings() {
         })}
       </ul>
 
-      <h2 className="mt-8 text-xl font-extrabold tracking-[-0.02em]">Appearance</h2>
-      <div className="mt-3 inline-flex rounded-full border-2 border-[#141414] p-1">
+      <h2 className="mt-8 text-xl font-bold tracking-[-0.01em]">Appearance</h2>
+      <div className="mt-3 inline-flex rounded-lg bg-black/[.06] p-0.5 dark:bg-white/10">
         {(["light", "dark"] as const).map((mode) => (
           <button
             key={mode}
             type="button"
             aria-pressed={resolvedTheme === mode}
             onClick={() => setTheme(mode)}
-            className={`h-9 rounded-full px-5 text-[13px] font-semibold capitalize ${
-              resolvedTheme === mode ? "bg-ink text-paper" : "text-ink"
+            className={`h-8 rounded-md px-5 text-[13px] font-medium capitalize ${
+              resolvedTheme === mode ? "bg-card text-ink shadow-[0_1px_3px_rgba(0,0,0,.15)]" : "text-ink"
             }`}
           >
             {mode}

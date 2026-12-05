@@ -99,13 +99,15 @@ export function Window({ win, focused, children, toolbar, dark = false }: Window
       role="dialog"
       aria-label={win.title}
       onPointerDown={() => dispatch({ type: "focus", id: win.id })}
-      className={`os-window absolute flex flex-col overflow-hidden border-2 border-[#141414] ${
-        win.maximized ? "rounded-none" : "rounded-[14px]"
-      } ${dark ? "bg-[#141416] text-[#f4f2ee]" : "bg-card text-ink"}`}
+      className={`os-window absolute flex flex-col overflow-hidden ${
+        win.maximized ? "rounded-none" : "rounded-[12px]"
+      } ${dark ? "bg-[#1e1e1e] text-[#f5f5f7]" : "bg-paper text-ink"}`}
       style={{
         ...frame,
         zIndex: win.z,
-        boxShadow: focused ? "8px 8px 0 #141414" : "4px 4px 0 rgba(20,20,20,.55)",
+        boxShadow: focused
+          ? "0 0 0 0.5px rgba(0,0,0,.28), 0 24px 70px rgba(0,0,0,.38), 0 8px 20px rgba(0,0,0,.18)"
+          : "0 0 0 0.5px rgba(0,0,0,.2), 0 12px 34px rgba(0,0,0,.22)",
         transform: genie ? `translate(${genie.x}px, ${genie.y}px) scale(0.08)` : undefined,
         opacity: genie ? 0 : 1,
         transition: "transform 320ms cubic-bezier(.5,0,.75,0), opacity 320ms ease, box-shadow 200ms ease",
@@ -114,8 +116,8 @@ export function Window({ win, focused, children, toolbar, dark = false }: Window
       <header
         onPointerDown={startDrag}
         onDoubleClick={() => dispatch({ type: "toggleMax", id: win.id })}
-        className={`flex h-11 shrink-0 cursor-grab touch-none select-none items-center gap-3 border-b-2 border-[#141414] px-3 active:cursor-grabbing ${
-          dark ? "bg-[#1d1d20]" : "bg-paper-2"
+        className={`flex h-[38px] shrink-0 touch-none select-none items-center gap-3 border-b px-3 ${
+          dark ? "border-black/60 bg-[#2a2a2c]" : "border-line bg-[var(--os-titlebar)]"
         }`}
       >
         <div className="group/lights flex items-center gap-2">
@@ -123,7 +125,7 @@ export function Window({ win, focused, children, toolbar, dark = false }: Window
             type="button"
             aria-label={`Close ${win.title}`}
             onClick={() => dispatch({ type: "close", id: win.id })}
-            className="grid h-3.5 w-3.5 place-items-center rounded-full border border-black/40 bg-[#ff5f57] text-[9px] leading-none text-black/70"
+            className="grid h-3 w-3 place-items-center rounded-full text-[9px] font-bold leading-none text-black/60 shadow-[inset_0_0_0_0.5px_rgba(0,0,0,.18)]" style={{ background: focused ? "#ff5f57" : "var(--os-lights-off)" }}
           >
             <span className="opacity-0 group-hover/lights:opacity-100">×</span>
           </button>
@@ -131,7 +133,7 @@ export function Window({ win, focused, children, toolbar, dark = false }: Window
             type="button"
             aria-label={`Minimize ${win.title}`}
             onClick={() => dispatch({ type: "minimize", id: win.id })}
-            className="grid h-3.5 w-3.5 place-items-center rounded-full border border-black/40 bg-[#febc2e] text-[9px] leading-none text-black/70"
+            className="grid h-3 w-3 place-items-center rounded-full text-[9px] font-bold leading-none text-black/60 shadow-[inset_0_0_0_0.5px_rgba(0,0,0,.18)]" style={{ background: focused ? "#febc2e" : "var(--os-lights-off)" }}
           >
             <span className="opacity-0 group-hover/lights:opacity-100">–</span>
           </button>
@@ -139,12 +141,12 @@ export function Window({ win, focused, children, toolbar, dark = false }: Window
             type="button"
             aria-label={`${win.maximized ? "Restore" : "Zoom"} ${win.title}`}
             onClick={() => dispatch({ type: "toggleMax", id: win.id })}
-            className="grid h-3.5 w-3.5 place-items-center rounded-full border border-black/40 bg-[#28c840] text-[8px] leading-none text-black/70"
+            className="grid h-3 w-3 place-items-center rounded-full text-[8px] font-bold leading-none text-black/60 shadow-[inset_0_0_0_0.5px_rgba(0,0,0,.18)]" style={{ background: focused ? "#28c840" : "var(--os-lights-off)" }}
           >
             <span className="opacity-0 group-hover/lights:opacity-100">+</span>
           </button>
         </div>
-        <p className={`min-w-0 flex-1 truncate text-center text-[13px] font-semibold ${focused ? "" : "opacity-60"}`}>
+        <p className={`min-w-0 flex-1 truncate text-center text-[13px] font-semibold ${focused ? "opacity-85" : "opacity-45"}`}>
           {win.title}
         </p>
         <div className="flex min-w-[54px] items-center justify-end gap-1">{toolbar}</div>
@@ -157,9 +159,6 @@ export function Window({ win, focused, children, toolbar, dark = false }: Window
           onPointerDown={startResize}
           aria-hidden
           className="absolute bottom-0 right-0 h-5 w-5 cursor-nwse-resize touch-none"
-          style={{
-            background: "linear-gradient(135deg, transparent 50%, rgba(20,20,20,.35) 50%, rgba(20,20,20,.35) 60%, transparent 60%, transparent 70%, rgba(20,20,20,.35) 70%, rgba(20,20,20,.35) 80%, transparent 80%)",
-          }}
         />
       ) : null}
     </section>

@@ -79,7 +79,14 @@
           {
             "url": "https://bapsoj.org/contests/uiu-inter-university-programming-contest-2025/standings"
           }
-        ]
+        ],
+        "contest": "UIU Inter-University Programming Contest",
+        "year": 2025,
+        "rank": 8,
+        "field": 120,
+        "team": "1000000007",
+        "category": "National IUPC",
+        "featured": true
       },
       {
         "logo": "/logos/iut.png",
@@ -93,7 +100,13 @@
           {
             "url": "https://toph.co/c/iut-11th-national-ict-fest-2024/standings"
           }
-        ]
+        ],
+        "contest": "IUT 11th National ICT Fest IUPC",
+        "year": 2024,
+        "rank": 20,
+        "field": 100,
+        "team": "RUET_Onirban",
+        "category": "National IUPC"
       },
       {
         "logo": "/logos/buet.png",
@@ -103,17 +116,29 @@
         "bullets": [
           "Strong placement among top teams"
         ],
-        "links": []
+        "links": [],
+        "contest": "BUET CSE Fest IUPC",
+        "year": 2024,
+        "rank": 23,
+        "field": 120,
+        "team": "RUET_a_bit_slower",
+        "category": "National IUPC"
       },
       {
         "logo": "/logos/buet_cse_fest_2026.png",
-        "title": "BUET IUPC 2026 — 32rd",
+        "title": "BUET IUPC 2026 — 32nd",
         "org": "110+ teams • Team: Black_Falcons",
         "date": "2026",
         "bullets": [
           "Strong placement among top teams"
         ],
-        "links": []
+        "links": [],
+        "contest": "BUET CSE Fest IUPC",
+        "year": 2026,
+        "rank": 32,
+        "field": 110,
+        "team": "Black_Falcons",
+        "category": "National IUPC"
       },
       {
         "logo": "https://iutictfest26.tech/assets/main_sp.png",
@@ -128,7 +153,14 @@
             "label": "Official event",
             "url": "https://iutictfest26.tech/hackathon"
           }
-        ]
+        ],
+        "contest": "IUT ICT Fest Agentic AI Hackathon",
+        "year": 2026,
+        "rank": "Top 20",
+        "field": 700,
+        "team": "UNKNOWNS",
+        "category": "Hackathon",
+        "featured": true
       },
       {
         "logo": "/logos/icpc.png",
@@ -142,7 +174,14 @@
           {
             "url": "https://bapsoj.org/contests/icpc-preliminary-dhaka-site-2024/standings"
           }
-        ]
+        ],
+        "contest": "ICPC Asia Dhaka Regional",
+        "year": 2024,
+        "rank": 30,
+        "field": 300,
+        "team": "RUET_a_bit_slower",
+        "category": "ICPC",
+        "featured": true
       },
       {
         "logo": "/logos/icpc.png",
@@ -156,7 +195,14 @@
           {
             "url": "https://bapsoj.org/contests/icpc-dhaka-onsite-2025/standings"
           }
-        ]
+        ],
+        "contest": "ICPC Asia Dhaka Regional",
+        "year": 2025,
+        "rank": 38,
+        "field": 313,
+        "team": "Insoluble_Heralds",
+        "category": "ICPC",
+        "featured": true
       },
       {
         "logo": "/logos/SRBD.png",
@@ -166,7 +212,13 @@
         "bullets": [
           "Qualified for onsite round"
         ],
-        "links": []
+        "links": [],
+        "contest": "Samsung R&D Bangladesh Code Contest",
+        "year": 2025,
+        "rank": 62,
+        "field": 1400,
+        "team": "Individual",
+        "category": "Industry"
       },
       {
         "logo": "/logos/meta.png",
@@ -181,7 +233,34 @@
             "label": "Certificate",
             "url": "https://web.facebook.com/codingcompetitions/hacker-cup/2025/certificate/395099599401064"
           }
-        ]
+        ],
+        "contest": "Meta Hacker Cup",
+        "year": 2025,
+        "rank": 1663,
+        "field": 5000,
+        "team": "Individual",
+        "category": "Global"
+      },
+      {
+        "logo": "/logos/meta.png",
+        "title": "Meta Hacker Cup 2023 — Round 3",
+        "org": "6k+ participants",
+        "date": "2023",
+        "bullets": [
+          "Advanced to Round 3; overall rank 1357"
+        ],
+        "links": [
+          {
+            "label": "Certificate",
+            "url": "https://github.com/Sefayet-Alam/Achivemenets_-_Certificates-/blob/main/Sefayet%20Alam%20(sefayetalam14)'s%20certificate%20for%20Meta%20Hacker%20Cup%20-%202023.pdf"
+          }
+        ],
+        "contest": "Meta Hacker Cup",
+        "year": 2023,
+        "rank": 1357,
+        "field": 6000,
+        "team": "Individual",
+        "category": "Global"
       },
       {
         "logo": "/logos/codesam.png",
@@ -191,7 +270,12 @@
         "bullets": [
           "Advanced to onsite round"
         ],
-        "links": []
+        "links": [],
+        "contest": "Code Samurai",
+        "year": 2024,
+        "rank": "Onsite",
+        "team": "RUET_UNKNOWNS",
+        "category": "Hackathon"
       },
       {
         "logo": "/logos/buet.png",
@@ -201,7 +285,13 @@
         "bullets": [
           "Built a 2D game using Godot"
         ],
-        "links": []
+        "links": [],
+        "contest": "BUET Game Fest",
+        "year": 2023,
+        "rank": 16,
+        "field": 40,
+        "team": "RUET_Unknowns",
+        "category": "Game jam"
       },
       {
         "logo": "/logos/ruet.png",
@@ -211,7 +301,12 @@
         "bullets": [
           "Runner-up finish"
         ],
-        "links": []
+        "links": [],
+        "contest": "Codespark (RUET freshers, team)",
+        "year": 2022,
+        "rank": 2,
+        "team": "RUET",
+        "category": "Intra-university"
       },
       {
         "logo": "/logos/ruet.png",
@@ -221,7 +316,12 @@
         "bullets": [
           "Runner-up finish"
         ],
-        "links": []
+        "links": [],
+        "contest": "Codesmash (RUET freshers, individual)",
+        "year": 2021,
+        "rank": 3,
+        "team": "Individual",
+        "category": "Intra-university"
       }
     ],
     "publications": [
@@ -233,64 +333,151 @@
         "status": "Accepted",
         "kind": "Conference paper · Multimodal AI",
         "bullets": [
-          "Fully offline, leakage-audited system that flags real images paired with misleading captions — no web retrieval or API calls",
-          "88 dense geometric similarity features from CLIP ViT-L/14 embeddings, fused by a stacked tabular ensemble (Logistic Regression, HistGBDT, ExtraTrees, Random Forest, MLP)",
-          "AUROC 87.43% on NewsCLIPpings and 84.21% on MMFakeBench after auditing out leaked forgery-label metadata",
+          "Flags real images paired with misleading captions from the pair alone, with no web retrieval or LLM calls at inference",
+          "88 geometric features from CLIP ViT-B/32 embeddings, fused across five tabular classifiers by averaging or logistic-regression stacking",
+          "Leakage audit before training: one leaked metadata field had inflated a prototype's MMFakeBench AUROC from 69.42% to 87.83%",
           "To be presented at ICCIT 2026, 18–20 Dec 2026, Cox's Bazar"
         ],
         "media": {
-          "src": "/research/mage-sbf-pipeline.jpg",
-          "label": "MAGE-SBF pipeline",
-          "caption": "Image + caption → CLIP → stacked fusion → OOC score",
-          "tag": "CLIP ViT-L/14",
-          "credit": "Figure: MAGE-SBF manuscript"
+          "src": "/research/mage-sbf-workflow.jpg",
+          "label": "MAGE-SBF workflow",
+          "caption": "Workflow: CLIP encoding, leakage-audited features, five classifiers, fusion",
+          "credit": "Fig. 2, MAGE-SBF (ICCIT 2026)"
         },
-        "links": []
+        "links": [],
+        "results": [
+          {
+            "value": "87.43%",
+            "label": "AUROC · NewsCLIPpings"
+          },
+          {
+            "value": "+13.54",
+            "label": "AUROC pts over CLIP baseline"
+          },
+          {
+            "value": "84.21%",
+            "label": "AUROC · MMFakeBench"
+          }
+        ],
+        "figures": [
+          {
+            "src": "/research/mage-sbf-roc.png",
+            "caption": "ROC curves on the 10,000-pair MMFakeBench test set",
+            "credit": "Fig. 4, MAGE-SBF (ICCIT 2026)"
+          }
+        ]
       },
       {
         "logo": "/logos/IEEE.png",
-        "title": "NLP Thesis — Sarcasm Detection",
-        "org": "Manuscript submitted to IEEE Access",
+        "title": "Cross-Corpus Transfer Between Bengali Sarcasm Corpora: A Directed Benchmark, Four Source-Only Remedies, and the Annotation Cost of Adaptation",
+        "org": "Undergraduate thesis, RUET · Manuscript submitted to IEEE Access",
         "date": "Under review · 2026",
         "status": "Submitted",
-        "kind": "Thesis research",
+        "kind": "Thesis · Journal manuscript · NLP",
         "bullets": [
-          "Undergraduate thesis focused on sarcasm detection using natural language processing",
-          "Submitted to IEEE Access; targeting a Q2 journal outcome",
-          "Submission is under review—not presented as accepted or published"
+          "Complete 9-direction transfer benchmark across all three human-annotated Bengali sarcasm corpora (BanglaBERT, overlap-controlled, 10 matched seeds)",
+          "Shows near-perfect published scores do not carry over: macro-F1 falls from 0.847 in-domain to 0.534 across corpora",
+          "Compares four source-only remedies under one protocol (adversarial fine-tuning, pooling, domain-adversarial training, recalibration); none closes the gap",
+          "Prices the fix: 25–500 labelled target examples reach 90% of the target-trained reference in 5 of 6 directions"
         ],
         "media": {
-          "src": "/research/nlp-word-tiles.jpg",
-          "label": "Reading between the lines",
-          "caption": "What the words say vs. what they mean",
-          "tag": "Sarcasm · NLP",
-          "credit": "Visual: Teresa Berndtsson / Better Images of AI, CC BY 4.0",
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:Letter_Word_Text_Taxonomy_by_Teresa_Berndtsson.jpg",
-          "position": "50% 34%"
+          "src": "/research/sarcasm-transfer-matrix.png",
+          "label": "Cross-corpus transfer matrix",
+          "caption": "Macro-F1 for every train → test corpus pair; the diagonal is in-domain",
+          "credit": "Thesis manuscript"
         },
-        "links": []
+        "links": [],
+        "results": [
+          {
+            "value": "31.3 pts",
+            "label": "Macro-F1 gap · in-domain vs cross-corpus"
+          },
+          {
+            "value": "−16.1",
+            "label": "Macro-F1 pts from a mismatched source"
+          },
+          {
+            "value": "9 × 10",
+            "label": "directed pairs × matched seeds"
+          }
+        ],
+        "figures": [
+          {
+            "src": "/research/sarcasm-in-vs-cross.png",
+            "caption": "In-domain vs cross-corpus macro-F1 for every seed and cell",
+            "credit": "Thesis manuscript"
+          }
+        ]
       },
       {
-        "title": "Ongoing NLP Journal Research",
-        "org": "Research manuscript in progress",
+        "title": "BanglaCyberBench: A Dual-Script Benchmark and a Script-Aware Ensemble for Bengali Cyberbullying Detection",
+        "org": "Journal manuscript in preparation · RUET",
         "date": "Ongoing · 2026",
         "status": "In progress",
-        "kind": "Journal research",
+        "kind": "Journal manuscript · NLP",
         "bullets": [
-          "Second active natural language processing research project",
-          "Manuscript is being developed with a Q1 journal target",
-          "Title and venue will be added when ready for public disclosure"
+          "Benchmark of 94,323 Bangla and Romanized-Bangla comments from four sources, harmonised into one five-class taxonomy",
+          "Script-aware ensemble of Bangla, bilingual and multilingual transformers trained with adversarial fine-tuning (FGM)",
+          "Shows where models break: macro-F1 0.83 on Bangla script vs 0.39 on Romanized text, and 0.46–0.59 on unseen sources"
         ],
         "media": {
-          "src": "/research/nlp-word-embeddings.jpg",
-          "label": "Representation space",
-          "caption": "Words clustered by meaning and role",
-          "tag": "Embeddings · t-SNE",
-          "credit": "Visual: Siobhán Grayson, CC BY-SA 4.0",
-          "creditUrl": "https://commons.wikimedia.org/wiki/File:T-SNE_visualisation_of_word_embeddings_generated_using_19th_century_literature.png",
-          "position": "50% 45%"
+          "src": "/research/banglacyberbench-composition.png",
+          "label": "Benchmark composition",
+          "caption": "Composition by source, script and class (n = 94,323)",
+          "credit": "BanglaCyberBench manuscript"
         },
-        "links": []
+        "links": [],
+        "results": [
+          {
+            "value": "0.8225",
+            "label": "Macro-F1 · in-domain test"
+          },
+          {
+            "value": "94,323",
+            "label": "comments · two scripts"
+          },
+          {
+            "value": "4",
+            "label": "source datasets merged"
+          }
+        ],
+        "figures": [
+          {
+            "src": "/research/banglacyberbench-results.png",
+            "caption": "In-domain test scores: proposed model vs strongest non-transformer baseline",
+            "credit": "BanglaCyberBench manuscript"
+          }
+        ]
+      }
+    ],
+    "cpProfiles": [
+      {
+        "judge": "Codeforces",
+        "value": "1770",
+        "label": "Expert · max rating",
+        "handle": "The_Ruthless",
+        "url": "https://codeforces.com/profile/The_Ruthless"
+      },
+      {
+        "judge": "CodeChef",
+        "value": "5★",
+        "label": "max 2019",
+        "handle": "ghost_014",
+        "url": "https://www.codechef.com/users/ghost_014"
+      },
+      {
+        "judge": "AtCoder",
+        "value": "1271",
+        "label": "Cyan · max rating",
+        "handle": "Ruthless__",
+        "url": "https://atcoder.jp/users/Ruthless__"
+      },
+      {
+        "judge": "LeetCode",
+        "value": "Knight",
+        "label": "contest badge",
+        "handle": "SefayetAlam_14",
+        "url": "https://leetcode.com/u/SefayetAlam_14/"
       }
     ]
   },
@@ -538,24 +725,28 @@
   ],
   "certifications": [
     {
-      "name": "Ostad — Applied NLP & LLM",
+      "name": "Applied NLP & LLM Engineering: Transformers, Fine-Tuning & Deployment",
       "issuer": "Ostad",
-      "issued": "Completed",
+      "issued": "2026",
       "link": "https://github.com/Sefayet-Alam/Achivemenets_-_Certificates-/blob/main/Khandoker%20Sefayet%20Alam-Applied_%20NLP_LLM%20.pdf",
       "bullets": [
-        "Applied natural language processing and large language model workflows",
-        "Credential PDF available for direct verification"
-      ]
+        "Transformers, fine-tuning and deployment of language models",
+        "Certificate of completion"
+      ],
+      "credentialId": "C42682",
+      "image": "/certs/ostad-nlp-llm.jpg"
     },
     {
-      "name": "Ostad — Deep Learning",
+      "name": "Deep Learning Mastery: Neural Networks, CNN, RNN",
       "issuer": "Ostad",
-      "issued": "Completed",
+      "issued": "2026",
       "link": "https://github.com/Sefayet-Alam/Achivemenets_-_Certificates-/blob/main/Sefayet_Alam_DL_Ostad.pdf",
       "bullets": [
-        "Deep learning foundations and practical model development",
-        "Credential PDF available for direct verification"
-      ]
+        "Neural networks, CNNs and RNNs in practice",
+        "Certificate of completion"
+      ],
+      "credentialId": "C42514",
+      "image": "/certs/ostad-deep-learning.jpg"
     },
     {
       "name": "Meta Hacker Cup 2025 — Certificate",
@@ -570,15 +761,24 @@
       ]
     },
     {
-      "name": "ICPC Dhaka Regional 2024",
-      "issuer": "ICPC committee",
-      "issued": "Dec 2024",
-      "credentialId": "395099599401064",
-      "image": "/certs/icpc.jpg",
-      "link": "https://github.com/Sefayet-Alam/Achivemenets_-_Certificates-/upload",
+      "name": "Meta Hacker Cup 2023 — Round 2",
+      "issuer": "Meta / Facebook Coding Competitions",
+      "issued": "2023",
+      "image": "/certs/meta-hackercup-2023.jpg",
+      "link": "https://github.com/Sefayet-Alam/Achivemenets_-_Certificates-/blob/main/Sefayet%20Alam%20(sefayetalam14)'s%20certificate%20for%20Meta%20Hacker%20Cup%20-%202023.pdf",
       "bullets": [
-        "Reached Onsite",
-        "Strong ranking 30th among e00+ teams"
+        "Progressed to Round 2; 1,330th in Round 2"
+      ]
+    },
+    {
+      "name": "ICPC Asia Dhaka Preliminary 2024 — Honorable Mention",
+      "issuer": "ICPC Foundation",
+      "issued": "Nov 2024",
+      "image": "/certs/icpc.jpg",
+      "link": "https://github.com/Sefayet-Alam/Achivemenets_-_Certificates-/blob/main/2025-The%202024%20ICPC%20Asia%20Dhaka%20Preliminary-Khandoker%20Sefayet%20Alam-HONORABLE.pdf",
+      "bullets": [
+        "Online preliminary contest, 3 Oct – 9 Nov 2024",
+        "Qualified for the Dhaka Regional onsite (finished 30th)"
       ]
     },
     {

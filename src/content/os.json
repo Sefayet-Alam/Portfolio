@@ -1,15 +1,63 @@
 {
   "name": "SefOS",
   "version": "1.0",
-  "defaultWallpaper": "padma",
+  "defaultWallpaper": "horizon",
   "wallpapers": [
-    { "id": "padma", "name": "Padma", "src": "/os/wallpapers/padma.svg", "tone": "light" },
-    { "id": "rajshahi", "name": "Rajshahi", "src": "/os/wallpapers/rajshahi.jpg", "tone": "dark", "credit": "Photo: Sefayet Alam" },
-    { "id": "ink", "name": "Night Ink", "src": "/os/wallpapers/ink.svg", "tone": "dark" },
-    { "id": "paper-grid", "name": "Paper Grid", "src": "/os/wallpapers/paper-grid.svg", "tone": "light" },
-    { "id": "signal", "name": "Signal", "src": "/os/wallpapers/signal.svg", "tone": "light" },
-    { "id": "deep-work", "name": "Deep Work", "src": "/os/wallpapers/deep-work.jpg", "tone": "dark", "credit": "Photo: RUET hackathon" }
+    {
+      "id": "horizon",
+      "name": "Horizon",
+      "src": "/os/wallpapers/horizon.svg",
+      "tone": "dark"
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "src": "/os/wallpapers/dusk.svg",
+      "tone": "dark"
+    },
+    {
+      "id": "lagoon",
+      "name": "Lagoon",
+      "src": "/os/wallpapers/lagoon.svg",
+      "tone": "dark"
+    },
+    {
+      "id": "graphite",
+      "name": "Graphite",
+      "src": "/os/wallpapers/graphite.svg",
+      "tone": "dark"
+    },
+    {
+      "id": "rajshahi",
+      "name": "Rajshahi",
+      "src": "/os/wallpapers/rajshahi.jpg",
+      "tone": "dark",
+      "credit": "Photo: Sefayet Alam"
+    },
+    {
+      "id": "deep-work",
+      "name": "Deep Work",
+      "src": "/os/wallpapers/deep-work.jpg",
+      "tone": "dark",
+      "credit": "Photo: RUET hackathon"
+    }
   ],
-  "desktop": ["projects", "experience", "research", "gallery", "resume", "about", "terminal"],
-  "dock": ["finder", "projects", "photos", "terminal", "safari", "settings", "resume"]
+  "desktop": [
+    "projects",
+    "experience",
+    "research",
+    "gallery",
+    "resume",
+    "about",
+    "terminal"
+  ],
+  "dock": [
+    "finder",
+    "projects",
+    "photos",
+    "terminal",
+    "safari",
+    "settings",
+    "resume"
+  ]
 }

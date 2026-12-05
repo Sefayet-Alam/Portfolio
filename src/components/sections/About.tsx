@@ -7,7 +7,7 @@ export function About() {
   const [lead, ...more] = profile.about ?? [];
 
   return (
-    <section id="bio" className="py-24 md:py-36">
+    <section id="bio" className="py-20 md:py-28">
       <div className="grid items-start gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-20">
         <ScaleIn className="relative mx-auto w-full max-w-[420px] lg:sticky lg:top-28">
           <div className="hard-card overflow-hidden p-0">
@@ -39,7 +39,7 @@ export function About() {
           {lead ? (
             <ScrubText
               text={lead}
-              className="mt-6 text-[clamp(1.5rem,2.6vw,2.15rem)] font-medium leading-[1.3] tracking-[-0.02em] text-ink"
+              className="mt-6 text-[clamp(1.2rem,1.9vw,1.5rem)] font-medium leading-[1.3] tracking-[-0.02em] text-ink"
             />
           ) : null}
 
@@ -59,7 +59,7 @@ export function About() {
                   data-reveal
                   className={`py-6 ${index > 0 ? "border-l-2 border-line pl-4 sm:pl-6" : "pr-4"}`}
                 >
-                  <p className="text-[clamp(1.6rem,3.4vw,2.6rem)] font-extrabold tracking-[-0.04em] text-ink">
+                  <p className="text-[clamp(1.4rem,2.3vw,1.9rem)] font-extrabold tracking-[-0.04em] text-ink">
                     {stat.value}
                   </p>
                   <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">

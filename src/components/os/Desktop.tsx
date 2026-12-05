@@ -164,18 +164,18 @@ export function Desktop() {
                 onDoubleClick={() => launch(id)}
                 onKeyDown={(event) => event.key === "Enter" && launch(id)}
                 aria-label={`${launcher.label} — double-click to open`}
-                className="absolute flex w-[96px] select-none flex-col items-center gap-1 rounded-lg p-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#d62828]"
+                className="absolute flex w-[96px] select-none flex-col items-center gap-1 rounded-lg p-1.5 outline-none focus-visible:ring-2 focus-visible:ring-[#0a84ff]/70"
                 style={{ left: pos[id].x, top: pos[id].y, touchAction: "none" }}
               >
-                <span className={`grid h-[62px] w-[72px] place-items-center rounded-lg ${active ? "bg-black/25" : ""}`}>
+                <span className={`grid h-[62px] w-[72px] place-items-center rounded-lg ${active ? "bg-black/20 ring-1 ring-white/25" : ""}`}>
                   <DesktopGlyph id={id} />
                 </span>
                 <span
-                  className={`max-w-full truncate rounded px-1.5 py-px text-[12px] font-semibold ${
+                  className={`max-w-full truncate rounded-[4px] px-1.5 py-px text-[12px] font-medium ${
                     active
-                      ? "bg-[#d62828] text-white"
+                      ? "bg-[#0a84ff] text-white"
                       : light
-                        ? "text-[#141414] [text-shadow:0_1px_0_rgba(255,255,255,.7)]"
+                        ? "text-[#1d1d1f] [text-shadow:0_1px_0_rgba(255,255,255,.7)]"
                         : "text-white [text-shadow:0_1px_3px_rgba(0,0,0,.8)]"
                   }`}
                 >
@@ -189,7 +189,7 @@ export function Desktop() {
       {band ? (
         <div
           aria-hidden
-          className="pointer-events-none fixed border border-[#d62828] bg-[#d62828]/15"
+          className="pointer-events-none fixed border border-white/60 bg-white/15"
           style={{
             left: Math.min(band.x0, band.x1),
             top: Math.min(band.y0, band.y1),
@@ -203,7 +203,7 @@ export function Desktop() {
         <div
           role="menu"
           onPointerDown={(event) => event.stopPropagation()}
-          className="fixed z-[9500] min-w-[220px] rounded-xl border-2 border-[#141414] bg-[#fffdfa] p-1.5 text-[13px] text-[#141414] shadow-[5px_5px_0_#141414]"
+          className="fixed z-[9500] min-w-[220px] rounded-[9px] border border-black/10 bg-[var(--os-popover)] p-[5px] text-[13px] text-ink shadow-[0_12px_38px_rgba(0,0,0,.22)] backdrop-blur-2xl dark:border-white/10"
           style={{ left: menu.x, top: menu.y }}
         >
           {[
@@ -221,7 +221,7 @@ export function Desktop() {
                 setMenu(null);
                 item.run();
               }}
-              className="block w-full rounded-md px-3 py-1.5 text-left hover:bg-[#d62828] hover:text-white"
+              className="block w-full rounded-[5px] px-2.5 py-[3px] text-left hover:bg-[#0a84ff] hover:text-white"
             >
               {item.label}
             </button>

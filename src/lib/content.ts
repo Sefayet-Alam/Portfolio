@@ -16,8 +16,30 @@ export type Entry = {
 export type Publication = Entry & {
   status?: string;
   kind?: string;
-  media?: { src: string; label?: string; caption?: string; tag?: string; credit?: string };
+  media?: {
+    src: string;
+    label?: string;
+    caption?: string;
+    tag?: string;
+    credit?: string;
+    creditUrl?: string;
+    position?: string;
+  };
+  results?: { value: string; label: string }[];
+  figures?: { src: string; caption?: string; credit?: string }[];
 };
+
+export type Award = Entry & {
+  contest?: string;
+  year?: number;
+  rank?: number | string;
+  field?: number;
+  team?: string;
+  category?: string;
+  featured?: boolean;
+};
+
+export type CpProfile = { judge: string; value: string; label: string; handle: string; url: string };
 
 export type Project = {
   name: string;
@@ -58,7 +80,8 @@ export const profile = data.profile as Profile;
 export const work = data.experience.work as Entry[];
 export const studies = data.experience.studies as Entry[];
 export const publications = data.highlights.publications as Publication[];
-export const awards = data.highlights.achievements as Entry[];
+export const awards = data.highlights.achievements as Award[];
+export const cpProfiles = (data.highlights.cpProfiles ?? []) as CpProfile[];
 export const projects = data.projects as Project[];
 export const certifications = (data.certifications ?? []) as Certification[];
 export const skills = data.skills as Record<string, string[]>;
@@ -97,4 +120,19 @@ export function yearOf(date: string) {
   const years = date.match(/\d{4}/g);
   if (!years) return date;
   return /present/i.test(date) ? `${years[0]} – now` : years[years.length - 1];
+}
+
+/** Ordinal suffix: 1 -> "1st", 22 -> "22nd". */
+export function ordinal(n: number) {
+  const s = ["th", "st", "nd", "rd"];
+  const v = n % 100;
+  return `${n}${s[(v - 20) % 10] || s[v] || s[0]}`;
+}
+
+/** "Top 7%" style percentile when both rank and field size are numeric. */
+export function topPercent(rank?: number | string, field?: number) {
+  if (typeof rank === "string") rank = Number(rank.match(/Top (\d+)/)?.[1] ?? NaN);
+  if (typeof rank !== "number" || Number.isNaN(rank) || !field) return null;
+  const pct = (rank / field) * 100;
+  return pct < 1 ? "Top 1%" : `Top ${Math.max(1, Math.round(pct))}%`;
 }

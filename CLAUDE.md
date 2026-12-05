@@ -9,26 +9,27 @@ Live at **https://sefayet-alam.vercel.app/** (Vercel, auto-deploys from `main`).
 
 Three surfaces in one Next.js app:
 
-1. **`/`** — the portfolio itself, in this order: Hero, About, Toolbox (skills),
-   Experience, Research, Work (projects), "The rest" (education, contests,
-   certificates), Contact footer.
-2. **`/fun`** — **SefOS**, a small macOS-style desktop: menu bar, desktop icons,
+1. **`/`** — the portfolio itself, in this order: Hero, About, Experience,
+   Education, Achievements, Research, Work (projects), Toolbox (skills),
+   Certificates, Contact footer.
+2. **`/fun`** — **SefOS**, a small general-macOS-style desktop: menu bar, desktop icons,
    draggable/resizable windows, dock, Finder, Photos (gallery of life stories),
    a working Terminal, a video player for project demos, and wallpaper switching.
    (It replaced the old canvas village in Dec 2026; the village is in git history.)
 3. **"Sef-AI-yet"** — a floating chat widget backed by RAG over a MongoDB knowledge base.
 
 Design intent: a recruiter should get the picture in 10–20 seconds. Keep the main
-site minimal and fast; keep gimmicks confined to `/fun`.
+site professional, minimal and fast: show impact (ranks, metrics, statuses) instead of
+long prose. Keep the playful, innovative parts confined to `/fun`.
 
 Design system ("Paper & Red", Dec 2026; inspired by aahil-khan.xyz for `/` and
-akshayabraham.vercel.app for `/fun`): warm paper background with a canvas
-"attention grid", Geist + Geist Mono, 2px ink borders with hard offset shadows
+akshayabraham.vercel.app for `/fun`): warm paper background with a CSS dot
+grid plus a canvas git commit graph in the side margins (`CommitGraph`), Geist + Geist Mono, 2px ink borders with hard offset shadows
 (`.hard-card`, `.hard-btn`, `.hard-btn-accent`, `.kicker` in `globals.css`), and a
 single signal-red accent used sparingly. Light theme is the default; dark ("ink")
 is available via the toggle. Tokens live at the top of `globals.css` (`--paper`,
 `--paper-2`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--accent-ink`,
-`--grid`, `--grid-glow`); older token names (`surface`, `raised`, `rule`, `signal`)
+`--grid`, `--grid-glow`, `--grid-dot`); older token names (`surface`, `raised`, `rule`, `signal`)
 are kept as aliases. No meta labels like "SECTION 01", no emoji, no AI-generated
 images.
 
@@ -60,7 +61,7 @@ There is no test suite. Verification = `npm run build` + `npm run lint` + clicki
 src/
   app/
     layout.tsx          fonts, ThemeProvider, SmoothScroll, ScrollRefresher, ChatWidgetGate
-    page.tsx            home — AttentionGrid + Header + sections + Footer
+    page.tsx            home — CommitGraph + Header + sections + Footer
     fun/page.tsx        SefOS (no header, no chat widget, no Lenis)
     publication/page.tsx  full research notebook (all papers + figures)
     api/
@@ -68,16 +69,19 @@ src/
       admin/route.ts    POST — reseed kb_chunks from portfolio.seed.json (token-gated in prod)
       media/route.ts    POST — Higgsfield image/video generation (UNCOMMITTED, unguarded)
   components/
-    background/         AttentionGrid (fixed canvas grid; cells near the pointer and a
-                        drifting focal point tint red; static under reduced motion).
+    background/         CommitGraph (fixed canvas: a git-style commit graph in the page
+                        margins; commits above the reading line fill in, HEAD pulses;
+                        dot grid is CSS; no pulse under reduced motion).
                         Rendered by the pages that want it, NOT the root layout
                         (rendering it in the layout caused a hydration mismatch on /fun).
     layout/             Header (active link from scroll position), Footer (#contact)
     motion/             primitives.tsx (Reveal, Rise/Line, ScrubText, ScaleIn — GSAP,
                         all no-ops under reduced motion), SmoothScroll, ScrollRefresher
-    sections/           Hero, About, Toolbox, Experience (sticky index + CaseCard),
-                        Research (animated MAGE-SBF pipeline), Work (alternating rows,
-                        VideoFacade), Rest (education/contests/certs), Publications (/publication)
+    sections/           Hero (name + whoami.ts code card), About, Experience (sticky
+                        index + CaseCard), Education, Achievements (CP ratings, featured
+                        ranks, full standings table), Research (paper cards with results
+                        and figures), Work (alternating rows, VideoFacade), Toolbox,
+                        Certificates (images + lightbox), Publications (/publication)
     ui/                 ChatWidget, ChatWidgetGate, ThemeToggle, SectionHead, VideoFacade
     os/                 SefOS: SefOS (root; desktop vs mobile springboard), OSContext
                         (window state, launchers, wallpaper), Window, MenuBar, Desktop,
@@ -113,7 +117,7 @@ Its top-level keys: `profile`, `highlights` (achievements + publications),
 Experience / Education specifics:
 - `experience.work` renders in the **Experience** section (`#experience`), most recent
   first. The "Current" badge is derived from `"Present"` in the entry's `date`.
-- `experience.studies` renders in the Education card of `Rest.tsx` (`#education`).
+- `experience.studies` renders in `Education.tsx` (`#education`).
   It stays under `experience.studies` on purpose: `src/lib/ai/seed.ts` reads that
   path to build the chat KB. Current entries: RUET B.Sc. CSE, New Govt. Degree
   College (HSC), Govt. Laboratory High School (SSC).
@@ -122,15 +126,27 @@ Experience / Education specifics:
 - The résumé is `public/resume.pdf` (linked via `profile.links.resume`). It is the
   source for experience/education content — update the PDF and the JSON together.
 
-Research (`highlights.publications`) renders in the Research section (first entry
-is the featured card) and on `/publication`. Optional per-entry fields: `status` (badge, e.g. "Submitted"),
-`kind` (kicker, e.g. "Conference paper · Multimodal AI") and `media`
-(`{src, label, caption, tag, credit?, creditUrl?}`; defaults to the word2vec plot).
+Research (`highlights.publications`) renders in the Research section (every paper
+gets an equal card) and on `/publication`. Optional per-entry fields: `status` (badge, e.g. "Submitted",
+shown as "Under review"), `kind` (kicker), `media` (`{src, label, caption, credit?, creditUrl?}`,
+the main figure), `results` (`[{value, label}]` headline metrics) and `figures`
+(`[{src, caption, credit}]`, extra figures shown on `/publication`). Figures were
+extracted from the owner's own manuscripts (`public/research/*.pdf|docx`), which are
+git-ignored and must stay off the public site until published. Every number in
+`results`/`bullets` must come from those manuscripts.
 Never present a submission as accepted/published until it is. MAGE-SBF is
 **accepted at ICCIT 2026** (29th ICCIT, IEEE Bangladesh Section, 18–20 Dec 2026,
 Cox's Bazar), confirmed by the owner in Nov 2026. Do not call it "published" or
 add an IEEE Xplore link until the proceedings are out. The IEEE Access manuscript
-is still under review. Its figure is `public/research/mage-sbf-pipeline.jpg`.
+is still under review (thesis: Bengali sarcasm cross-corpus transfer). The third
+paper, BanglaCyberBench, is in preparation. MAGE-SBF's accepted version uses CLIP
+**ViT-B/32** (not ViT-L/14).
+
+Achievements (`highlights.achievements`) entries carry `contest`, `year`, `rank`
+(number or "Top 20"), `field`, `team`, `category`, `featured`; the percentile is
+computed from rank/field (`topPercent` in `content.ts`). Judge ratings live in
+`highlights.cpProfiles`. Certificates (`certifications[]`) need an `image` in
+`public/certs/` to show a picture.
 
 Profile copy for the hero/about lives in `profile.statement` (supports `**bold**`),
 `profile.about[]`, `profile.stats[]` and `profile.portrait` (`public/images/portrait.jpg`,
@@ -138,8 +154,10 @@ cropped from `defense_pic.jpg` to remove an "AI-generated" watermark — keep th
 uncropped original out of git). Projects take optional `kind`, `year`, `pitch`,
 `poster`, `photo` fields for the Work rows.
 
-Navbar (`Header.tsx`, `nav` array): About, Experience, Research, Work, Contact →
-ids `about`, `experience`, `research`, `projects`, `contact`. Each `id` must match a
+Navbar (`Header.tsx`, `nav` array, full nav at `xl`, menu sheet below): About,
+Experience, Education, Achievements, Research, Projects, Certificates, Contact → ids
+`about`, `experience`, `education`, `achievements`, `research`, `projects`,
+`certificates`, `contact`. Each `id` must match a
 section `id`. Kickers are plain words (no numbering).
 
 SefOS content: Finder's tree is generated by `src/lib/os/fs.ts` from
@@ -147,7 +165,8 @@ SefOS content: Finder's tree is generated by `src/lib/os/fs.ts` from
 Research/*.paper, Documents/) and `fun.world.json` (Gallery albums: Roots, RUET &
 RAPL, Work & Projects, What's Next, plus a "Recent" album defined in `fs.ts`). So
 content edits flow into the desktop automatically. Wallpapers are in `os.json` +
-`public/os/wallpapers/` (four drawn SVGs and two of the owner's photos); the
+`public/os/wallpapers/` (four abstract gradient SVGs: Horizon (default), Dusk,
+Lagoon, Graphite, plus two of the owner's photos); the
 choice is saved in `localStorage["sefos:wallpaper"]`. `fun.world.json` still has
 village-only keys (`npcs`, `size`, `playerSpawn`) that nothing reads now.
 
@@ -198,13 +217,17 @@ route importing it fails hard without env. Vercel env changes need a redeploy.
 ## Conventions
 
 - Server-first: components are RSC unless they need state/effects/browser APIs.
-  `"use client"` is on the chat widget, ThemeToggle, Header, AttentionGrid, the
+  `"use client"` is on the chat widget, ThemeToggle, Header, CommitGraph, Certificates, the
   motion primitives, Experience/Research (scroll-linked), VideoFacade,
   `providers.tsx`, and everything under `os/`.
 - Named exports for components (`export function Hero`); default exports only where
   Next requires them (pages).
-- SefOS uses literal ink colours (`#141414`, `#faf8f5`) for its chrome so the
-  desktop looks the same in both themes; app content inside windows uses tokens.
+- SefOS looks like a general macOS desktop, not the site's Paper & Red style: no
+  hard borders/shadows and no red. The root has class `.sefos`, which re-points
+  the site tokens (white surfaces, hairline borders, soft shadows, system blue
+  `#0a84ff` accent, system font) plus `--os-*` vars (titlebar, sidebar, menu,
+  popover, hover), with `.dark .sefos` overrides. Use `.os-btn` / `.os-btn-primary`
+  for buttons inside SefOS, not `.hard-btn`. No Apple logo or Apple artwork.
 - Styling is Tailwind utility classes inline. Dark mode is always `dark:` paired —
   when adding a color, add its `dark:` counterpart.
 - API routes return `{ ok: true, ... }` / `{ ok: false, error }` and set

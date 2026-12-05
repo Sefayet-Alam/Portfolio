@@ -54,7 +54,7 @@ function Row({ project, index }: { project: Project; index: number }) {
         </p>
         <h3
           data-reveal
-          className="mt-3 text-[clamp(1.9rem,3.6vw,3rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-ink"
+          className="mt-3 text-[clamp(1.45rem,2.3vw,1.9rem)] font-extrabold leading-[1.02] tracking-[-0.04em] text-ink"
         >
           {title}
         </h3>
@@ -102,7 +102,7 @@ function Row({ project, index }: { project: Project; index: number }) {
 
 export function Work() {
   return (
-    <section id="projects" className="py-24 md:py-36">
+    <section id="projects" className="py-20 md:py-28">
       <SectionHead
         kicker="Selected work"
         title="Things I’ve shipped"

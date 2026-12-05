@@ -94,7 +94,7 @@ export function Experience() {
   }, []);
 
   return (
-    <section id="experience" className="py-24 md:py-36">
+    <section id="experience" className="py-20 md:py-28">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHead kicker="Experience" title="Where I’ve been" />

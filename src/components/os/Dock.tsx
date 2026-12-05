@@ -62,7 +62,7 @@ export function Dock() {
           setMouseX(null);
           setCenters(null);
         }}
-        className="pointer-events-auto flex items-end gap-2 rounded-[22px] border-2 border-[#141414] bg-[#faf8f5]/70 px-3 pb-2 pt-2 shadow-[5px_5px_0_#141414] backdrop-blur-xl"
+        className="pointer-events-auto flex items-end gap-1.5 rounded-[20px] border border-white/25 bg-white/20 px-2 pb-1 pt-1.5 shadow-[0_10px_40px_rgba(0,0,0,.25),inset_0_0_0_0.5px_rgba(255,255,255,.2)] backdrop-blur-2xl backdrop-saturate-150 dark:bg-black/25"
       >
         {items.map((id, index) => {
           const launcher = LAUNCHERS[id];
@@ -70,7 +70,7 @@ export function Dock() {
           const running = wm.windows.some((w) => w.app === launcher.app && (!launcher.folder || w.title === launcher.label));
           return (
             <div key={id} className="flex items-end">
-              {index === items.length - 1 ? <span className="mr-2 h-12 w-[2px] self-center bg-[#141414]/25" aria-hidden /> : null}
+              {index === items.length - 1 ? <span className="mx-1.5 h-11 w-px self-center bg-white/35" aria-hidden /> : null}
               <button
                 ref={(el) => {
                   refs.current[id] = el;
@@ -82,7 +82,7 @@ export function Dock() {
                 className={`group relative flex flex-col items-center ${bouncing === id ? "animate-dock-bounce" : ""}`}
                 style={{ width: size, transition: mouseX === null ? "width 200ms ease-out" : undefined }}
               >
-                <span className="pointer-events-none absolute -top-9 whitespace-nowrap rounded-md border-2 border-[#141414] bg-[#fffdfa] px-2 py-0.5 text-[12px] font-semibold text-[#141414] opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="pointer-events-none absolute -top-9 whitespace-nowrap rounded-md border border-black/10 bg-[var(--os-popover)] px-2.5 py-0.5 text-[12px] font-medium text-ink shadow-[0_4px_14px_rgba(0,0,0,.2)] backdrop-blur-xl opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                   {launcher.label}
                 </span>
                 {launcher.folder ? (
@@ -92,7 +92,7 @@ export function Dock() {
                 ) : (
                   <AppTile app={launcher.app} size={size} />
                 )}
-                <span className={`mt-1 h-1 w-1 rounded-full ${running ? "bg-[#141414]" : "bg-transparent"}`} aria-hidden />
+                <span className={`mt-1 h-1 w-1 rounded-full ${running ? "bg-white/90 shadow-[0_0_2px_rgba(0,0,0,.5)]" : "bg-transparent"}`} aria-hidden />
               </button>
             </div>
           );

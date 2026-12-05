@@ -16,12 +16,12 @@ export function SectionHead({ kicker, title, intro, className }: SectionHeadProp
       </p>
       <h2
         data-reveal
-        className="mt-4 text-[clamp(2.1rem,4.4vw,3.4rem)] font-extrabold leading-[1.02] tracking-[-0.035em] text-ink"
+        className="mt-4 text-[clamp(1.7rem,2.9vw,2.4rem)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink"
       >
         {title}
       </h2>
       {intro ? (
-        <p data-reveal className="mt-4 max-w-2xl text-lg leading-8 text-muted">
+        <p data-reveal className="mt-3 max-w-2xl text-[16px] leading-7 text-muted">
           {intro}
         </p>
       ) : null}

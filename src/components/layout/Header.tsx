@@ -14,8 +14,11 @@ type HeaderProps = {
 const nav = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
+  { id: "achievements", label: "Achievements" },
   { id: "research", label: "Research" },
-  { id: "projects", label: "Work" },
+  { id: "projects", label: "Projects" },
+  { id: "certificates", label: "Certificates" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -79,7 +82,7 @@ export function Header({ resumeHref }: HeaderProps) {
           SA
         </a>
 
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary">
           {nav.map((item) => {
             const isActive = active === item.id;
             return (
@@ -88,14 +91,14 @@ export function Header({ resumeHref }: HeaderProps) {
                 href={`#${item.id}`}
                 onClick={go(item.id)}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative px-3 py-2 text-[15px] font-medium transition-colors duration-200 hover:text-ink ${
+                className={`relative px-2.5 py-2 text-[14px] font-medium transition-colors duration-200 hover:text-ink ${
                   isActive ? "text-ink" : "text-muted"
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden
-                  className={`absolute inset-x-3 -bottom-0.5 h-[2px] origin-left bg-accent transition-transform duration-300 ease-out ${
+                  className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] origin-left bg-accent transition-transform duration-300 ease-out ${
                     isActive ? "scale-x-100" : "scale-x-0"
                   }`}
                 />
@@ -128,7 +131,7 @@ export function Header({ resumeHref }: HeaderProps) {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="grid h-11 w-11 place-items-center rounded-full border-2 border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border-2 border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] xl:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
@@ -136,7 +139,7 @@ export function Header({ resumeHref }: HeaderProps) {
       </div>
 
       {open && (
-        <div className="border-t-2 border-line bg-paper px-5 pb-6 md:hidden">
+        <div className="border-t-2 border-line bg-paper px-5 pb-6 xl:hidden">
           <nav className="grid py-2" aria-label="Mobile">
             {nav.map((item) => (
               <a

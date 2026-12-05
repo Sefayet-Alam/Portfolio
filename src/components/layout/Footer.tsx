@@ -21,7 +21,7 @@ export function Footer() {
           </p>
           <h2
             data-reveal
-            className="mt-5 text-[clamp(2.8rem,7vw,6rem)] font-black leading-[0.95] tracking-[-0.05em] text-ink"
+            className="mt-5 text-[clamp(2rem,4.2vw,3.2rem)] font-black leading-[0.95] tracking-[-0.05em] text-ink"
           >
             Let’s build something<span className="text-accent">.</span>
           </h2>
@@ -32,7 +32,7 @@ export function Footer() {
           <a
             data-reveal
             href={`mailto:${profile.email}`}
-            className="group mt-10 inline-block max-w-full break-all text-[clamp(1.4rem,3.6vw,2.6rem)] font-bold tracking-[-0.03em] text-ink"
+            className="group mt-10 inline-block max-w-full break-all text-[clamp(1.1rem,2.2vw,1.6rem)] font-bold tracking-[-0.03em] text-ink"
           >
             {profile.email}
             <span className="mt-1 block h-[4px] origin-left bg-accent transition-transform duration-500 ease-out group-hover:scale-x-[1.03]" />

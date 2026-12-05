@@ -62,8 +62,8 @@ export function Finder({ win }: { win: Win }) {
 
   return (
     <div className="flex h-full min-h-0">
-      <nav aria-label="Favourites" className="hidden w-44 shrink-0 flex-col gap-0.5 border-r-2 border-[#141414] bg-paper-2 p-3 sm:flex">
-        <p className="px-2 pb-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">Favourites</p>
+      <nav aria-label="Favourites" className="hidden w-44 shrink-0 flex-col gap-0.5 border-r border-line bg-[var(--os-sidebar)] p-2.5 sm:flex">
+        <p className="px-2 pb-1 text-[11px] font-semibold text-muted">Favourites</p>
         {FAVOURITES.map((fav) => {
           const active = path === fav.path;
           return (
@@ -72,10 +72,10 @@ export function Finder({ win }: { win: Win }) {
               type="button"
               onClick={() => go(fav.path)}
               className={`flex items-center gap-2 rounded-lg px-2 py-1.5 text-left text-[13px] font-medium ${
-                active ? "bg-accent text-accent-ink" : "text-ink hover:bg-black/5"
+                active ? "bg-black/10 text-ink dark:bg-white/15" : "text-ink hover:bg-[var(--os-hover)]"
               }`}
             >
-              <span className={`h-2 w-2 ${active ? "bg-accent-ink" : "bg-accent"}`} aria-hidden />
+              <span className="h-3.5 w-3.5 shrink-0 rounded-[3px] bg-gradient-to-b from-[#8fcbff] to-[#3f97e3]" aria-hidden />
               {fav.label}
             </button>
           );
@@ -158,7 +158,7 @@ export function Finder({ win }: { win: Win }) {
                     onDoubleClick={() => open(item)}
                     onKeyDown={(event) => event.key === "Enter" && open(item)}
                     className={`flex w-full flex-col items-center gap-1.5 rounded-lg p-2 text-center outline-none ${
-                      selected === item.path ? "bg-accent-soft ring-2 ring-accent" : "hover:bg-black/5"
+                      selected === item.path ? "bg-black/10 dark:bg-white/15" : "hover:bg-[var(--os-hover)]"
                     }`}
                   >
                     <span className="grid h-16 place-items-center">
@@ -185,7 +185,7 @@ export function Finder({ win }: { win: Win }) {
                     onClick={() => setSelected(item.path)}
                     onDoubleClick={() => open(item)}
                     onKeyDown={(event) => event.key === "Enter" && open(item)}
-                    className={`cursor-default outline-none ${selected === item.path ? "bg-accent text-accent-ink" : "odd:bg-black/[.03]"}`}
+                    className={`cursor-default outline-none ${selected === item.path ? "bg-[#0a84ff] text-white" : "odd:bg-black/[.03] dark:odd:bg-white/[.04]"}`}
                   >
                     <td className="flex items-center gap-2 py-1.5 pl-1">
                       <NodeIcon node={item} size={20} />

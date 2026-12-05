@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { AttentionGrid } from "@/components/background/AttentionGrid";
+import { CommitGraph } from "@/components/background/CommitGraph";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Publications } from "@/components/sections/Publications";
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 export default function PublicationsPage() {
   return (
     <main className="min-h-screen w-full max-w-full overflow-x-clip">
-      <AttentionGrid />
+      <CommitGraph />
       <Header resumeHref={profile.links.resume} />
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <Publications />

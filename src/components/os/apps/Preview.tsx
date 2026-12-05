@@ -17,21 +17,21 @@ export function Preview({ win }: { win: Win }) {
     <article className="h-full overflow-auto bg-card px-7 py-7 sm:px-10">
       <div className="flex items-start gap-4">
         {doc.logo ? (
-          <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 border-[#141414] bg-white">
+          <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-line bg-white">
             <Image src={doc.logo} alt="" fill sizes="56px" className="object-contain p-1" />
           </span>
         ) : null}
         <div className="min-w-0">
           {doc.meta ? (
-            <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{doc.meta}</p>
+            <p className="text-[12px] font-medium text-muted">{doc.meta}</p>
           ) : null}
-          <h1 className="mt-1 text-2xl font-extrabold leading-tight tracking-[-0.03em]">{doc.heading}</h1>
+          <h1 className="mt-1 text-2xl font-bold leading-tight tracking-[-0.02em]">{doc.heading}</h1>
           {doc.subheading ? <p className="mt-1 text-[15px] text-muted">{doc.subheading}</p> : null}
         </div>
       </div>
 
       {doc.image ? (
-        <div className="relative mt-6 aspect-video overflow-hidden rounded-xl border-2 border-[#141414] bg-white">
+        <div className="relative mt-6 aspect-video overflow-hidden rounded-xl border border-line bg-white">
           <Image src={doc.image} alt="" fill sizes="640px" className="object-contain" />
         </div>
       ) : null}
@@ -46,7 +46,7 @@ export function Preview({ win }: { win: Win }) {
         <ul className="mt-5 space-y-2.5">
           {doc.bullets.map((bullet) => (
             <li key={bullet} className="flex gap-3 text-[15px] leading-7 text-ink/85">
-              <span className="mt-[0.55rem] h-2 w-2 shrink-0 bg-accent" aria-hidden />
+              <span className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-muted" aria-hidden />
               {bullet}
             </li>
           ))}
@@ -61,7 +61,7 @@ export function Preview({ win }: { win: Win }) {
               href={link.url}
               target={link.url.startsWith("/") ? "_self" : "_blank"}
               rel="noreferrer"
-              className="hard-btn"
+              className="os-btn"
             >
               {link.label}
               <ArrowUpRight size={15} />

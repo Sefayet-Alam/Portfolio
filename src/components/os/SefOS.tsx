@@ -26,7 +26,7 @@ function Wallpaper() {
   }, [wallpaper.id]);
 
   return (
-    <div className="absolute inset-0 bg-[#141414]" aria-hidden>
+    <div className="absolute inset-0 bg-[#1c1c1e]" aria-hidden>
       {wallpapers
         .filter((w) => shown.includes(w.id))
         .map((w) => (
@@ -42,7 +42,7 @@ function Wallpaper() {
           />
         ))}
       {wallpaper.credit ? (
-        <p className="absolute bottom-24 left-4 font-mono text-[10px] uppercase tracking-[0.14em] text-white/70 [text-shadow:0_1px_2px_rgba(0,0,0,.8)]">
+        <p className="absolute bottom-24 left-4 text-[11px] text-white/70 [text-shadow:0_1px_2px_rgba(0,0,0,.8)]">
           {wallpaper.credit}
         </p>
       ) : null}
@@ -76,15 +76,15 @@ function MobileIcon({ id, onOpen, light }: { id: string; onOpen: (id: string) =>
   return (
     <button type="button" onClick={() => onOpen(id)} className="flex flex-col items-center gap-1.5">
       {launcher.folder ? (
-        <span className="grid h-[60px] w-[60px] place-items-center rounded-[16px] border-2 border-[#141414] bg-[#faf8f5] shadow-[3px_3px_0_#141414]">
+        <span className="grid h-[60px] w-[60px] place-items-center rounded-[14px] bg-white/25 shadow-[0_2px_6px_rgba(0,0,0,.2)] backdrop-blur-md">
           <FolderIcon size={42} />
         </span>
       ) : (
         <AppTile app={launcher.app} size={60} />
       )}
       <span
-        className={`text-[12px] font-semibold ${
-          light ? "text-[#141414] [text-shadow:0_1px_0_rgba(255,255,255,.7)]" : "text-white [text-shadow:0_1px_3px_rgba(0,0,0,.8)]"
+        className={`text-[12px] font-medium ${
+          light ? "text-[#1d1d1f] [text-shadow:0_1px_0_rgba(255,255,255,.7)]" : "text-white [text-shadow:0_1px_3px_rgba(0,0,0,.8)]"
         }`}
       >
         {launcher.label.replace(".pdf", "")}
@@ -118,7 +118,7 @@ function MobileShell() {
       <div className="absolute inset-0 flex flex-col px-5 pb-5 pt-3">
         <div
           className={`flex items-center justify-between text-[13px] font-semibold ${
-            light ? "text-[#141414]" : "text-white [text-shadow:0_1px_3px_rgba(0,0,0,.7)]"
+            light ? "text-[#1d1d1f]" : "text-white [text-shadow:0_1px_3px_rgba(0,0,0,.5)]"
           }`}
         >
           <Link href="/" className="inline-flex min-h-11 items-center gap-1">
@@ -131,7 +131,7 @@ function MobileShell() {
             <MobileIcon key={id} id={id} onOpen={open} light={light} />
           ))}
         </div>
-        <div className="mt-auto flex justify-around rounded-[26px] border-2 border-[#141414] bg-[#faf8f5]/60 px-4 py-3 backdrop-blur-xl">
+        <div className="mt-auto flex justify-around rounded-[30px] bg-white/25 px-4 py-3 backdrop-blur-2xl backdrop-saturate-150">
           {MOBILE_DOCK.map((id) => (
             <button key={id} type="button" aria-label={LAUNCHERS[id].label} onClick={() => open(id)}>
               <AppTile app={LAUNCHERS[id].app} size={56} />
@@ -141,8 +141,8 @@ function MobileShell() {
       </div>
 
       {top ? (
-        <section role="dialog" aria-label={top.title} className="sheet-in absolute inset-0 z-50 flex flex-col bg-card text-ink">
-          <header className="flex h-12 shrink-0 items-center gap-2 border-b-2 border-[#141414] bg-paper-2 px-2">
+        <section role="dialog" aria-label={top.title} className="sheet-in absolute inset-0 z-50 flex flex-col bg-paper text-ink">
+          <header className="flex h-12 shrink-0 items-center gap-2 border-b border-line bg-[var(--os-titlebar)] px-2">
             <button
               type="button"
               onClick={() => dispatch({ type: "close", id: top.id })}
@@ -150,7 +150,7 @@ function MobileShell() {
             >
               <ChevronLeft size={20} /> Home
             </button>
-            <p className="min-w-0 flex-1 truncate pr-16 text-center text-[15px] font-bold">{top.title}</p>
+            <p className="min-w-0 flex-1 truncate pr-16 text-center text-[15px] font-semibold">{top.title}</p>
           </header>
           <div className="relative min-h-0 flex-1">
             <AppContent win={top} compact />
@@ -173,7 +173,7 @@ export function SefOS() {
   }, []);
 
   return (
-    <main className="fixed inset-0 overflow-hidden bg-[#0f0f10] font-sans" aria-label={`${os.name} desktop`}>
+    <main className="sefos fixed inset-0 overflow-hidden bg-black" aria-label={`${os.name} desktop`}>
       <h1 className="sr-only">SefOS: Sefayet Alam&apos;s portfolio as a desktop</h1>
       {mode ? (
         <OSProvider mobile={mode === "mobile"}>

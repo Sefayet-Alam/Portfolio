@@ -20,13 +20,13 @@ export function Publications() {
           </p>
           <h1
             data-reveal
-            className="mt-4 text-[clamp(2.6rem,6vw,4.6rem)] font-black leading-[0.95] tracking-[-0.05em] text-ink"
+            className="mt-4 text-[clamp(2rem,4vw,3rem)] font-black leading-[0.95] tracking-[-0.05em] text-ink"
           >
             Papers & manuscripts<span className="text-accent">.</span>
           </h1>
           <p data-reveal className="mt-5 max-w-2xl text-lg leading-8 text-muted">
-            MAGE-SBF is accepted at ICCIT 2026. The NLP manuscripts are still under review or in progress, and each
-            status is shown as it stands.
+            One paper accepted at ICCIT 2026, a thesis manuscript under review at IEEE Access, and a benchmark
+            paper in preparation. Each status is shown as it stands.
           </p>
         </div>
         <a data-reveal href={profile.links.scholar} target="_blank" rel="noreferrer" className="hard-btn self-start">
@@ -49,7 +49,7 @@ export function Publications() {
             </div>
             <div className={`grid gap-8 p-6 sm:p-8 ${paper.media ? "lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]" : ""}`}>
               <div data-reveal>
-                <h2 className="text-[clamp(1.4rem,2.4vw,2rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink">
+                <h2 className="text-[clamp(1.2rem,1.9vw,1.55rem)] font-extrabold leading-[1.12] tracking-[-0.03em] text-ink">
                   {paper.title}
                 </h2>
                 <p className="mt-2 text-[15px] text-muted">{paper.org}</p>
@@ -61,23 +61,39 @@ export function Publications() {
                     </li>
                   ))}
                 </ul>
+                {paper.results?.length ? (
+                  <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+                    {paper.results.map((result) => (
+                      <div key={result.label} className="rounded-xl border-2 border-line bg-paper px-4 py-3">
+                        <dd className="text-[1.4rem] font-black leading-tight tracking-[-0.04em] text-ink">{result.value}</dd>
+                        <dt className="mt-1 text-[12px] leading-4 text-muted">{result.label}</dt>
+                      </div>
+                    ))}
+                  </dl>
+                ) : null}
               </div>
               {paper.media ? (
-                <figure data-reveal>
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-xl border-2 border-line bg-white">
-                    <Image
-                      src={paper.media.src}
-                      alt={paper.media.caption ?? paper.media.label ?? ""}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 440px"
-                      className="object-contain p-2"
-                    />
-                  </div>
-                  <figcaption className="mt-2 text-xs text-muted">
-                    {paper.media.caption}
-                    {paper.media.credit ? ` · ${paper.media.credit}` : ""}
-                  </figcaption>
-                </figure>
+                <div data-reveal className="space-y-6">
+                  {[{ src: paper.media.src, caption: paper.media.caption ?? paper.media.label, credit: paper.media.credit }, ...(paper.figures ?? [])].map(
+                    (figure) => (
+                      <figure key={figure.src}>
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-xl border-2 border-line bg-white">
+                          <Image
+                            src={figure.src}
+                            alt={figure.caption ?? ""}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 440px"
+                            className="object-contain p-2"
+                          />
+                        </div>
+                        <figcaption className="mt-2 text-xs text-muted">
+                          {figure.caption}
+                          {figure.credit ? ` · ${figure.credit}` : ""}
+                        </figcaption>
+                      </figure>
+                    ),
+                  )}
+                </div>
               ) : null}
             </div>
           </Reveal>

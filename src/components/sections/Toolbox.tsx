@@ -80,7 +80,7 @@ export function Toolbox() {
   );
 
   return (
-    <section id="skills" className="relative border-y-2 border-line bg-paper-2 pt-24 md:pt-32">
+    <section id="skills" className="relative border-y-2 border-line bg-paper-2 pt-20 md:pt-24">
       {/* Full-bleed band: break out of the page container. */}
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <SectionHead kicker="Toolbox" title="What I build with" />
@@ -109,7 +109,7 @@ export function Toolbox() {
 
       <div
         aria-hidden
-        className="marquee mt-20 flex overflow-hidden border-t-2 border-line bg-ink py-4 text-paper"
+        className="marquee mt-16 flex overflow-hidden border-t-2 border-line bg-ink py-4 text-paper"
       >
         {[0, 1].map((copy) => (
           <div key={copy} className="marquee-track flex shrink-0 items-center gap-8 pr-8">

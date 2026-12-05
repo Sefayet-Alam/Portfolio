@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Research manuscripts (unpublished / under review): keep out of git and off the public site
+public/research/*.pdf
+public/research/*.docx
+# Original portrait with an "AI-generated" watermark; only the cropped portrait.jpg is used
+public/images/defense_pic.jpg

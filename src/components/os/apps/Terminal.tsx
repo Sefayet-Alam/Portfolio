@@ -10,10 +10,10 @@ import { useOS } from "../OSContext";
 type Entry = { prompt?: string; lines: Line[] };
 
 const TONES: Record<NonNullable<Line["tone"]>, string> = {
-  out: "text-[#e9e6e1]",
-  err: "text-[#ff6b5e]",
-  accent: "text-[#ff4b3e]",
-  muted: "text-[#8c877f]",
+  out: "text-[#e5e5e5]",
+  err: "text-[#ff6b6b]",
+  accent: "text-[#5ac8fa]",
+  muted: "text-[#8e8e93]",
 };
 
 const BANNER: Line[] = [
@@ -100,11 +100,11 @@ export function Terminal({ win }: { win: Win }) {
     <div
       ref={scrollRef}
       onClick={() => inputRef.current?.focus()}
-      className="h-full overflow-auto bg-[#111113] px-4 py-3 font-mono text-[13px] leading-[1.6]"
+      className="h-full overflow-auto bg-[#1e1e1e] px-4 py-3 font-[Menlo,Monaco,ui-monospace,monospace] text-[12.5px] leading-[1.55]"
     >
       {log.map((entry, index) => (
         <div key={index}>
-          {entry.prompt ? <p className="whitespace-pre-wrap break-words text-[#e9e6e1]">{entry.prompt}</p> : null}
+          {entry.prompt ? <p className="whitespace-pre-wrap break-words text-[#e5e5e5]">{entry.prompt}</p> : null}
           {entry.lines.map((line, i) => (
             <p key={i} className={`min-h-[1.6em] whitespace-pre-wrap break-words ${TONES[line.tone ?? "out"]}`}>
               {line.text}
@@ -112,9 +112,9 @@ export function Terminal({ win }: { win: Win }) {
           ))}
         </div>
       ))}
-      <label className="flex items-center gap-2 text-[#e9e6e1]">
+      <label className="flex items-center gap-2 text-[#e5e5e5]">
         <span className="shrink-0">
-          <span className="text-[#ff4b3e]">sefayet@sefos</span> {displayPath(cwd)} %
+          <span className="text-[#32d74b]">sefayet@sefos</span> {displayPath(cwd)} %
         </span>
         <input
           ref={inputRef}
@@ -125,7 +125,7 @@ export function Terminal({ win }: { win: Win }) {
           spellCheck={false}
           autoCapitalize="off"
           autoComplete="off"
-          className="min-w-0 flex-1 bg-transparent text-[#e9e6e1] caret-[#ff4b3e] outline-none"
+          className="min-w-0 flex-1 bg-transparent text-[#e5e5e5] caret-[#e5e5e5] outline-none"
         />
       </label>
     </div>

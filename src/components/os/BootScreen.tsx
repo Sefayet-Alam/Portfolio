@@ -54,19 +54,19 @@ export function BootScreen({ onDone }: { onDone: () => void }) {
 
   return (
     <div
-      className="fixed inset-0 z-[10000] grid place-items-center bg-[#0f0f10] transition-opacity duration-300"
+      className="fixed inset-0 z-[10000] grid place-items-center bg-black transition-opacity duration-300"
       style={{ opacity: leaving ? 0 : 1 }}
       aria-label="SefOS is starting"
       role="status"
     >
       <div className="flex flex-col items-center">
-        <span className="grid h-20 w-20 place-items-center rounded-[22px] border-2 border-[#f4f2ee] bg-[#d62828] text-3xl font-black tracking-tight text-white shadow-[5px_5px_0_#f4f2ee]">
+        <span className="grid h-20 w-20 place-items-center text-[44px] font-semibold tracking-[-0.04em] text-white">
           SA
         </span>
-        <div className="mt-10 h-[5px] w-48 overflow-hidden rounded-full bg-white/15">
-          <div className="h-full rounded-full bg-[#f4f2ee]" style={{ width: `${progress * 100}%` }} />
+        <div className="mt-12 h-[5px] w-44 overflow-hidden rounded-full bg-white/20">
+          <div className="h-full rounded-full bg-white" style={{ width: `${progress * 100}%` }} />
         </div>
-        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/40">Click to skip</p>
+        <p className="mt-4 text-[11px] text-white/35">Click to skip</p>
       </div>
     </div>
   );
