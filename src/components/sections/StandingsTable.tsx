@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { ordinal, topPercent, type Award } from "@/lib/content";
 
 const MONTHS = [
@@ -53,8 +54,8 @@ function CategoryTag({ category }: { category?: string }) {
   );
 }
 
-/** One row of filter chips (a radio group, so the active choice is announced). */
-function ChipGroup({
+/** A compact native dropdown; options that would return nothing are disabled. */
+function FilterSelect({
   label,
   options,
   value,
@@ -67,47 +68,25 @@ function ChipGroup({
   onChange: (value: string) => void;
   counts: Record<string, number>;
 }) {
+  const active = value !== ALL;
   return (
-    <div className="sm:flex sm:items-center sm:gap-2">
-      <span className="mb-1.5 block w-[74px] shrink-0 font-mono text-[10px] uppercase tracking-[0.14em] text-muted sm:mb-0">
-        {label}
-      </span>
-      {/* One scrollable line on phones, wrapping on wider screens. */}
-      <div
-        role="radiogroup"
-        aria-label={label}
-        className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden"
+    <label className="relative block min-w-0">
+      <span className="sr-only">{label}</span>
+      <select
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className={`h-9 w-full min-w-0 cursor-pointer appearance-none truncate rounded-full border bg-card pl-3 pr-7 text-[12px] sm:pl-3.5 sm:pr-8 sm:text-[12.5px] font-medium text-ink outline-none transition-colors focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/40 sm:w-auto ${
+          active ? "border-accent" : "border-rule-strong hover:border-accent"
+        }`}
       >
-        {options.map((option) => {
-          const active = option === value;
-          const empty = !active && !counts[option];
-          return (
-            <button
-              key={option}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              disabled={empty}
-              onClick={() => onChange(option)}
-              className={`inline-flex min-h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[12px] font-medium transition-colors duration-200 ${
-                active
-                  ? "border-transparent bg-gold text-accent-ink"
-                  : empty
-                    ? "cursor-not-allowed border-rule bg-transparent text-muted opacity-45"
-                    : "border-rule-strong bg-card text-ink hover:border-accent"
-              }`}
-            >
-              {option}
-              <span
-                className={`font-mono text-[10px] ${active ? "opacity-70" : "text-muted"}`}
-              >
-                {counts[option] ?? 0}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+        {options.map((option) => (
+          <option key={option} value={option} disabled={option !== value && !counts[option]}>
+            {option === ALL ? label : `${option} (${counts[option] ?? 0})`}
+          </option>
+        ))}
+      </select>
+      <ChevronDown size={14} aria-hidden className="pointer-events-none absolute right-2.5 top-1/2 sm:right-3 -translate-y-1/2 text-muted" />
+    </label>
   );
 }
 
@@ -159,43 +138,49 @@ export function StandingsTable({ standings }: { standings: Award[] }) {
 
   const rows = standings.filter((a) => matches(a));
   const filtered = year !== ALL || category !== ALL || format !== ALL;
+  const clear = () => {
+    setYear(ALL);
+    setCategory(ALL);
+    setFormat(ALL);
+  };
   const span = years.length > 1 ? `${years[years.length - 1]}–${years[1]}` : "";
 
   return (
     <>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line bg-paper-2 px-5 py-3">
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">
-          All standings
+      {/* Heading, count and filters on one line (filters drop to their own row on phones). */}
+      <div className="flex flex-col gap-3 border-b border-line bg-paper-2 px-5 py-3 md:flex-row md:items-center md:justify-between">
+        <p className="flex items-baseline gap-3 whitespace-nowrap">
+          <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-ink">All standings</span>
+          <span className="font-mono text-[11px] text-muted" aria-live="polite">
+            {filtered ? `${rows.length} of ${standings.length}` : `${standings.length} contests · ${span}`}
+          </span>
+          {filtered ? (
+            <button
+              type="button"
+              onClick={clear}
+              className="font-mono text-[11px] font-semibold text-gold underline decoration-accent/50 underline-offset-4 hover:decoration-accent"
+            >
+              Clear
+            </button>
+          ) : null}
         </p>
-        <p className="font-mono text-[11px] text-muted" aria-live="polite">
-          {filtered
-            ? `${rows.length} of ${standings.length} contests`
-            : `${standings.length} contests · ${span}`}
-        </p>
-      </div>
-
-      <div className="space-y-2.5 border-b border-rule-strong px-5 py-4">
-        <ChipGroup
-          label="Year"
-          options={years}
-          value={year}
-          onChange={setYear}
-          counts={countFor("year", (a) => String(a.year))}
-        />
-        <ChipGroup
-          label="Category"
-          options={categories}
-          value={category}
-          onChange={setCategory}
-          counts={countFor("category", (a) => a.category ?? "")}
-        />
-        <ChipGroup
-          label="Format"
-          options={[ALL, "Team", "Individual"]}
-          value={format}
-          onChange={setFormat}
-          counts={countFor("format", formatOf)}
-        />
+        <div className="grid grid-cols-[0.78fr_1.2fr_1fr] gap-2 sm:flex sm:items-center">
+          <FilterSelect label="Year" options={years} value={year} onChange={setYear} counts={countFor("year", (a) => String(a.year))} />
+          <FilterSelect
+            label="Category"
+            options={categories}
+            value={category}
+            onChange={setCategory}
+            counts={countFor("category", (a) => a.category ?? "")}
+          />
+          <FilterSelect
+            label="Format"
+            options={[ALL, "Team", "Individual"]}
+            value={format}
+            onChange={setFormat}
+            counts={countFor("format", formatOf)}
+          />
+        </div>
       </div>
 
       <div className="hidden grid-cols-[84px_minmax(0,1fr)_88px_120px_170px_88px] gap-4 border-b border-rule-strong px-5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-muted md:grid">
@@ -269,11 +254,7 @@ export function StandingsTable({ standings }: { standings: Award[] }) {
           </p>
           <button
             type="button"
-            onClick={() => {
-              setYear(ALL);
-              setCategory(ALL);
-              setFormat(ALL);
-            }}
+            onClick={clear}
             className="hard-btn"
           >
             Clear filters

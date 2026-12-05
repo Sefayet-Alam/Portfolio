@@ -169,7 +169,8 @@ Achievements (`highlights.achievements`) entries carry `contest`, `year`, `rank`
 (1-12, only when verified; shown as "Dec 2025") and `fieldExact` (no "+" after the
 field size); the percentile is computed from rank/field (`topPercent` in `content.ts`).
 The full standings table (`StandingsTable.tsx`, client) has Year / Category / Format
-filter chips with live counts; chips that would return nothing are disabled. Judge ratings live in
+dropdowns on the same line as its heading (owner wants it simple: no chip rows); options
+show live counts and ones that would return nothing are disabled. Judge ratings live in
 `highlights.cpProfiles`. Certificates (`certifications[]`) need an `image` in
 `public/certs/` to show a picture.
 
