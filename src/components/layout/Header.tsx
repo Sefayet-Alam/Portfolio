@@ -28,6 +28,11 @@ export function Header({ resumeHref }: HeaderProps) {
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 8);
+      // Off the home page (e.g. /publication) only Research applies.
+      if (!document.getElementById(nav[0].id)) {
+        setActive(window.location.pathname.startsWith("/publication") ? "research" : "");
+        return;
+      }
       const line = window.innerHeight * 0.4;
       let current = nav[0].id;
       for (const item of nav) {

@@ -167,7 +167,7 @@ export function AttentionGrid() {
   }, []);
 
   return (
-    <div aria-hidden className="pointer-events-none fixed inset-0 z-0">
+    <div aria-hidden className="pointer-events-none fixed inset-0 -z-10">
       <canvas ref={canvasRef} className="block h-full w-full" />
       {/* Soft paper vignette so the grid fades toward the edges. */}
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_40%,var(--paper)_100%)] opacity-70" />

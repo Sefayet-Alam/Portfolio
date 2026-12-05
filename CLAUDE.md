@@ -9,13 +9,28 @@ Live at **https://sefayet-alam.vercel.app/** (Vercel, auto-deploys from `main`).
 
 Three surfaces in one Next.js app:
 
-1. **`/`** — the portfolio itself, in this order: hero, 01 Experience, 02 Education,
-   03 Skills, 04 Projects, 05 Achievements, 06 Certifications.
-2. **`/fun`** — a hand-written 2D canvas "village" you walk around; houses open story overlays.
+1. **`/`** — the portfolio itself, in this order: Hero, About, Toolbox (skills),
+   Experience, Research, Work (projects), "The rest" (education, contests,
+   certificates), Contact footer.
+2. **`/fun`** — **SefOS**, a small macOS-style desktop: menu bar, desktop icons,
+   draggable/resizable windows, dock, Finder, Photos (gallery of life stories),
+   a working Terminal, a video player for project demos, and wallpaper switching.
+   (It replaced the old canvas village in Dec 2026; the village is in git history.)
 3. **"Sef-AI-yet"** — a floating chat widget backed by RAG over a MongoDB knowledge base.
 
 Design intent: a recruiter should get the picture in 10–20 seconds. Keep the main
 site minimal and fast; keep gimmicks confined to `/fun`.
+
+Design system ("Paper & Red", Dec 2026; inspired by aahil-khan.xyz for `/` and
+akshayabraham.vercel.app for `/fun`): warm paper background with a canvas
+"attention grid", Geist + Geist Mono, 2px ink borders with hard offset shadows
+(`.hard-card`, `.hard-btn`, `.hard-btn-accent`, `.kicker` in `globals.css`), and a
+single signal-red accent used sparingly. Light theme is the default; dark ("ink")
+is available via the toggle. Tokens live at the top of `globals.css` (`--paper`,
+`--paper-2`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--accent-ink`,
+`--grid`, `--grid-glow`); older token names (`surface`, `raised`, `rule`, `signal`)
+are kept as aliases. No meta labels like "SECTION 01", no emoji, no AI-generated
+images.
 
 ## Commands
 
@@ -33,10 +48,10 @@ There is no test suite. Verification = `npm run build` + `npm run lint` + clicki
 - **Next.js 16 App Router**, React 19, React Compiler enabled (`reactCompiler: true` in `next.config.ts`, `babel-plugin-react-compiler`)
 - **TypeScript strict**, path aliases `@/*` → `src/*` and `@components/*` → `src/components/*`
 - **Tailwind CSS v4** via `@tailwindcss/postcss` (note: both `tailwind.config.ts` and `tailwind.config.mjs` exist — v4 is CSS-first, so config files carry little weight; styling lives in `src/app/globals.css`)
-- **next-themes** for dark/light (`attribute="class"`, `defaultTheme="dark"`)
+- **next-themes** for dark/light (`attribute="class"`, `defaultTheme="light"`, `enableSystem={false}`)
+- **GSAP + ScrollTrigger** for scroll motion, **Lenis** for smooth scroll (skipped on `/fun` and under reduced motion)
 - **MongoDB** (`mongodb` driver, no ODM) — knowledge base only, not a general data store
 - **LangChain + Groq** (`@langchain/core`, `@langchain/groq`) for the chat assistant
-- **Kaboom** is a dependency but the `/fun` village is **not** built on it — `src/components/fun/village.ts` is a from-scratch canvas renderer/game loop (~1600 lines)
 - **@higgsfield/client** for AI image/video generation (uncommitted work-in-progress; see `HIGGSFIELD.md`)
 
 ## Layout
@@ -44,40 +59,46 @@ There is no test suite. Verification = `npm run build` + `npm run lint` + clicki
 ```
 src/
   app/
-    layout.tsx          ThemeProvider + SpatialField (bg) + CursorFx + ChatWidgetGate, wraps everything
-    page.tsx            home — composes sections from portfolio.seed.json
-    fun/page.tsx        full-screen village page (no header)
-    publication/page.tsx
+    layout.tsx          fonts, ThemeProvider, SmoothScroll, ScrollRefresher, ChatWidgetGate
+    page.tsx            home — AttentionGrid + Header + sections + Footer
+    fun/page.tsx        SefOS (no header, no chat widget, no Lenis)
+    publication/page.tsx  full research notebook (all papers + figures)
     api/
       chat/route.ts     POST — retrieve KB chunks, call Groq, return reply
       admin/route.ts    POST — reseed kb_chunks from portfolio.seed.json (token-gated in prod)
       media/route.ts    POST — Higgsfield image/video generation (UNCOMMITTED, unguarded)
   components/
-    layout/             Header, Footer, SpatialField (colour wash + vignette + grain) →
-                        NeuralField (canvas neural net; page scroll drives a forward
-                        pass input → output with a glowing scan band, static under
-                        prefers-reduced-motion, follows the theme class)
-    motion/             Reveal (headings), SectionMotion (per-section card entrances:
-                        slide=Experience, flip=Education, assemble=Skills, clip=Projects,
-                        cascade=Achievements, deal=Certifications; one-shot .beam-run
-                        border sweep on each card), PointerTilt, SmoothScroll (Lenis)
-    sections/           Hero, Experience, Education, Skills, Projects, Achievements,
-                        Certifications, Publications, Contact
-    ui/                 ChatWidget, ChatWidgetGate, BackgroundFx, CursorFx, IntroLoader,
-                        ThemeToggle, Card, Chip, Section
-    fun/                FunGameClient (dynamic, ssr:false) → FunGame → village.ts,
-                        plus FunOverlay / FunStoryOverlay / FunNpcOverlay
+    background/         AttentionGrid (fixed canvas grid; cells near the pointer and a
+                        drifting focal point tint red; static under reduced motion).
+                        Rendered by the pages that want it, NOT the root layout
+                        (rendering it in the layout caused a hydration mismatch on /fun).
+    layout/             Header (active link from scroll position), Footer (#contact)
+    motion/             primitives.tsx (Reveal, Rise/Line, ScrubText, ScaleIn — GSAP,
+                        all no-ops under reduced motion), SmoothScroll, ScrollRefresher
+    sections/           Hero, About, Toolbox, Experience (sticky index + CaseCard),
+                        Research (animated MAGE-SBF pipeline), Work (alternating rows,
+                        VideoFacade), Rest (education/contests/certs), Publications (/publication)
+    ui/                 ChatWidget, ChatWidgetGate, ThemeToggle, SectionHead, VideoFacade
+    os/                 SefOS: SefOS (root; desktop vs mobile springboard), OSContext
+                        (window state, launchers, wallpaper), Window, MenuBar, Desktop,
+                        Dock, BootScreen, AppContent, icons, apps/{Finder, Preview,
+                        Photos, Terminal, Misc (VideoPlayer, Browser, Resume, About, Settings)}
   content/
     portfolio.seed.json   SOURCE OF TRUTH for all site content
-    fun.world.json        village layout: neighborhoods, stops, NPCs
+    fun.world.json        life stories (neighborhoods[].stops[]) — feeds the SefOS Photos app
+    os.json               SefOS config only: wallpapers, desktop icons, dock order
     kb_chunks.seed.json
   lib/
+    content.ts  typed view of portfolio.seed.json + helpers (splitOrg, youtubeId, boldSegments…)
+    motion/     lenis.ts (startLenis, scrollToId)
+    os/         fs.ts (virtual file tree built from the content JSON), windows.ts
+                (window-manager reducer), terminal.ts (shell commands + Tab completion)
     ai/       groq.ts (model factory), retrieve.ts (Mongo $text search), prompt.ts, seed.ts
     db/       mongo.ts (globalThis-cached client), collections.ts (kb_chunks + index setup)
     media/    higgsfield.ts (server-only, UNCOMMITTED)
     utils/    rateLimit.ts, env.ts — both currently EMPTY files
 public/
-  projects/ certs/ logos/ images/ Screenshots/ fun/{avatars,stories}/ resume.pdf sounds/
+  projects/ certs/ logos/ images/ research/ Screenshots/ fun/stories/ os/wallpapers/ resume.pdf
 ```
 
 ## Content changes go in JSON, not JSX
@@ -92,8 +113,7 @@ Its top-level keys: `profile`, `highlights` (achievements + publications),
 Experience / Education specifics:
 - `experience.work` renders in the **Experience** section (`#experience`), most recent
   first. The "Current" badge is derived from `"Present"` in the entry's `date`.
-- `experience.studies` renders in the separate **Education** section (`#education`,
-  `Education.tsx`, which reuses the exported `JourneyCard` from `Experience.tsx`).
+- `experience.studies` renders in the Education card of `Rest.tsx` (`#education`).
   It stays under `experience.studies` on purpose: `src/lib/ai/seed.ts` reads that
   path to build the chat KB. Current entries: RUET B.Sc. CSE, New Govt. Degree
   College (HSC), Govt. Laboratory High School (SSC).
@@ -102,8 +122,8 @@ Experience / Education specifics:
 - The résumé is `public/resume.pdf` (linked via `profile.links.resume`). It is the
   source for experience/education content — update the PDF and the JSON together.
 
-Research (`highlights.publications`) renders as cards in the Achievements section
-and on `/publication`. Optional per-entry fields: `status` (badge, e.g. "Submitted"),
+Research (`highlights.publications`) renders in the Research section (first entry
+is the featured card) and on `/publication`. Optional per-entry fields: `status` (badge, e.g. "Submitted"),
 `kind` (kicker, e.g. "Conference paper · Multimodal AI") and `media`
 (`{src, label, caption, tag, credit?, creditUrl?}`; defaults to the word2vec plot).
 Never present a submission as accepted/published until it is. MAGE-SBF is
@@ -112,15 +132,24 @@ Cox's Bazar), confirmed by the owner in Nov 2026. Do not call it "published" or
 add an IEEE Xplore link until the proceedings are out. The IEEE Access manuscript
 is still under review. Its figure is `public/research/mage-sbf-pipeline.jpg`.
 
-Navbar labels (`src/components/layout/Header.tsx`, `nav` array) are deliberately
-formal: About, Experience, Education, Skills, Projects, Achievements, Certifications.
-Each `id` must match a section `id`. Section kickers are numbered 01–06 in page
-order; renumber them if a section is added or moved.
+Profile copy for the hero/about lives in `profile.statement` (supports `**bold**`),
+`profile.about[]`, `profile.stats[]` and `profile.portrait` (`public/images/portrait.jpg`,
+cropped from `defense_pic.jpg` to remove an "AI-generated" watermark — keep the
+uncropped original out of git). Projects take optional `kind`, `year`, `pitch`,
+`poster`, `photo` fields for the Work rows.
 
-The village is driven by `src/content/fun.world.json`
-(`seed`, `size`, `playerSpawn`, `neighborhoods[].stops[]`, `npcs[]`) with types
-declared at the top of `src/components/fun/village.ts`. Note the README references
-`public/fun/world.json` — that path is stale; the live file is in `src/content/`.
+Navbar (`Header.tsx`, `nav` array): About, Experience, Research, Work, Contact →
+ids `about`, `experience`, `research`, `projects`, `contact`. Each `id` must match a
+section `id`. Kickers are plain words (no numbering).
+
+SefOS content: Finder's tree is generated by `src/lib/os/fs.ts` from
+`portfolio.seed.json` (Projects/<name>/README.md + demo.mp4 + links, Experience/*.md,
+Research/*.paper, Documents/) and `fun.world.json` (Gallery albums: Roots, RUET &
+RAPL, Work & Projects, What's Next, plus a "Recent" album defined in `fs.ts`). So
+content edits flow into the desktop automatically. Wallpapers are in `os.json` +
+`public/os/wallpapers/` (four drawn SVGs and two of the owner's photos); the
+choice is saved in `localStorage["sefos:wallpaper"]`. `fun.world.json` still has
+village-only keys (`npcs`, `size`, `playerSpawn`) that nothing reads now.
 
 ## The AI assistant
 
@@ -169,10 +198,13 @@ route importing it fails hard without env. Vercel env changes need a redeploy.
 ## Conventions
 
 - Server-first: components are RSC unless they need state/effects/browser APIs.
-  `"use client"` is on `ChatWidget`, `ChatWidgetGate`, `CursorFx`, `BackgroundFx`,
-  `IntroLoader`, `ThemeToggle`, `providers.tsx`, and everything under `fun/`.
+  `"use client"` is on the chat widget, ThemeToggle, Header, AttentionGrid, the
+  motion primitives, Experience/Research (scroll-linked), VideoFacade,
+  `providers.tsx`, and everything under `os/`.
 - Named exports for components (`export function Hero`); default exports only where
-  Next requires them (pages, `FunGame`, `FunGameClient`).
+  Next requires them (pages).
+- SefOS uses literal ink colours (`#141414`, `#faf8f5`) for its chrome so the
+  desktop looks the same in both themes; app content inside windows uses tokens.
 - Styling is Tailwind utility classes inline. Dark mode is always `dark:` paired —
   when adding a color, add its `dark:` counterpart.
 - API routes return `{ ok: true, ... }` / `{ ok: false, error }` and set

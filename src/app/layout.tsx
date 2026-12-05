@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "next-themes";
-import { AttentionGrid } from "@/components/background/AttentionGrid";
 import { ChatWidgetGate } from "@/components/ui/ChatWidgetGate";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { ScrollRefresher } from "@/components/motion/ScrollRefresher";
@@ -47,7 +46,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ScrollRefresher />
 
           {/* z-0: decorative background only */}
-          <AttentionGrid />
 
           {/* z-10: page content */}
           <div className="layer-content">{children}</div>

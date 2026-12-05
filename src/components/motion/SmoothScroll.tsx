@@ -6,8 +6,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { scrollToId, startLenis } from "@/lib/motion/lenis";
 
 /**
- * Mounts Lenis everywhere except /fun, where the canvas owns input and
- * smooth scrolling would interfere with WASD movement.
+ * Mounts Lenis everywhere except /fun, where SefOS is a fixed full-screen
+ * desktop with its own scrolling windows.
  * Also skipped entirely under prefers-reduced-motion.
  */
 export function SmoothScroll() {
