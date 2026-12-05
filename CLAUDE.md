@@ -17,6 +17,8 @@ Three surfaces in one Next.js app:
    a working Terminal, a video player for project demos, and wallpaper switching.
    (It replaced the old canvas village in Dec 2026; the village is in git history.)
 3. **"Sef-AI-yet"** — a floating chat widget backed by RAG over a MongoDB knowledge base.
+   Launcher is a gold "Ask my AI" pill with a pulsing ring; the header "Ask AI" button
+   opens it via `window.dispatchEvent(new Event("open-chat"))`.
 
 Design intent: a recruiter should get the picture in 10–20 seconds. Keep the main
 site professional, minimal and fast: show impact (ranks, metrics, statuses) instead of
@@ -24,10 +26,11 @@ long prose. Keep the playful, innovative parts confined to `/fun`.
 
 Design system ("Ivory & Gold", Dec 2026; replaced "Paper & Red" at the owner's request —
 red/brutalist read as too common): white/ivory paper with a fixed warm gold aura
-(`.gold-aura`) and the canvas `LossLandscape` (gold contour lines, glowing basins,
-gradient-descent runs, twinkling glints at minima and fine gold dust). Geist + Geist Mono.
+(`.gold-aura`) and the canvas `ResearchField` (gold neural mesh with pulsing signals,
+plus animated ML "paper figures" in the margins). Geist + Geist Mono.
 Cards/buttons keep the old class names (`.hard-card`, `.hard-btn`, `.hard-btn-accent`,
-`.kicker` in `globals.css`) but are now hairline gold borders + soft warm shadows +
+`.kicker` in `globals.css`, inside `@layer components` so Tailwind utilities such as
+`hidden`/`px-*` can override them) but are now hairline gold borders + soft warm shadows +
 a gold top sheen. Gold usage: `bg-accent`/`.bg-gold` (gradient) for fills with
 `--accent-ink` dark text on top; `text-gold` (`--accent-text`, AA on white) for small
 gold text — never `text-accent` for small text on white (fails contrast);
@@ -68,7 +71,7 @@ There is no test suite. Verification = `npm run build` + `npm run lint` + clicki
 src/
   app/
     layout.tsx          fonts, ThemeProvider, SmoothScroll, ScrollRefresher, ChatWidgetGate
-    page.tsx            home — LossLandscape + Header + sections + Footer
+    page.tsx            home — ResearchField + Header + sections + Footer
     fun/page.tsx        SefOS (no header, no chat widget, no Lenis)
     publication/page.tsx  full research notebook (all papers + figures)
     api/
@@ -76,12 +79,13 @@ src/
       admin/route.ts    POST — reseed kb_chunks from portfolio.seed.json (token-gated in prod)
       media/route.ts    POST — Higgsfield image/video generation (UNCOMMITTED, unguarded)
   components/
-    background/         LossLandscape (gold aura div + two fixed canvases: contour lines of a
-                        seeded, non-repeating loss surface with scroll parallax, faded behind
-                        the reading column, gradient-descent runs θ₀ → θ* traced in the
-                        margins when first seen; plus a sparkle canvas — glints at minima
-                        and gold dust — at ~30 fps, paused when hidden, static under
-                        reduced motion).
+    background/         ResearchField (gold aura div + one fixed canvas: a seeded neural mesh
+                        over the whole page with signals pulsing along edges and twinkling
+                        nodes, faded behind the reading column; on wide screens, small
+                        animated "paper figures" with Fig. n captions in the margins —
+                        forward pass, attention heatmap, embedding clusters, 3×3 conv,
+                        train/val loss with early stopping. ~30 fps, paused when the tab
+                        is hidden, a still frame under reduced motion).
                         Rendered by the pages that want it, NOT the root layout
                         (rendering it in the layout caused a hydration mismatch on /fun).
     layout/             Header (active link from scroll position), Footer (#contact)
@@ -227,7 +231,7 @@ route importing it fails hard without env. Vercel env changes need a redeploy.
 ## Conventions
 
 - Server-first: components are RSC unless they need state/effects/browser APIs.
-  `"use client"` is on the chat widget, ThemeToggle, Header, LossLandscape, Certificates, the
+  `"use client"` is on the chat widget, ThemeToggle, Header, ResearchField, Certificates, the
   motion primitives, Experience/Research (scroll-linked), VideoFacade,
   `providers.tsx`, and everything under `os/`.
 - Named exports for components (`export function Hero`); default exports only where

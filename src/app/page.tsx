@@ -1,4 +1,4 @@
-import { LossLandscape } from "@/components/background/LossLandscape";
+import { ResearchField } from "@/components/background/ResearchField";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
@@ -26,7 +26,7 @@ export default function HomePage() {
     // overflow-x-clip keeps off-screen animation starts from causing a
     // horizontal scrollbar without breaking the sticky header.
     <main id="top" className="min-h-screen w-full max-w-full overflow-x-clip">
-      <LossLandscape />
+      <ResearchField />
       <Header resumeHref={profile.links.resume} />
 
       <Container>

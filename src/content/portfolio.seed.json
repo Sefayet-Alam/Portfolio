@@ -265,7 +265,7 @@
       {
         "logo": "/logos/codesam.png",
         "title": "Code Samurai 2024 — 14th",
-        "org": "14th place • Team: RUET_UNKNOWNS",
+        "org": "14th of 700+ teams • Team: RUET_UNKNOWNS",
         "date": "2024",
         "bullets": [
           "Finished 14th and advanced to the onsite round"
@@ -275,7 +275,8 @@
         "year": 2024,
         "rank": 14,
         "team": "RUET_UNKNOWNS",
-        "category": "Hackathon"
+        "category": "Hackathon",
+        "field": 700
       },
       {
         "logo": "/logos/buet.png",

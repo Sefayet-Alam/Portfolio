@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, X, Send } from "lucide-react";
+import { Sparkles, X, Send } from "lucide-react";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -88,11 +88,19 @@ export function ChatWidget() {
       {!open && (
         <button
           type="button"
-          aria-label="Open AI chat"
+          aria-label="Ask Sef-AI-yet, the AI assistant, about Sefayet"
           onClick={() => setOpen(true)}
-          className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-line bg-gold text-accent-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-lift)]"
+          className="chat-launcher group relative inline-flex h-14 items-center gap-3 rounded-full border border-[rgba(167,123,28,0.55)] bg-gold pl-2 pr-5 text-accent-ink shadow-[0_10px_30px_-8px_rgba(185,138,34,0.65)] transition-transform duration-200 hover:-translate-y-0.5"
         >
-          <MessageCircle className="h-6 w-6" />
+          <span aria-hidden className="chat-ping absolute inset-0 rounded-full" />
+          <span className="relative grid h-10 w-10 place-items-center rounded-full bg-accent-ink text-accent">
+            <Sparkles className="h-5 w-5 transition-transform duration-500 group-hover:rotate-12 group-hover:scale-110" />
+            <span aria-hidden className="absolute right-0.5 top-0.5 h-2.5 w-2.5 rounded-full border-2 border-accent-ink bg-[#34c759]" />
+          </span>
+          <span className="relative text-left leading-tight">
+            <span className="block text-[14px] font-bold">Ask my AI</span>
+            <span className="hidden text-[11px] font-medium opacity-80 sm:block">about my work, research, CP</span>
+          </span>
         </button>
       )}
 

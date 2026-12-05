@@ -67,7 +67,7 @@ export function Hero() {
         <div className="relative mt-5 w-fit">
           <Rise as="h1" className="text-[clamp(2.5rem,5.2vw,4.1rem)] font-black leading-[1.05] tracking-[-0.045em] text-ink">
             <Line>
-              Sefayet <span className="text-gold-grad">Alam.</span>
+              Khandoker Sefayet <span className="text-gold-grad">Alam.</span>
             </Line>
           </Rise>
           <Sparkles items={NAME_SPARKLES} />

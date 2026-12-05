@@ -108,6 +108,7 @@
    a faint gold sheen along the top edge. (Class names kept from
    the previous theme so every section picks this up.)
 ---------------------------------------------- */
+@layer components {
 .hard-card {
   position: relative;
   border: 1px solid var(--line);
@@ -142,6 +143,7 @@
   padding: 0 1.1rem;
   font-weight: 600;
   font-size: 0.95rem;
+  white-space: nowrap;
   box-shadow: var(--shadow-hard-sm);
   transition:
     transform 200ms var(--ease-out),
@@ -180,6 +182,7 @@
 }
 .hard-btn-accent:hover::after {
   transform: translateX(120%);
+}
 }
 
 /* Gold gradient text with a slow shimmer (decorative, large text only). */
@@ -501,4 +504,17 @@ html.lenis body {
 .bg-gold {
   background-image: var(--gold-grad);
   color: var(--accent-ink);
+}
+
+/* Chat launcher: a slow gold ring so the assistant is noticed, not ignored. */
+.chat-ping {
+  box-shadow: 0 0 0 0 rgba(212, 165, 55, 0.55);
+  animation: chat-ping 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+}
+@keyframes chat-ping {
+  0% { box-shadow: 0 0 0 0 rgba(212, 165, 55, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 16px rgba(212, 165, 55, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chat-ping { animation: none; }
 }
