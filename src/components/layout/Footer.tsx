@@ -80,7 +80,7 @@ export function Footer() {
           <p>
             {profile.name} · {profile.location}
           </p>
-          <p>Built with Next.js, GSAP and Lenis. Design inspired by aahil-khan.xyz.</p>
+          <p>Built with Next.js, GSAP and Lenis. </p>
         </div>
       </div>
     </footer>
