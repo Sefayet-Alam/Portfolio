@@ -1,31 +1,48 @@
 @config "../../tailwind.config.mjs";
 @import "tailwindcss";
 
+/* ---------------------------------------------
+   "Paper & Red" tokens (Dec 2026 redesign).
+   Light paper is the default; .dark is the "ink" theme.
+   Legacy names (surface, raised, signal, ...) are kept and
+   remapped so older components inherit the new palette.
+---------------------------------------------- */
 :root {
-  --header-offset: 104px;
+  --header-offset: 88px;
   color-scheme: light;
 
-  --surface: #f3f5fa;
-  --raised: #ffffff;
-  --raised-soft: rgba(255, 255, 255, 0.72);
-  --ink: #111522;
-  --muted: #626b7d;
-  --rule: rgba(20, 29, 49, 0.12);
-  --rule-strong: rgba(20, 29, 49, 0.22);
-  --accent: #5264e8;
-  --signal: #147f91;
+  --paper: #faf8f5;
+  --paper-2: #efece6;
+  --card: #ffffff;
+  --ink: #141414;
+  --muted: #5e5a55;
+  --line: #141414;
+  --accent: #d62828;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(82, 100, 232, 0.11);
-  --signal-soft: rgba(20, 127, 145, 0.1);
-  --shadow-ambient: 0 24px 80px rgba(45, 58, 104, 0.12);
-  --shadow-lift: 0 22px 55px rgba(45, 58, 104, 0.18);
-  --focus-ring: rgba(82, 100, 232, 0.48);
-  --plane-1: rgba(32, 45, 75, 0.055);
-  --plane-2: rgba(82, 100, 232, 0.09);
-  --plane-3: rgba(20, 127, 145, 0.085);
-  --radius-control: 12px;
+  --accent-soft: rgba(214, 40, 40, 0.1);
+  --grid: rgba(20, 20, 20, 0.065);
+  --grid-glow: 214, 40, 40;
+  --shadow-hard: 6px 6px 0 var(--line);
+  --shadow-hard-sm: 3px 3px 0 var(--line);
+
+  /* legacy aliases */
+  --surface: var(--paper);
+  --raised: var(--card);
+  --raised-soft: rgba(255, 255, 255, 0.82);
+  --rule: rgba(20, 20, 20, 0.14);
+  --rule-strong: rgba(20, 20, 20, 0.32);
+  --signal: var(--accent);
+  --signal-soft: var(--accent-soft);
+  --shadow-ambient: var(--shadow-hard);
+  --shadow-lift: 8px 8px 0 var(--line);
+  --focus-ring: var(--accent);
+  --plane-1: transparent;
+  --plane-2: transparent;
+  --plane-3: transparent;
+
+  --radius-control: 999px;
   --radius-card: 18px;
-  --radius-feature: 24px;
+  --radius-feature: 22px;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-spring: cubic-bezier(0.2, 0.85, 0.25, 1.12);
 }
@@ -33,27 +50,28 @@
 .dark {
   color-scheme: dark;
 
-  --surface: #090b12;
-  --raised: #111522;
-  --raised-soft: rgba(17, 21, 34, 0.76);
-  --ink: #f2f4f8;
-  --muted: #9aa3b5;
-  --rule: rgba(220, 228, 248, 0.12);
-  --rule-strong: rgba(220, 228, 248, 0.22);
-  --accent: #7c89ff;
-  --signal: #55d9e8;
-  --accent-ink: #090b12;
-  --accent-soft: rgba(124, 137, 255, 0.13);
-  --signal-soft: rgba(85, 217, 232, 0.1);
-  --shadow-ambient: 0 28px 90px rgba(0, 0, 0, 0.32);
-  --shadow-lift: 0 24px 64px rgba(0, 0, 0, 0.48);
-  --focus-ring: rgba(124, 137, 255, 0.58);
-  --plane-1: rgba(213, 222, 247, 0.045);
-  --plane-2: rgba(124, 137, 255, 0.11);
-  --plane-3: rgba(85, 217, 232, 0.08);
+  --paper: #0f0f10;
+  --paper-2: #17171a;
+  --card: #1b1b1e;
+  --ink: #f4f2ee;
+  --muted: #a39e97;
+  --line: #f4f2ee;
+  --accent: #ff4b3e;
+  --accent-ink: #0f0f10;
+  --accent-soft: rgba(255, 75, 62, 0.14);
+  --grid: rgba(255, 255, 255, 0.05);
+  --grid-glow: 255, 75, 62;
+
+  --raised-soft: rgba(27, 27, 30, 0.82);
+  --rule: rgba(244, 242, 238, 0.14);
+  --rule-strong: rgba(244, 242, 238, 0.32);
 }
 
 @theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-line: var(--line);
   --color-surface: var(--surface);
   --color-raised: var(--raised);
   --color-raised-soft: var(--raised-soft);
@@ -69,6 +87,71 @@
 
   --font-mono: var(--font-mono);
   --font-sans: var(--font-sans);
+}
+
+/* ---------------------------------------------
+   Signature primitives: ink border + hard offset shadow.
+   Hover presses the element into its shadow.
+---------------------------------------------- */
+.hard-card {
+  border: 2px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  box-shadow: var(--shadow-hard);
+}
+
+.hard-btn {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  padding: 0 1.1rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: var(--shadow-hard-sm);
+  transition:
+    transform 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out),
+    background-color 180ms ease;
+}
+
+.hard-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--line);
+}
+
+.hard-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--line);
+}
+
+.hard-btn-accent {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kicker::after {
+  content: "";
+  height: 1px;
+  width: min(22rem, 40vw);
+  background: var(--rule-strong);
 }
 
 /* ---------------------------------------------

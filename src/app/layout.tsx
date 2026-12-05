@@ -1,31 +1,29 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Manrope } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
 import { ThemeProvider } from "next-themes";
-import { SpatialField } from "@/components/layout/SpatialField";
-import { CursorFx } from "@/components/ui/CursorFx";
+import { AttentionGrid } from "@/components/background/AttentionGrid";
 import { ChatWidgetGate } from "@/components/ui/ChatWidgetGate";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { ScrollRefresher } from "@/components/motion/ScrollRefresher";
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-mono",
-  display: "swap",
-});
-
-const sans = Manrope({
+const sans = Geist({
   subsets: ["latin"],
   variable: "--font-sans",
   display: "swap",
 });
 
+const mono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Sefayet Alam — AI/ML Engineer & NLP Researcher",
+  title: "Sefayet Alam — Software Engineer & AI Researcher",
   description:
-    "AI/ML engineer and NLP researcher building grounded agentic systems, full-stack products, and research-backed software.",
+    "Software engineer at Frontier Semiconductor Bangladesh and AI researcher (ICCIT 2026). Building AI systems, full-stack products and research-backed software.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -37,26 +35,25 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body
         suppressHydrationWarning
-        className="min-h-screen bg-surface font-sans text-ink"
+        className="min-h-screen bg-paper font-sans text-ink"
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange
         >
           <SmoothScroll />
           <ScrollRefresher />
 
-          {/* z-0 — decorative 3D only */}
-          <SpatialField />
+          {/* z-0: decorative background only */}
+          <AttentionGrid />
 
-          {/* z-10 — page content, never inside a perspective context */}
+          {/* z-10: page content */}
           <div className="layer-content">{children}</div>
 
-          {/* z-50 — fixed/sticky UI, siblings of the stage */}
+          {/* z-50: fixed UI */}
           <div className="layer-chrome">
-            <CursorFx />
             <ChatWidgetGate />
           </div>
         </ThemeProvider>

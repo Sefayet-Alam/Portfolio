@@ -3,8 +3,6 @@ import portfolio from "@/content/portfolio.seed.json";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-import { IntroLoader } from "@/components/ui/IntroLoader";
-
 import { Hero } from "@/components/sections/Hero";
 import { Experience } from "@/components/sections/Experience";
 import { Education } from "@/components/sections/Education";
@@ -21,8 +19,6 @@ export default function HomePage() {
     // overflow-x-clip contains the horizontal projects rail without
     // breaking the sticky header — `overflow-x: hidden` would.
     <main id="top" className="min-h-screen overflow-x-clip">
-      <IntroLoader />
-
       <Header resumeHref={portfolio.profile.links.resume} />
 
       <div className="mx-auto max-w-6xl px-6">

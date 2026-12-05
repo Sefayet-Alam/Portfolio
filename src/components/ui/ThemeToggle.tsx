@@ -4,46 +4,40 @@ import { useEffect, useState } from "react";
 import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 
+const base =
+  "group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--line)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
+
 export function ThemeToggle() {
-  const { theme, setTheme, resolvedTheme } = useTheme();
+  const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
-  // The resolved theme is only known on the client. Rendering a neutral
-  // placeholder until mount is what prevents a hydration mismatch here.
+  // The resolved theme is only known on the client; render a neutral
+  // placeholder until mount to avoid a hydration mismatch.
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setMounted(true), []);
 
-  // Avoid hydration mismatch: render a placeholder until mounted
   if (!mounted) {
     return (
-      <button
-        type="button"
-        aria-label="Toggle theme"
-        className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-rule bg-raised text-ink"
-      >
-        <Sun size={18} />
+      <button type="button" aria-label="Toggle theme" className={base}>
+        <Sun size={17} />
       </button>
     );
   }
 
-  const current = (theme === "system" ? resolvedTheme : theme) || "dark";
-  const isDark = current === "dark";
+  const isDark = resolvedTheme === "dark";
 
   return (
     <button
       type="button"
-      aria-label="Toggle theme"
-      onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="group inline-flex h-11 w-11 items-center justify-center rounded-xl border border-rule bg-raised text-ink transition-[transform,color,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-rule-strong hover:bg-accent-soft hover:text-accent"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       title={isDark ? "Switch to light" : "Switch to dark"}
+      onClick={() => setTheme(isDark ? "light" : "dark")}
+      className={base}
     >
       {isDark ? (
-        <Sun size={18} className="transition-transform group-hover:rotate-45" />
+        <Sun size={17} className="transition-transform duration-300 group-hover:rotate-45" />
       ) : (
-        <Moon
-          size={18}
-          className="transition-transform group-hover:-rotate-12"
-        />
+        <Moon size={17} className="transition-transform duration-300 group-hover:-rotate-12" />
       )}
     </button>
   );

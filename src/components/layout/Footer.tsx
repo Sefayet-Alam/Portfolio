@@ -52,7 +52,7 @@ export function Footer({
   scholar,
 }: FooterProps) {
   return (
-    <footer className="mx-auto mt-8 max-w-6xl px-6 pb-8">
+    <footer id="contact" className="mx-auto mt-8 max-w-6xl scroll-mt-24 px-6 pb-8">
       <Surface className="overflow-hidden p-7 md:p-10">
         <div className="grid gap-9 md:grid-cols-[1.15fr_0.85fr] md:items-end">
           <div>
