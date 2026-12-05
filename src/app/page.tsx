@@ -1,47 +1,40 @@
-import portfolio from "@/content/portfolio.seed.json";
-
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-
 import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
+import { Toolbox } from "@/components/sections/Toolbox";
 import { Experience } from "@/components/sections/Experience";
-import { Education } from "@/components/sections/Education";
-import { Skills } from "@/components/sections/Skills";
-import { Projects } from "@/components/sections/Projects";
-import { Certifications } from "@/components/sections/Certifications";
-import { Achievements } from "@/components/sections/Achievements";
+import { Research } from "@/components/sections/Research";
+import { Work } from "@/components/sections/Work";
+import { Rest } from "@/components/sections/Rest";
+import { profile } from "@/lib/content";
+
+function Container({ children }: { children: React.ReactNode }) {
+  return <div className="mx-auto max-w-6xl px-5 sm:px-6">{children}</div>;
+}
 
 export default function HomePage() {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const certs = (portfolio as any).certifications ?? [];
-
   return (
-    // overflow-x-clip contains the horizontal projects rail without
-    // breaking the sticky header — `overflow-x: hidden` would.
-    <main id="top" className="min-h-screen overflow-x-clip">
-      <Header resumeHref={portfolio.profile.links.resume} />
+    // overflow-x-clip keeps off-screen animation starts from causing a
+    // horizontal scrollbar without breaking the sticky header.
+    <main id="top" className="min-h-screen w-full max-w-full overflow-x-clip">
+      <Header resumeHref={profile.links.resume} />
 
-      <div className="mx-auto max-w-6xl px-6">
-        <Hero profile={portfolio.profile} />
-        <Experience work={portfolio.experience.work} />
-        <Education studies={portfolio.experience.studies} />
-        <Skills skills={portfolio.skills} />
-        <Projects projects={portfolio.projects} />
-        <Achievements
-          highlights={portfolio.highlights}
-          scholarUrl={portfolio.profile.links.scholar}
-        />
-        <Certifications certifications={certs} />
-      </div>
+      <Container>
+        <Hero />
+        <About />
+      </Container>
 
-      <Footer
-        email={portfolio.profile.email}
-        phone={portfolio.profile.phone}
-        github={portfolio.profile.links.github}
-        linkedin={portfolio.profile.links.linkedin}
-        codeforces={portfolio.profile.links.codeforces}
-        scholar={portfolio.profile.links.scholar}
-      />
+      <Toolbox />
+
+      <Container>
+        <Experience />
+        <Research />
+        <Work />
+        <Rest />
+      </Container>
+
+      <Footer />
     </main>
   );
 }

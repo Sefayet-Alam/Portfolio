@@ -1,112 +1,88 @@
-import {
-  ArrowUpRight,
-  Github,
-  GraduationCap,
-  Linkedin,
-  Mail,
-  Phone,
-  Sparkles,
-  Trophy,
-} from "lucide-react";
-import { ActionLink } from "@/components/ui/ActionButton";
-import { Surface } from "@/components/ui/Surface";
+import Link from "next/link";
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
+import { Reveal } from "@/components/motion/primitives";
+import { profile } from "@/lib/content";
 
-type FooterProps = {
-  email: string;
-  phone: string;
-  github: string;
-  linkedin: string;
-  codeforces: string;
-  scholar: string;
-};
+const socials = [
+  { label: "GitHub", href: profile.links.github },
+  { label: "LinkedIn", href: profile.links.linkedin },
+  { label: "Scholar", href: profile.links.scholar },
+  { label: "Codeforces", href: profile.links.codeforces },
+];
 
-function IconLink({
-  href,
-  label,
-  children,
-}: {
-  href: string;
-  label: string;
-  children: React.ReactNode;
-}) {
+/** Contact chapter + the "boring half" callout + credits. */
+export function Footer() {
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noreferrer"
-      aria-label={label}
-      title={label}
-      className="grid h-11 w-11 place-items-center rounded-xl border border-rule bg-raised-soft text-muted transition-[transform,color,border-color,background-color] duration-200 hover:-translate-y-1 hover:border-rule-strong hover:bg-accent-soft hover:text-ink"
-    >
-      {children}
-    </a>
-  );
-}
+    <footer id="contact" className="border-t-2 border-line bg-paper-2">
+      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6 md:py-36">
+        <Reveal>
+          <p data-reveal className="kicker">
+            Contact
+          </p>
+          <h2
+            data-reveal
+            className="mt-5 text-[clamp(2.8rem,7vw,6rem)] font-black leading-[0.95] tracking-[-0.05em] text-ink"
+          >
+            Let’s build something<span className="text-accent">.</span>
+          </h2>
+          <p data-reveal className="mt-6 max-w-xl text-lg leading-8 text-muted">
+            Open to engineering and research conversations. Email is the fastest way to reach me.
+          </p>
 
-export function Footer({
-  email,
-  phone,
-  github,
-  linkedin,
-  codeforces,
-  scholar,
-}: FooterProps) {
-  return (
-    <footer id="contact" className="mx-auto mt-8 max-w-6xl scroll-mt-24 px-6 pb-8">
-      <Surface className="overflow-hidden p-7 md:p-10">
-        <div className="grid gap-9 md:grid-cols-[1.15fr_0.85fr] md:items-end">
-          <div>
-            <p className="section-kicker flex items-center gap-2">
-              <Sparkles size={13} />
-              Open channel
-            </p>
-            <h2 className="mt-4 max-w-[13ch] text-4xl font-semibold leading-[0.98] tracking-[-0.06em] text-ink md:text-6xl">
-              Let&apos;s make the difficult feel obvious.
-            </h2>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <ActionLink href={`mailto:${email}`} variant="primary">
-                <Mail size={15} />
-                Start a conversation
-                <ArrowUpRight size={14} />
-              </ActionLink>
-              <ActionLink href={`tel:${phone}`} variant="secondary">
-                <Phone size={15} />
-                {phone}
-              </ActionLink>
+          <a
+            data-reveal
+            href={`mailto:${profile.email}`}
+            className="group mt-10 inline-block max-w-full break-all text-[clamp(1.4rem,3.6vw,2.6rem)] font-bold tracking-[-0.03em] text-ink"
+          >
+            {profile.email}
+            <span className="mt-1 block h-[4px] origin-left bg-accent transition-transform duration-500 ease-out group-hover:scale-x-[1.03]" />
+          </a>
+
+          <div data-reveal className="mt-10 flex flex-wrap gap-3">
+            {socials.map((social) => (
+              <a key={social.label} href={social.href} target="_blank" rel="noreferrer" className="hard-btn">
+                {social.label}
+                <ArrowUpRight size={16} />
+              </a>
+            ))}
+            <a href={profile.links.resume} target="_blank" rel="noreferrer" className="hard-btn hard-btn-accent">
+              Résumé
+              <ArrowDown size={16} />
+            </a>
+          </div>
+        </Reveal>
+
+        <Reveal className="mt-20">
+          <div
+            data-reveal
+            className="grid gap-8 rounded-[22px] border-2 border-dashed border-rule-strong p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center"
+          >
+            <div className="max-w-xl space-y-3 text-[16px] leading-7 text-muted">
+              <p className="font-semibold text-ink">Oh, and this page is the formal half.</p>
+              <p>
+                There is also a desktop. It has folders, a terminal that answers back, project demos you can play, a
+                photo gallery of how I got here, and wallpapers you can change.
+              </p>
+            </div>
+            <div className="flex flex-col items-start gap-2 md:items-center">
+              <Link href="/fun" className="hard-btn hard-btn-accent h-14 px-6 text-base">
+                Open SefOS
+                <ArrowRight size={18} />
+              </Link>
+              <span className="text-sm text-muted">Best on a laptop or desktop.</span>
             </div>
           </div>
+        </Reveal>
+      </div>
 
-          <div className="md:justify-self-end">
-            <p className="max-w-sm text-sm leading-6 text-muted md:text-right">
-              Available for full-time, remote, and select freelance work. Recruiters
-              can also use Ask AI for a fast, grounded summary.
-            </p>
-            <div className="mt-5 flex items-center gap-2 md:justify-end">
-              <IconLink href={github} label="GitHub">
-                <Github size={17} />
-              </IconLink>
-              <IconLink href={linkedin} label="LinkedIn">
-                <Linkedin size={17} />
-              </IconLink>
-              <IconLink href={codeforces} label="Codeforces">
-                <Trophy size={17} />
-              </IconLink>
-              <IconLink href={scholar} label="Google Scholar">
-                <GraduationCap size={17} />
-              </IconLink>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-5">
-          <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-muted">
-            © {new Date().getFullYear()} Khandoker Sefayet Alam
+      <div className="border-t-2 border-line">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p>
+            {profile.name} · {profile.location}
           </p>
-          <p className="font-mono text-[9px] uppercase tracking-[0.17em] text-muted">
-            AI/ML · NLP research · Full-stack systems
-          </p>
+          <p>Built with Next.js, GSAP and Lenis. Design inspired by aahil-khan.xyz.</p>
         </div>
-      </Surface>
+      </div>
     </footer>
   );
 }

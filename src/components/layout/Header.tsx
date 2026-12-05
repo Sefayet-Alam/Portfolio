@@ -14,7 +14,7 @@ type HeaderProps = {
 const nav = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
-  { id: "highlights", label: "Research" },
+  { id: "research", label: "Research" },
   { id: "projects", label: "Work" },
   { id: "contact", label: "Contact" },
 ];
@@ -48,10 +48,12 @@ export function Header({ resumeHref }: HeaderProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // On other pages (e.g. /publication) the section is not here: go home.
   const go = (id: string) => (event: React.MouseEvent) => {
     event.preventDefault();
     setOpen(false);
-    scrollToId(id);
+    if (document.getElementById(id)) scrollToId(id);
+    else window.location.href = `/#${id}`;
   };
 
   return (

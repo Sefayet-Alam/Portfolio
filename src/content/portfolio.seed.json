@@ -1,9 +1,9 @@
 {
   "profile": {
     "name": "Khandoker Sefayet Alam",
-    "title": "AI/ML Engineer • NLP Researcher • Full-Stack Developer",
+    "title": "Software Engineer · AI Researcher",
     "tagline": "ICCIT 2026 paper accepted • 2 active NLP research projects • 2× ICPC Dhaka Regionalist • B.Sc. in CSE",
-    "location": "🇧🇩 Rajshahi, Bangladesh",
+    "location": "Dhaka, Bangladesh",
     "email": "sefayetalam14@gmail.com",
     "images": {
       "primary": "/images/mypic.jpg",
@@ -16,7 +16,28 @@
       "scholar": "https://scholar.google.com/citations?user=xpsciakAAAAJ&hl=en",
       "resume": "/resume.pdf"
     },
-    "phone": "+8801919030974"
+    "phone": "+8801919030974",
+    "statement": "Software engineer at **Frontier Semiconductor**, building **AI systems and research-backed software** that hold up outside the demo.",
+    "about": [
+      "I write C++ and MFC desktop software at Frontier Semiconductor Bangladesh. So far that has meant a standalone data analyzer and a roughness-measurement probe added to the company’s main software.",
+      "On the research side, my paper MAGE-SBF, an offline and leakage-audited detector for images paired with misleading captions, was accepted at ICCIT 2026. My undergraduate thesis on sarcasm detection is under review at IEEE Access.",
+      "I studied CSE at RUET, where competitive programming took over most evenings: two ICPC Dhaka Regionals, Codeforces Expert, and time spent mentoring juniors at RAPL."
+    ],
+    "stats": [
+      {
+        "value": "1,770",
+        "label": "Codeforces max"
+      },
+      {
+        "value": "3,500+",
+        "label": "Problems solved"
+      },
+      {
+        "value": "2×",
+        "label": "ICPC Dhaka Regionalist"
+      }
+    ],
+    "portrait": "/images/portrait.jpg"
   },
   "highlights": {
     "achievements": [
@@ -292,7 +313,11 @@
         "Runs a background weather scan that checks saved season plans against Open-Meteo forecasts and raises proactive alerts"
       ],
       "repo": "https://github.com/Sefayet-Alam/UNKNOWNS_AgriSense",
-      "live": "https://agrisense-web-nine.vercel.app/"
+      "live": "https://agrisense-web-nine.vercel.app/",
+      "kind": "Multi-agent system",
+      "year": "2026",
+      "pitch": "Crop planning for Bangladeshi farmers, grounded in real data.",
+      "photo": "/images/unknowns_pic.jpg"
     },
     {
       "name": "Blog-Agency-App",
@@ -309,13 +334,18 @@
         "RESTful Express API backed by MongoDB"
       ],
       "repo": "https://github.com/Sefayet-Alam/Blog_app",
-      "live": "https://blog-agency-sef.netlify.app/"
+      "live": "https://blog-agency-sef.netlify.app/",
+      "kind": "Full-stack app",
+      "year": "2024",
+      "pitch": "A MERN dashboard for blogs, teams and services.",
+      "poster": "/projects/blog-agency.png"
     },
     {
       "name": "Conflicts-Within-The-Journey-for-Identity",
       "video": "https://www.youtube.com/watch?v=peIEIWZZVPY",
       "stack": [
-        "Godot","GDscript"
+        "Godot",
+        "GDscript"
       ],
       "bullets": [
         "2D platformer built for BUET Game Jam 2023 (theme: “You are your own enemy”)",
@@ -323,7 +353,10 @@
         "Created by team Phantoms_Unmasked; secured 16th place out of 70+ teams"
       ],
       "repo": "https://github.com/abrar-nazib/conflicts-within-the-journey-for-identity",
-      "live": "https://tahmidl13.itch.io/conflicts-within-the-journey-for-identity-2"
+      "live": "https://tahmidl13.itch.io/conflicts-within-the-journey-for-identity-2",
+      "kind": "Game · Godot",
+      "year": "2023",
+      "pitch": "A 2D platformer where you are your own enemy."
     },
     {
       "name": "SellSense (LangChain)",
@@ -338,7 +371,11 @@
         "Outputs structured records",
         "Designed for storage + retrieval"
       ],
-      "repo": "https://github.com/Sefayet-Alam/SellSense_LangChain"
+      "repo": "https://github.com/Sefayet-Alam/SellSense_LangChain",
+      "kind": "LLM tooling",
+      "year": "2025",
+      "pitch": "Turns buyer–seller chats into structured, searchable records.",
+      "poster": "/projects/sellsense.png"
     },
     {
       "name": "Codebook App",
@@ -354,14 +391,14 @@
         "PDF export for snippets"
       ],
       "repo": "https://github.com/Sefayet-Alam/Codebook-App",
-      "live": "https://github.com/Sefayet-Alam/Codebook-App/releases/tag/v1.0.1"
+      "live": "https://github.com/Sefayet-Alam/Codebook-App/releases/tag/v1.0.1",
+      "kind": "Mobile app",
+      "year": "2025",
+      "pitch": "A Flutter snippet manager with an AI reviewer built in.",
+      "poster": "/projects/codebook.png"
     }
   ],
   "skills": {
-    "strengths": [
-      "Data Structures & Algorithms",
-      "Problem Solving"
-    ],
     "languages": [
       "C/C++",
       "Java",
@@ -371,12 +408,22 @@
     ],
     "frameworks": [
       "React",
+      "Next.js",
       "Express.js",
+      "FastAPI",
       "Django",
       "Flutter",
-      "LangChain"
+      "MFC"
+    ],
+    "ai": [
+      "LangChain",
+      "LangGraph",
+      "scikit-learn",
+      "CLIP",
+      "RAG"
     ],
     "databases": [
+      "PostgreSQL + pgvector",
       "MongoDB",
       "Firebase (Auth/Firestore)",
       "MySQL"
@@ -384,7 +431,12 @@
     "tools": [
       "Git/GitHub",
       "Postman",
-      "REST APIs"
+      "REST APIs",
+      "Godot"
+    ],
+    "strengths": [
+      "Data Structures & Algorithms",
+      "Problem Solving"
     ]
   },
   "experience": {

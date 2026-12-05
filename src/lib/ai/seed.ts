@@ -47,6 +47,7 @@ export async function seedKbFromPortfolio() {
         `Strengths: ${(s.strengths || []).join(", ")}`,
         `Languages: ${(s.languages || []).join(", ")}`,
         `Frameworks: ${(s.frameworks || []).join(", ")}`,
+        `AI / ML: ${(s.ai || []).join(", ")}`,
         `Databases: ${(s.databases || []).join(", ")}`,
         `Tools: ${(s.tools || []).join(", ")}`,
       ].join("\n"),
