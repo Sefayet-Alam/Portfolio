@@ -112,7 +112,8 @@ export async function seedKbFromPortfolio() {
     );
   });
 
-  (hi.publications || []).forEach((pub: any, i: number) => {
+  // Hidden papers stay out of the assistant's knowledge base too.
+  (hi.publications || []).filter((pub: any) => !pub.hidden).forEach((pub: any, i: number) => {
     chunks.push(
       chunk(
         `publication_${i}_${pub.title}`,

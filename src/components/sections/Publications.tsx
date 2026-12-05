@@ -25,8 +25,8 @@ export function Publications() {
             Papers & manuscripts<span className="text-gold">.</span>
           </h1>
           <p data-reveal className="mt-5 max-w-2xl text-lg leading-8 text-muted">
-            One paper accepted at ICCIT 2026, a thesis manuscript under review at IEEE Access, and a benchmark
-            paper in preparation. Each status is shown as it stands.
+            Multimodal misinformation and Bengali NLP: papers and manuscripts, each with its status shown exactly as it
+            stands.
           </p>
         </div>
         <a data-reveal href={profile.links.scholar} target="_blank" rel="noreferrer" className="hard-btn self-start">

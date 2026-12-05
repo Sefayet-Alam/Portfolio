@@ -413,6 +413,7 @@
         ]
       },
       {
+        "hidden": true,
         "title": "BanglaCyberBench: A Dual-Script Benchmark and a Script-Aware Ensemble for Bengali Cyberbullying Detection",
         "org": "Journal manuscript in preparation · RUET",
         "date": "Ongoing · 2026",

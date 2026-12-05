@@ -14,6 +14,8 @@ export type Entry = {
 };
 
 export type Publication = Entry & {
+  /** true = keep in the JSON but hide everywhere (e.g. unpublished work). */
+  hidden?: boolean;
   status?: string;
   kind?: string;
   media?: {
@@ -79,7 +81,8 @@ const data = portfolio as any;
 export const profile = data.profile as Profile;
 export const work = data.experience.work as Entry[];
 export const studies = data.experience.studies as Entry[];
-export const publications = data.highlights.publications as Publication[];
+/** Entries with `"hidden": true` in the JSON are kept but not shown anywhere (site, SefOS, chat KB). */
+export const publications = (data.highlights.publications as Publication[]).filter((paper) => !paper.hidden);
 export const awards = data.highlights.achievements as Award[];
 export const cpProfiles = (data.highlights.cpProfiles ?? []) as CpProfile[];
 export const projects = data.projects as Project[];

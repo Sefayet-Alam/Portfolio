@@ -109,15 +109,21 @@ export function Research() {
           intro="Multimodal misinformation and NLP. Every status below is exactly where the work stands today."
         />
         <Reveal className="flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-          <span data-reveal className="rounded-full border border-line bg-accent px-3 py-1 text-accent-ink">
-            {counts.accepted} accepted
-          </span>
-          <span data-reveal className="rounded-full border border-line bg-ink px-3 py-1 text-paper">
-            {counts.review} under review
-          </span>
-          <span data-reveal className="rounded-full border border-dashed border-rule-strong px-3 py-1 text-muted">
-            {counts.progress} in progress
-          </span>
+          {counts.accepted ? (
+            <span data-reveal className="rounded-full border border-line bg-accent px-3 py-1 text-accent-ink">
+              {counts.accepted} accepted
+            </span>
+          ) : null}
+          {counts.review ? (
+            <span data-reveal className="rounded-full border border-line bg-ink px-3 py-1 text-paper">
+              {counts.review} under review
+            </span>
+          ) : null}
+          {counts.progress ? (
+            <span data-reveal className="rounded-full border border-dashed border-rule-strong px-3 py-1 text-muted">
+              {counts.progress} in progress
+            </span>
+          ) : null}
         </Reveal>
       </div>
 
