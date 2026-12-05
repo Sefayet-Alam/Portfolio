@@ -134,6 +134,16 @@ export async function seedKbFromPortfolio() {
     if (res.upsertedCount) upserted += 1;
   }
 
+  // Prune chunks this seeder wrote earlier that no longer exist (keys embed titles,
+  // so a renamed project/achievement leaves an orphan behind). Only touches
+  // source "portfolio.seed.json"; hand-imported chunks (e.g. "manual_kb_import")
+  // are never deleted here.
+  const keys = chunks.map((c) => c.key);
+  const { deletedCount: pruned } = await kb.deleteMany({
+    source: "portfolio.seed.json",
+    key: { $nin: keys },
+  });
+
   const total = await kb.countDocuments();
-  return { upserted, total, chunks: chunks.length };
+  return { upserted, pruned, total, chunks: chunks.length };
 }

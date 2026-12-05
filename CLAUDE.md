@@ -196,6 +196,10 @@ temp 0.2) → reply string. Last 10 messages only, for cost.
 - `kb_chunks` documents are upserted by key from `portfolio.seed.json` via
   `seedKbFromPortfolio()` — so updating the portfolio JSON and then calling
   `POST /api/admin` keeps the assistant in sync. That is the intended workflow.
+  The seeder also deletes its own orphaned chunks (`source: "portfolio.seed.json"`
+  whose key is no longer generated; keys embed titles, so renames orphan them).
+  Hand-imported chunks (`source: "manual_kb_import"`, from `kb_chunks.seed.json`:
+  salary, FAQ, answer-style policy) are never pruned; edit those in Atlas.
 - `src/lib/ai/prompt.ts` deliberately forbids Markdown in answers (plain `-` bullets)
   and mandates a phone/email fallback when the KB has no answer. Keep both rules
   if you touch the prompt.
