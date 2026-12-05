@@ -2,6 +2,15 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight } from "lucide-react";
 import { Reveal, Rise, Line } from "@/components/motion/primitives";
 import { boldSegments, profile } from "@/lib/content";
+import { Sparkles } from "@/components/ui/Sparkles";
+
+const NAME_SPARKLES = [
+  { top: "-14%", left: "-3%", size: 18, delay: 0.2 },
+  { top: "8%", left: "58%", size: 12, delay: 1.4, duration: 3.2 },
+  { top: "-22%", left: "86%", size: 22, delay: 0.8 },
+  { top: "78%", left: "94%", size: 14, delay: 2.1, duration: 3.4 },
+  { top: "86%", left: "30%", size: 10, delay: 1.1 },
+];
 
 /* Syntax-highlight helpers for the hero code card. */
 const K = ({ children }: { children: string }) => <span className="text-[#c678dd]">{children}</span>;
@@ -47,7 +56,7 @@ const LINES: React.ReactNode[] = [
 /** Hero: who, what, two calls to action; a small code card carries the facts. */
 export function Hero() {
   return (
-    <section id="about" className="grid items-center gap-12 pb-16 pt-12 md:pb-24 md:pt-20 lg:min-h-[calc(72svh-72px)] lg:grid-cols-12">
+    <section id="about" className="grid grid-cols-1 items-center gap-12 pb-16 pt-12 md:pb-24 md:pt-20 lg:min-h-[calc(72svh-72px)] lg:grid-cols-12">
       <div className="lg:col-span-7">
         <Reveal>
           <p data-reveal className="kicker whitespace-nowrap">
@@ -55,11 +64,14 @@ export function Hero() {
           </p>
         </Reveal>
 
-        <Rise as="h1" className="mt-5 text-[clamp(2.5rem,5.2vw,4.1rem)] font-black leading-[1] tracking-[-0.045em] text-ink">
-          <Line>
-            Sefayet Alam<span className="text-accent">.</span>
-          </Line>
-        </Rise>
+        <div className="relative mt-5 w-fit">
+          <Rise as="h1" className="text-[clamp(2.5rem,5.2vw,4.1rem)] font-black leading-[1.05] tracking-[-0.045em] text-ink">
+            <Line>
+              Sefayet <span className="text-gold-grad">Alam.</span>
+            </Line>
+          </Rise>
+          <Sparkles items={NAME_SPARKLES} />
+        </div>
 
         <Reveal start="top 95%" className="mt-6 max-w-2xl">
           <p data-reveal className="text-[clamp(1.1rem,1.6vw,1.35rem)] leading-[1.55] text-ink/80">
@@ -83,7 +95,7 @@ export function Hero() {
             </a>
             <Link
               href="/fun"
-              className="group inline-flex min-h-12 items-center gap-2.5 rounded-full border-2 border-dashed border-rule-strong px-4 text-[14px] text-muted transition-colors duration-200 hover:border-accent hover:text-ink"
+              className="group inline-flex min-h-12 items-center gap-2.5 rounded-full border border-dashed border-rule-strong px-4 text-[14px] text-muted transition-colors duration-200 hover:border-accent hover:text-ink"
             >
               <span className="h-2 w-2 rounded-full bg-accent" aria-hidden />
               There’s a desktop version of this
@@ -94,8 +106,8 @@ export function Hero() {
       </div>
 
       <Reveal className="lg:col-span-5" y={36}>
-        <figure data-reveal className="overflow-hidden rounded-2xl border-2 border-line bg-[#1e2127] shadow-[var(--shadow-hard)]" aria-label="Profile summary as code">
-          <div className="flex items-center gap-2 border-b border-white/10 bg-[#181a1f] px-4 py-2.5">
+        <figure data-reveal className="overflow-hidden rounded-2xl border border-[#e2b84f]/40 bg-[#17150f] shadow-[var(--shadow-hard)]" aria-label="Profile summary as code">
+          <div className="flex items-center gap-2 border-b border-[#e2b84f]/15 bg-[#120f0a] px-4 py-2.5">
             <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
             <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
             <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
@@ -110,7 +122,7 @@ export function Hero() {
             ))}
             <div className="flex">
               <span className="mr-4 w-5 shrink-0 select-none text-right text-white/25">{LINES.length + 1}</span>
-              <span className="code-caret inline-block h-[1.1em] w-[7px] translate-y-[3px] bg-[#ff4b3e]" aria-hidden />
+              <span className="code-caret inline-block h-[1.1em] w-[7px] translate-y-[3px] bg-[#e8c46a]" aria-hidden />
             </div>
           </pre>
         </figure>

@@ -61,7 +61,7 @@ const ICONS: Record<string, IconType> = {
 function Chip({ name }: { name: string }) {
   const Icon = ICONS[name];
   return (
-    <li className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border-2 border-line bg-card py-1.5 pl-1.5 pr-3.5 text-[15px] font-medium text-ink transition-transform duration-200 hover:-translate-y-0.5">
+    <li className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-card py-1.5 pl-1.5 pr-3.5 text-[15px] font-medium text-ink transition-transform duration-200 hover:-translate-y-0.5">
       <span className="grid h-8 w-8 place-items-center rounded-lg bg-paper-2 text-ink">
         {Icon ? (
           <Icon size={16} aria-hidden />

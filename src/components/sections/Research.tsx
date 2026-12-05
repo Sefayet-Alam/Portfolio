@@ -24,7 +24,7 @@ function PaperCard({ paper, index }: { paper: Publication; index: number }) {
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b-2 border-line bg-paper-2 px-5 py-3 sm:px-7">
         <span className="font-mono text-[11px] font-semibold text-muted">{String(index + 1).padStart(2, "0")}</span>
         <span
-          className={`rounded-full border-2 px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] ${statusTone(paper.status)}`}
+          className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] ${statusTone(paper.status)}`}
         >
           {statusLabel(paper.status)}
         </span>
@@ -41,7 +41,7 @@ function PaperCard({ paper, index }: { paper: Publication; index: number }) {
           <ul className="mt-5 space-y-2.5">
             {(paper.bullets ?? []).map((bullet) => (
               <li key={bullet} className="flex gap-3 text-[15px] leading-7 text-ink/85">
-                <span className="mt-[0.6rem] h-2 w-2 shrink-0 border-2 border-accent bg-accent/25" aria-hidden />
+                <span className="mt-[0.72rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" aria-hidden />
                 {bullet}
               </li>
             ))}
@@ -49,7 +49,7 @@ function PaperCard({ paper, index }: { paper: Publication; index: number }) {
           {results ? (
             <dl className="mt-6 grid gap-3 sm:grid-cols-3">
               {results.map((result) => (
-                <div key={result.label} className="rounded-xl border-2 border-line bg-paper px-4 py-3">
+                <div key={result.label} className="rounded-xl border border-line bg-paper px-4 py-3">
                   <dd className="text-[1.45rem] font-black leading-tight tracking-[-0.04em] text-ink">{result.value}</dd>
                   <dt className="mt-1 text-[12px] leading-4 text-muted">{result.label}</dt>
                 </div>
@@ -61,7 +61,7 @@ function PaperCard({ paper, index }: { paper: Publication; index: number }) {
         {paper.media ? (
           <ScaleIn className={`lg:col-span-5 ${flip ? "lg:order-1" : ""}`}>
             <figure>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border-2 border-line bg-white">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-white">
                 <Image
                   src={paper.media.src}
                   alt={paper.media.caption ?? paper.media.label ?? ""}
@@ -109,13 +109,13 @@ export function Research() {
           intro="Multimodal misinformation and NLP. Every status below is exactly where the work stands today."
         />
         <Reveal className="flex flex-wrap gap-2 font-mono text-[11px] uppercase tracking-[0.12em]">
-          <span data-reveal className="rounded-full border-2 border-line bg-accent px-3 py-1 text-accent-ink">
+          <span data-reveal className="rounded-full border border-line bg-accent px-3 py-1 text-accent-ink">
             {counts.accepted} accepted
           </span>
-          <span data-reveal className="rounded-full border-2 border-line bg-ink px-3 py-1 text-paper">
+          <span data-reveal className="rounded-full border border-line bg-ink px-3 py-1 text-paper">
             {counts.review} under review
           </span>
-          <span data-reveal className="rounded-full border-2 border-dashed border-rule-strong px-3 py-1 text-muted">
+          <span data-reveal className="rounded-full border border-dashed border-rule-strong px-3 py-1 text-muted">
             {counts.progress} in progress
           </span>
         </Reveal>

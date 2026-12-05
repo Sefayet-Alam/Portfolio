@@ -44,7 +44,7 @@ export function Certificates() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 280px"
                   className="object-contain p-2.5 transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-                <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border-2 border-line bg-card text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="absolute right-3 top-3 grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-ink opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                   <Maximize2 size={15} />
                 </span>
               </button>
@@ -87,7 +87,7 @@ export function Certificates() {
             type="button"
             aria-label="Close"
             onClick={() => setOpen(null)}
-            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border-2 border-white bg-black text-white"
+            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-full border border-white bg-black text-white"
           >
             <X size={18} />
           </button>

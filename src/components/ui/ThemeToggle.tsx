@@ -5,7 +5,7 @@ import { useTheme } from "next-themes";
 import { Moon, Sun } from "lucide-react";
 
 const base =
-  "group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--line)] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none";
+  "group inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-lift)]";
 
 export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();

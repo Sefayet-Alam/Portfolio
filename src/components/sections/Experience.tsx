@@ -22,7 +22,7 @@ export function Logo({ entry, size = 48 }: { entry: Entry; size?: number }) {
   const { org } = splitOrg(entry.org);
   return (
     <span
-      className="relative grid shrink-0 place-items-center overflow-hidden rounded-xl border-2 border-line bg-card"
+      className="relative grid shrink-0 place-items-center overflow-hidden rounded-xl border border-line bg-card"
       style={{ width: size, height: size }}
     >
       {entry.logo ? (
@@ -62,7 +62,7 @@ export function CaseCard({ entry, id }: { entry: Entry; id?: string }) {
         <ul className="mt-6 space-y-3">
           {entry.bullets.map((bullet) => (
             <li key={bullet} className="flex gap-3 text-[16px] leading-7 text-ink/85">
-              <span className="mt-[0.6rem] h-2 w-2 shrink-0 border-2 border-accent bg-accent/25" aria-hidden />
+              <span className="mt-[0.72rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" aria-hidden />
               {bullet}
             </li>
           ))}
@@ -113,7 +113,7 @@ export function Experience() {
                     }`}
                   >
                     <span
-                      className={`mt-1.5 h-3 w-3 shrink-0 rounded-full border-2 transition-colors duration-300 ${
+                      className={`mt-1.5 h-3 w-3 shrink-0 rounded-full border transition-colors duration-300 ${
                         isActive ? "border-line bg-accent" : "border-muted bg-transparent"
                       }`}
                       aria-hidden

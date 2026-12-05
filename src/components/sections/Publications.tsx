@@ -22,7 +22,7 @@ export function Publications() {
             data-reveal
             className="mt-4 text-[clamp(2rem,4vw,3rem)] font-black leading-[0.95] tracking-[-0.05em] text-ink"
           >
-            Papers & manuscripts<span className="text-accent">.</span>
+            Papers & manuscripts<span className="text-gold">.</span>
           </h1>
           <p data-reveal className="mt-5 max-w-2xl text-lg leading-8 text-muted">
             One paper accepted at ICCIT 2026, a thesis manuscript under review at IEEE Access, and a benchmark
@@ -40,7 +40,7 @@ export function Publications() {
           <Reveal key={paper.title} as="article" className="hard-card overflow-hidden" y={36}>
             <div className="flex flex-wrap items-center gap-3 border-b-2 border-line bg-paper-2 px-6 py-4 sm:px-8">
               <span
-                className={`rounded-full border-2 px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${tone(paper.status)}`}
+                className={`rounded-full border px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] ${tone(paper.status)}`}
               >
                 {paper.status}
               </span>
@@ -56,7 +56,7 @@ export function Publications() {
                 <ul className="mt-6 space-y-3">
                   {(paper.bullets ?? []).map((bullet) => (
                     <li key={bullet} className="flex gap-3 text-[16px] leading-7 text-ink/85">
-                      <span className="mt-[0.6rem] h-2 w-2 shrink-0 border-2 border-accent bg-accent/25" aria-hidden />
+                      <span className="mt-[0.72rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" aria-hidden />
                       {bullet}
                     </li>
                   ))}
@@ -64,7 +64,7 @@ export function Publications() {
                 {paper.results?.length ? (
                   <dl className="mt-6 grid gap-3 sm:grid-cols-3">
                     {paper.results.map((result) => (
-                      <div key={result.label} className="rounded-xl border-2 border-line bg-paper px-4 py-3">
+                      <div key={result.label} className="rounded-xl border border-line bg-paper px-4 py-3">
                         <dd className="text-[1.4rem] font-black leading-tight tracking-[-0.04em] text-ink">{result.value}</dd>
                         <dt className="mt-1 text-[12px] leading-4 text-muted">{result.label}</dt>
                       </div>
@@ -77,7 +77,7 @@ export function Publications() {
                   {[{ src: paper.media.src, caption: paper.media.caption ?? paper.media.label, credit: paper.media.credit }, ...(paper.figures ?? [])].map(
                     (figure) => (
                       <figure key={figure.src}>
-                        <div className="relative aspect-[4/3] overflow-hidden rounded-xl border-2 border-line bg-white">
+                        <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-white">
                           <Image
                             src={figure.src}
                             alt={figure.caption ?? ""}

@@ -2,6 +2,7 @@ import Image from "next/image";
 import { ArrowUpRight, Trophy } from "lucide-react";
 import { Reveal } from "@/components/motion/primitives";
 import { SectionHead } from "@/components/ui/SectionHead";
+import { Sparkles } from "@/components/ui/Sparkles";
 import { awards, cpProfiles, ordinal, profile, topPercent, type Award } from "@/lib/content";
 
 function rankLabel(rank: Award["rank"]) {
@@ -23,7 +24,7 @@ function CategoryTag({ category }: { category?: string }) {
         ? "border-line bg-ink text-paper"
         : "border-rule-strong bg-card text-muted";
   return (
-    <span className={`whitespace-nowrap rounded-full border-2 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] ${tone}`}>
+    <span className={`whitespace-nowrap rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.1em] ${tone}`}>
       {category}
     </span>
   );
@@ -64,7 +65,8 @@ export function Achievements() {
           </a>
         ))}
         {solved ? (
-          <div data-reveal className="col-span-2 flex flex-col justify-between rounded-[18px] border-2 border-line bg-accent p-4 text-accent-ink shadow-[var(--shadow-hard)] md:col-span-1">
+          <div data-reveal className="relative col-span-2 flex flex-col justify-between rounded-[20px] border border-line bg-gold p-4 shadow-[var(--shadow-hard)] md:col-span-1">
+            <Sparkles items={[{ top: "10%", left: "78%", size: 14, delay: 0.3 }, { top: "62%", left: "88%", size: 10, delay: 1.6 }]} />
             <span className="font-mono text-[11px] uppercase tracking-[0.12em] opacity-85">All judges</span>
             <span className="mt-3 text-[1.9rem] font-black leading-none tracking-[-0.04em]">{solved.value}</span>
             <span className="mt-1.5 text-[13px] opacity-90">{solved.label}</span>
@@ -80,15 +82,18 @@ export function Achievements() {
           const body = (
             <>
               <div className="flex items-start justify-between gap-3">
-                <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border-2 border-line bg-white">
+                <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-line bg-white">
                   {award.logo?.startsWith("/") ? (
                     <Image src={award.logo} alt="" fill sizes="44px" className="object-contain p-1" />
                   ) : (
-                    <Trophy className="absolute inset-0 m-auto text-accent" size={20} />
+                    <Trophy className="absolute inset-0 m-auto text-gold" size={20} />
                   )}
                 </span>
                 {top ? (
-                  <span className="rounded-full bg-accent px-2.5 py-1 font-mono text-[11px] font-semibold text-accent-ink">{top}</span>
+                  <span className="relative rounded-full bg-gold px-2.5 py-1 font-mono text-[11px] font-semibold">
+                    {top}
+                    <Sparkles items={[{ top: "-55%", left: "88%", size: 11, delay: 0.9 }]} />
+                  </span>
                 ) : null}
               </div>
               <p className="mt-5 text-[2.4rem] font-black leading-none tracking-[-0.05em] text-ink">{rankLabel(award.rank)}</p>
@@ -149,7 +154,7 @@ export function Achievements() {
                 <span className="col-start-2 text-[13px] text-muted md:col-start-auto">{fieldLabel(award)}</span>
                 <span className="col-start-2 truncate font-mono text-[12px] text-muted md:col-start-auto">{award.team}</span>
                 <span className="col-start-3 row-start-2 text-right md:col-start-auto md:row-start-auto">
-                  {top ? <span className="font-mono text-[12px] font-semibold text-accent">{top}</span> : <span className="text-muted">—</span>}
+                  {top ? <span className="font-mono text-[12px] font-semibold text-gold">{top}</span> : <span className="text-muted">—</span>}
                 </span>
               </li>
             );

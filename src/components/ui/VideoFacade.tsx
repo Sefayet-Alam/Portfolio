@@ -50,10 +50,10 @@ export function VideoFacade({ url, poster, title, className, autoplay = true }: 
         className="object-cover object-top transition-transform duration-700 ease-out group-hover/video:scale-[1.04]"
       />
       <span className="absolute inset-0 bg-ink/10 transition-colors duration-300 group-hover/video:bg-ink/25" />
-      <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 border-line bg-accent text-accent-ink shadow-[var(--shadow-hard-sm)] transition-transform duration-300 group-hover/video:scale-110">
+      <span className="absolute left-1/2 top-1/2 grid h-16 w-16 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-line bg-accent text-accent-ink shadow-[var(--shadow-hard-sm)] transition-transform duration-300 group-hover/video:scale-110">
         <Play size={22} className="translate-x-[1px]" fill="currentColor" />
       </span>
-      <span className="absolute bottom-3 left-3 rounded-full border-2 border-line bg-card px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
+      <span className="absolute bottom-3 left-3 rounded-full border border-line bg-card px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-ink">
         Watch demo
       </span>
     </button>

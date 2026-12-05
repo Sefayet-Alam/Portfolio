@@ -23,7 +23,7 @@ export function Footer() {
             data-reveal
             className="mt-5 text-[clamp(2rem,4.2vw,3.2rem)] font-black leading-[0.95] tracking-[-0.05em] text-ink"
           >
-            Let’s build something<span className="text-accent">.</span>
+            Let’s build something<span className="text-gold">.</span>
           </h2>
           <p data-reveal className="mt-6 max-w-xl text-lg leading-8 text-muted">
             Open to engineering and research conversations. Email is the fastest way to reach me.
@@ -55,7 +55,7 @@ export function Footer() {
         <Reveal className="mt-20">
           <div
             data-reveal
-            className="grid gap-8 rounded-[22px] border-2 border-dashed border-rule-strong p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center"
+            className="grid gap-8 rounded-[22px] border border-dashed border-rule-strong p-6 sm:p-8 md:grid-cols-[1fr_auto] md:items-center"
           >
             <div className="max-w-xl space-y-3 text-[16px] leading-7 text-muted">
               <p className="font-semibold text-ink">Oh, and this page is the formal half.</p>

@@ -24,7 +24,7 @@ function Media({ project }: { project: Project }) {
         />
       ) : null}
       {project.photo ? (
-        <div className="absolute bottom-3 right-3 w-[38%] overflow-hidden rounded-lg border-2 border-line shadow-[var(--shadow-hard-sm)]">
+        <div className="absolute bottom-3 right-3 w-[38%] overflow-hidden rounded-lg border border-line shadow-[var(--shadow-hard-sm)]">
           <div className="relative aspect-[4/3]">
             <Image src={project.photo} alt={`Team photo for ${project.name}`} fill sizes="220px" className="object-cover" />
           </div>
@@ -42,7 +42,7 @@ function Row({ project, index }: { project: Project; index: number }) {
     <article className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
       <ScaleIn className={flip ? "lg:order-2" : ""}>
         <div className="hard-card overflow-hidden p-2.5">
-          <div className="overflow-hidden rounded-[10px] border-2 border-line">
+          <div className="overflow-hidden rounded-[10px] border border-line">
             <Media project={project} />
           </div>
         </div>
@@ -66,7 +66,7 @@ function Row({ project, index }: { project: Project; index: number }) {
         <ul data-reveal className="mt-5 space-y-2">
           {project.bullets.slice(0, 3).map((bullet) => (
             <li key={bullet} className="flex gap-3 text-[16px] leading-7 text-ink/85">
-              <span className="mt-[0.6rem] h-2 w-2 shrink-0 border-2 border-accent bg-accent/25" aria-hidden />
+              <span className="mt-[0.72rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" aria-hidden />
               {bullet}
             </li>
           ))}

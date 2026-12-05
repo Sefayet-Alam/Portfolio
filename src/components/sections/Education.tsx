@@ -27,18 +27,16 @@ function StudyCard({ entry, primary = false }: { entry: Entry; primary?: boolean
         {place ? ` · ${place}` : ""}
       </p>
       {grade ? (
-        <p className="mt-5 flex items-baseline gap-2">
-          <span className={`font-black tracking-[-0.04em] text-ink ${primary ? "text-4xl" : "text-2xl"}`}>{grade.value.split("/")[0].trim()}</span>
-          <span className="font-mono text-[12px] uppercase tracking-[0.1em] text-muted">
-            {grade.label} / {grade.value.split("/")[1]?.trim()}
-          </span>
+        <p className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-line bg-paper-2 px-3 py-1 font-mono text-[12px] text-muted">
+          <span className="uppercase tracking-[0.1em]">{grade.label}</span>
+          <span className="font-semibold text-ink">{grade.value}</span>
         </p>
       ) : null}
       {bullets.length ? (
         <ul className={`space-y-2.5 ${primary ? "mt-6" : "mt-4"}`}>
           {bullets.map((bullet) => (
             <li key={bullet} className="flex gap-3 text-[15px] leading-7 text-ink/85">
-              <span className="mt-[0.6rem] h-2 w-2 shrink-0 border-2 border-accent bg-accent/25" aria-hidden />
+              <span className="mt-[0.72rem] h-1.5 w-1.5 shrink-0 rotate-45 bg-accent" aria-hidden />
               {bullet}
             </li>
           ))}

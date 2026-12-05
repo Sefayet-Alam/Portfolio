@@ -264,16 +264,16 @@
       },
       {
         "logo": "/logos/codesam.png",
-        "title": "Code Samurai 2024 — Onsite Round",
-        "org": "14th in preliminary • Team: RUET_UNKNOWNS",
+        "title": "Code Samurai 2024 — 14th",
+        "org": "14th place • Team: RUET_UNKNOWNS",
         "date": "2024",
         "bullets": [
-          "Advanced to onsite round"
+          "Finished 14th and advanced to the onsite round"
         ],
         "links": [],
         "contest": "Code Samurai",
         "year": 2024,
-        "rank": "Onsite",
+        "rank": 14,
         "team": "RUET_UNKNOWNS",
         "category": "Hackathon"
       },
@@ -296,7 +296,7 @@
       {
         "logo": "/logos/ruet.png",
         "title": "Codespark 2022 — 1st Runner-up",
-        "org": "Intra RUET fresher team contest",
+        "org": "Intra RUET fresher team contest • 100+ teams",
         "date": "2022",
         "bullets": [
           "Runner-up finish"
@@ -306,12 +306,13 @@
         "year": 2022,
         "rank": 2,
         "team": "RUET",
-        "category": "Intra-university"
+        "category": "Intra-university",
+        "field": 100
       },
       {
         "logo": "/logos/ruet.png",
         "title": "Codesmash 2021 — 2nd Runner-up",
-        "org": "Intra RUET fresher individual contest",
+        "org": "Intra RUET fresher contest • 100+ teams",
         "date": "2021",
         "bullets": [
           "Runner-up finish"
@@ -321,7 +322,8 @@
         "year": 2021,
         "rank": 3,
         "team": "Individual",
-        "category": "Intra-university"
+        "category": "Intra-university",
+        "field": 100
       }
     ],
     "publications": [
@@ -503,8 +505,7 @@
       "live": "https://agrisense-web-nine.vercel.app/",
       "kind": "Multi-agent system",
       "year": "2026",
-      "pitch": "Crop planning for Bangladeshi farmers, grounded in real data.",
-      "photo": "/images/unknowns_pic.jpg"
+      "pitch": "Crop planning for Bangladeshi farmers, grounded in real data."
     },
     {
       "name": "Blog-Agency-App",

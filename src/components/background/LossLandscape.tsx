@@ -15,6 +15,12 @@ import { useEffect, useRef } from "react";
  * scrolls into view, then stays drawn. There is no idle animation loop: frames
  * are only requested on scroll, resize, theme change, or while a run is drawing.
  * Under reduced motion every run is drawn complete.
+ *
+ * Gold theme layers (Dec 2026): a fixed CSS aura (.gold-aura) behind everything,
+ * soft gold glows in the deepest basins, and a second canvas of sparkles: a glint
+ * at every deep minimum plus fine twinkling gold dust. Only the sparkle canvas
+ * animates (about 30 fps, paused while the tab is hidden, static under reduced
+ * motion); the contour canvas still redraws only on scroll/resize/theme.
  */
 
 type Well = { x: number; y: number; a: number; inv: number; r2: number };
@@ -144,7 +150,32 @@ function buildWorld(width: number, height: number) {
     runs.push({ pts: Float32Array.from(pts), minY, maxY, t0: null });
   }
 
-  return { wells, lo, hi, runs };
+  // Glints at the deep minima, and fine dust everywhere.
+  const glints = wells
+    .filter((w) => w.a < -0.95)
+    .map((w) => ({ x: w.x, y: w.y, size: 7 + rand() * 7, phase: rand() * Math.PI * 2, speed: 0.6 + rand() * 0.9 }));
+  const dustCount = Math.max(60, Math.min(1600, Math.round((width * height) / 9000)));
+  const dust = Array.from({ length: dustCount }, () => ({
+    x: rand() * width,
+    y: rand() * height,
+    r: 0.7 + rand() * 1.2,
+    phase: rand() * Math.PI * 2,
+    speed: 0.4 + rand() * 1.4,
+  }));
+
+  return { wells, lo, hi, runs, glints, dust };
+}
+
+/** Four-point star centred on (x, y). */
+function star(ctx: CanvasRenderingContext2D, x: number, y: number, r: number) {
+  const k = r * 0.22;
+  ctx.beginPath();
+  ctx.moveTo(x, y - r);
+  ctx.quadraticCurveTo(x + k, y - k, x + r, y);
+  ctx.quadraticCurveTo(x + k, y + k, x, y + r);
+  ctx.quadraticCurveTo(x - k, y + k, x - r, y);
+  ctx.quadraticCurveTo(x - k, y - k, x, y - r);
+  ctx.closePath();
 }
 
 /** Marching squares for one level over a sampled grid; appends segments to the current path. */
@@ -205,13 +236,41 @@ function traceLevel(ctx: CanvasRenderingContext2D, vals: Float32Array, cols: num
   }
 }
 
+type RGB = [number, number, number];
+const rgba = (c: RGB, a: number) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
+
+/** Fade a layer out behind the reading column (destination-out mask). */
+function quietCenter(ctx: CanvasRenderingContext2D, width: number, height: number, strength: number) {
+  ctx.globalCompositeOperation = "destination-out";
+  const margin = (width - CONTENT) / 2;
+  if (margin > 40) {
+    const g = ctx.createLinearGradient(0, 0, width, 0);
+    const edge = Math.max(0, margin - 40) / width;
+    const inner = Math.min(0.5, (margin + 90) / width);
+    g.addColorStop(0, "rgba(0,0,0,0)");
+    g.addColorStop(edge, "rgba(0,0,0,0)");
+    g.addColorStop(inner, `rgba(0,0,0,${strength})`);
+    g.addColorStop(1 - inner, `rgba(0,0,0,${strength})`);
+    g.addColorStop(1 - edge, "rgba(0,0,0,0)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = g;
+  } else {
+    ctx.fillStyle = `rgba(0,0,0,${strength * 0.75})`;
+  }
+  ctx.fillRect(0, 0, width, height);
+  ctx.globalCompositeOperation = "source-over";
+}
+
 export function LossLandscape() {
   const ref = useRef<HTMLCanvasElement | null>(null);
+  const sparkRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
     const canvas = ref.current;
+    const sparkCanvas = sparkRef.current;
     const ctx = canvas?.getContext("2d");
-    if (!canvas || !ctx) return;
+    const sctx = sparkCanvas?.getContext("2d");
+    if (!canvas || !ctx || !sparkCanvas || !sctx) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 0;
@@ -219,29 +278,40 @@ export function LossLandscape() {
     let dpr = 1;
     let docH = 0;
     let world = buildWorld(1, 1);
-    let ink: [number, number, number] = [20, 20, 20];
-    let accent: [number, number, number] = [214, 40, 40];
+    let ink: RGB = [27, 23, 16];
+    let gold: RGB = [212, 165, 55];
+    let goldLight: RGB = [246, 227, 166];
+    let goldDeep: RGB = [143, 104, 18];
     let dark = false;
     let mono = "ui-monospace, monospace";
     let frame = 0;
+    let sparkFrame = 0;
+    let lastSpark = 0;
 
     const readTheme = () => {
       const root = getComputedStyle(document.documentElement);
-      ink = parseColor(root.getPropertyValue("--ink"), [20, 20, 20]);
-      accent = parseColor(root.getPropertyValue("--accent"), [214, 40, 40]);
+      ink = parseColor(root.getPropertyValue("--ink"), [27, 23, 16]);
+      gold = parseColor(root.getPropertyValue("--gold-2"), [212, 165, 55]);
+      goldLight = parseColor(root.getPropertyValue("--gold-1"), [246, 227, 166]);
+      goldDeep = parseColor(root.getPropertyValue("--accent-text"), [143, 104, 18]);
       dark = document.documentElement.classList.contains("dark");
       const family = getComputedStyle(document.body).getPropertyValue("--font-mono").trim();
       mono = family ? `${family}, ui-monospace, monospace` : "ui-monospace, monospace";
+    };
+
+    const size = (c: HTMLCanvasElement) => {
+      c.width = Math.round(width * dpr);
+      c.height = Math.round(height * dpr);
+      c.style.width = `${width}px`;
+      c.style.height = `${height}px`;
     };
 
     const rebuild = () => {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      canvas.style.width = `${width}px`;
-      canvas.style.height = `${height}px`;
+      size(canvas);
+      size(sparkCanvas);
       docH = document.documentElement.scrollHeight;
       const previous = world.runs;
       world = buildWorld(width, (docH - height) * PARALLAX + height + 240);
@@ -251,58 +321,51 @@ export function LossLandscape() {
       });
     };
 
-    const rgba = (c: [number, number, number], a: number) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
-
     const draw = (now: number) => {
       frame = 0;
       const offset = window.scrollY * PARALLAX;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      // Sample the visible slice of the surface.
-      const cols = Math.ceil(width / STEP) + 2;
-      const rows = Math.ceil(height / STEP) + 2;
       const local = world.wells.filter((w) => {
         const reach = Math.sqrt(w.r2);
         return w.y + reach > offset && w.y - reach < offset + height;
       });
+
+      // Warm glow pooled in the deepest basins.
+      for (const w of local) {
+        if (w.a > -0.95) continue;
+        const r = Math.sqrt(1 / (2 * w.inv)) * 1.3;
+        const g = ctx.createRadialGradient(w.x, w.y - offset, 0, w.x, w.y - offset, r);
+        g.addColorStop(0, rgba(goldLight, dark ? 0.1 : 0.42));
+        g.addColorStop(0.5, rgba(gold, dark ? 0.04 : 0.1));
+        g.addColorStop(1, rgba(gold, 0));
+        ctx.fillStyle = g;
+        ctx.fillRect(w.x - r, w.y - offset - r, r * 2, r * 2);
+      }
+
+      // Sample the visible slice of the surface and trace the contours.
+      const cols = Math.ceil(width / STEP) + 2;
+      const rows = Math.ceil(height / STEP) + 2;
       const vals = new Float32Array(cols * rows);
       for (let j = 0; j < rows; j++) {
         for (let i = 0; i < cols; i++) vals[j * cols + i] = field(local, i * STEP, j * STEP + offset);
       }
-
       const { lo, hi } = world;
       const span = hi - lo || 1;
-      const base = dark ? 0.1 : 0.09;
-      ctx.lineWidth = 1;
+      const line: RGB = dark ? gold : goldDeep;
+      const base = dark ? 0.11 : 0.13;
       for (let k = 0; k < LEVELS; k++) {
         const level = lo + ((k + 0.6) * span) / LEVELS;
         ctx.beginPath();
         traceLevel(ctx, vals, cols, rows, level);
-        // The two deepest levels mark the minima in the accent colour.
-        ctx.strokeStyle = k < 2 ? rgba(accent, dark ? 0.3 : 0.24) : rgba(ink, k % 5 === 0 ? base * 1.8 : base);
+        // Index contours (every 5th) are heavier; the deepest levels glow brighter.
+        ctx.lineWidth = k % 5 === 0 ? 1.25 : 0.9;
+        ctx.strokeStyle = k < 3 ? rgba(gold, dark ? 0.42 : 0.5) : rgba(line, k % 5 === 0 ? base * 1.9 : base);
         ctx.stroke();
       }
 
-      // Quiet the contours behind the reading column.
-      ctx.globalCompositeOperation = "destination-out";
-      const margin = (width - CONTENT) / 2;
-      if (margin > 40) {
-        const g = ctx.createLinearGradient(0, 0, width, 0);
-        const edge = Math.max(0, margin - 40) / width;
-        const inner = Math.min(0.5, (margin + 90) / width);
-        g.addColorStop(0, "rgba(0,0,0,0)");
-        g.addColorStop(edge, "rgba(0,0,0,0)");
-        g.addColorStop(inner, "rgba(0,0,0,0.72)");
-        g.addColorStop(1 - inner, "rgba(0,0,0,0.72)");
-        g.addColorStop(1 - edge, "rgba(0,0,0,0)");
-        g.addColorStop(1, "rgba(0,0,0,0)");
-        ctx.fillStyle = g;
-      } else {
-        ctx.fillStyle = "rgba(0,0,0,0.5)";
-      }
-      ctx.fillRect(0, 0, width, height);
-      ctx.globalCompositeOperation = "source-over";
+      quietCenter(ctx, width, height, 0.66);
 
       // Optimizer runs.
       let animating = false;
@@ -316,21 +379,33 @@ export function LossLandscape() {
         const count = Math.max(1, Math.floor((run.pts.length / 2) * eased));
         const pts = run.pts;
 
+        ctx.save();
+        ctx.shadowColor = rgba(goldLight, 0.9);
+        ctx.shadowBlur = 6;
         ctx.setLineDash([3, 4]);
-        ctx.strokeStyle = rgba(accent, 0.55);
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = rgba(dark ? gold : goldDeep, 0.7);
+        ctx.lineWidth = 1.3;
         ctx.beginPath();
         ctx.moveTo(pts[0], pts[1] - offset);
         for (let i = 1; i < count; i++) ctx.lineTo(pts[i * 2], pts[i * 2 + 1] - offset);
         ctx.stroke();
         ctx.setLineDash([]);
-
-        ctx.fillStyle = rgba(accent, 0.6);
+        ctx.fillStyle = rgba(gold, 0.85);
         for (let i = 6; i < count; i += 8) {
           ctx.beginPath();
-          ctx.arc(pts[i * 2], pts[i * 2 + 1] - offset, 1.6, 0, Math.PI * 2);
+          ctx.arc(pts[i * 2], pts[i * 2 + 1] - offset, 1.7, 0, Math.PI * 2);
           ctx.fill();
         }
+        // Bright head while the run is still descending.
+        if (progress < 1) {
+          const hx = pts[(count - 1) * 2];
+          const hy = pts[(count - 1) * 2 + 1] - offset;
+          ctx.shadowBlur = 14;
+          ctx.fillStyle = rgba(goldLight, 1);
+          star(ctx, hx, hy, 6);
+          ctx.fill();
+        }
+        ctx.restore();
 
         // theta_0: hollow start marker.
         ctx.strokeStyle = rgba(ink, 0.45);
@@ -338,35 +413,87 @@ export function LossLandscape() {
         ctx.beginPath();
         ctx.arc(pts[0], pts[1] - offset, 3.5, 0, Math.PI * 2);
         ctx.stroke();
-        ctx.fillStyle = rgba(ink, 0.45);
+        ctx.fillStyle = rgba(ink, 0.5);
         ctx.fillText("θ₀", pts[0] > width - 40 ? pts[0] - 20 : pts[0] + 7, pts[1] - offset - 6);
 
         if (progress >= 1) {
           const ex = pts[pts.length - 2];
           const ey = pts[pts.length - 1] - offset;
-          ctx.fillStyle = rgba(accent, 0.85);
-          ctx.beginPath();
-          ctx.arc(ex, ey, 3.2, 0, Math.PI * 2);
+          ctx.save();
+          ctx.shadowColor = rgba(goldLight, 1);
+          ctx.shadowBlur = 12;
+          ctx.fillStyle = rgba(gold, 0.95);
+          star(ctx, ex, ey, 7);
           ctx.fill();
-          ctx.strokeStyle = rgba(accent, 0.28);
+          ctx.restore();
+          ctx.strokeStyle = rgba(gold, 0.35);
+          ctx.lineWidth = 1;
           ctx.beginPath();
-          ctx.arc(ex, ey, 8, 0, Math.PI * 2);
+          ctx.arc(ex, ey, 11, 0, Math.PI * 2);
           ctx.stroke();
-          ctx.fillStyle = rgba(ink, 0.5);
-          ctx.fillText("θ*", ex > width - 40 ? ex - 24 : ex + 11, ey + 3.5);
+          ctx.fillStyle = rgba(ink, 0.55);
+          ctx.fillText("θ*", ex > width - 40 ? ex - 26 : ex + 14, ey + 3.5);
         }
       }
 
       if (animating) frame = requestAnimationFrame(draw);
     };
 
+    /** Sparkle layer: glints at minima + gold dust. */
+    const drawSparks = (now: number) => {
+      const t = reduced ? 0 : now / 1000;
+      const offset = window.scrollY * PARALLAX;
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sctx.clearRect(0, 0, width, height);
+
+      for (const d of world.dust) {
+        const y = d.y - offset;
+        if (y < -4 || y > height + 4) continue;
+        const tw = reduced ? 0.6 : 0.5 + 0.5 * Math.sin(t * d.speed + d.phase);
+        sctx.fillStyle = rgba(tw > 0.85 ? goldLight : gold, (dark ? 0.6 : 0.8) * tw);
+        sctx.beginPath();
+        sctx.arc(d.x, y, d.r * (0.7 + 0.5 * tw), 0, Math.PI * 2);
+        sctx.fill();
+      }
+
+      sctx.shadowColor = rgba(goldLight, 1);
+      sctx.shadowBlur = 10;
+      for (const g of world.glints) {
+        const y = g.y - offset;
+        if (y < -20 || y > height + 20) continue;
+        const wave = reduced ? 0.8 : Math.max(0, Math.sin(t * g.speed + g.phase));
+        const a = Math.pow(wave, 2.2);
+        if (a < 0.03) continue;
+        sctx.fillStyle = rgba(dark ? goldLight : gold, 0.95 * a);
+        star(sctx, g.x, y, g.size * (0.55 + 0.45 * a));
+        sctx.fill();
+      }
+      sctx.shadowBlur = 0;
+
+      quietCenter(sctx, width, height, 0.5);
+    };
+
+    const sparkLoop = (now: number) => {
+      sparkFrame = requestAnimationFrame(sparkLoop);
+      if (document.hidden || now - lastSpark < 33) return;
+      lastSpark = now;
+      drawSparks(now);
+    };
+
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(draw);
+      // Under reduced motion the sparkle layer only redraws when the view moves.
+      if (reduced && !sparkFrame)
+        sparkFrame = requestAnimationFrame((now) => {
+          sparkFrame = 0;
+          drawSparks(now);
+        });
     };
 
     readTheme();
     rebuild();
     schedule();
+    if (!reduced) sparkFrame = requestAnimationFrame(sparkLoop);
 
     const onResize = () => {
       rebuild();
@@ -387,6 +514,7 @@ export function LossLandscape() {
     window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(sparkFrame);
       heightWatch.disconnect();
       themeWatch.disconnect();
       window.removeEventListener("scroll", schedule);
@@ -394,5 +522,11 @@ export function LossLandscape() {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10" />;
+  return (
+    <>
+      <div aria-hidden className="gold-aura" />
+      <canvas ref={ref} aria-hidden className="pointer-events-none fixed inset-0 -z-10" />
+      <canvas ref={sparkRef} aria-hidden className="pointer-events-none fixed inset-0 -z-10" />
+    </>
+  );
 }

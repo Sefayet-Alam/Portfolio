@@ -22,15 +22,22 @@ Design intent: a recruiter should get the picture in 10–20 seconds. Keep the m
 site professional, minimal and fast: show impact (ranks, metrics, statuses) instead of
 long prose. Keep the playful, innovative parts confined to `/fun`.
 
-Design system ("Paper & Red", Dec 2026; inspired by aahil-khan.xyz for `/` and
-akshayabraham.vercel.app for `/fun`): warm paper background with a canvas
-loss-landscape contour map and gradient-descent runs (`LossLandscape`), Geist + Geist Mono, 2px ink borders with hard offset shadows
-(`.hard-card`, `.hard-btn`, `.hard-btn-accent`, `.kicker` in `globals.css`), and a
-single signal-red accent used sparingly. Light theme is the default; dark ("ink")
-is available via the toggle. Tokens live at the top of `globals.css` (`--paper`,
-`--paper-2`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--accent-ink`,
-`--grid`, `--grid-glow`); older token names (`surface`, `raised`, `rule`, `signal`)
-are kept as aliases. No meta labels like "SECTION 01", no emoji, no AI-generated
+Design system ("Ivory & Gold", Dec 2026; replaced "Paper & Red" at the owner's request —
+red/brutalist read as too common): white/ivory paper with a fixed warm gold aura
+(`.gold-aura`) and the canvas `LossLandscape` (gold contour lines, glowing basins,
+gradient-descent runs, twinkling glints at minima and fine gold dust). Geist + Geist Mono.
+Cards/buttons keep the old class names (`.hard-card`, `.hard-btn`, `.hard-btn-accent`,
+`.kicker` in `globals.css`) but are now hairline gold borders + soft warm shadows +
+a gold top sheen. Gold usage: `bg-accent`/`.bg-gold` (gradient) for fills with
+`--accent-ink` dark text on top; `text-gold` (`--accent-text`, AA on white) for small
+gold text — never `text-accent` for small text on white (fails contrast);
+`.text-gold-grad` (shimmer) only for large decorative text; `<Sparkles>`
+(`components/ui/Sparkles.tsx`, fixed positions, CSS twinkle) used sparingly (hero
+name, achievement highlights). Light theme is the default; dark ("noir", warm black
++ gold) via the toggle. Tokens live at the top of `globals.css` (`--paper`,
+`--paper-2`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--accent-text`,
+`--accent-ink`, `--gold-1..3`, `--gold-grad`); older token names (`surface`, `raised`,
+`rule`, `signal`) are kept as aliases. No meta labels like "SECTION 01", no emoji, no AI-generated
 images.
 
 ## Commands
@@ -69,10 +76,12 @@ src/
       admin/route.ts    POST — reseed kb_chunks from portfolio.seed.json (token-gated in prod)
       media/route.ts    POST — Higgsfield image/video generation (UNCOMMITTED, unguarded)
   components/
-    background/         LossLandscape (fixed canvas: contour lines of a seeded, non-repeating
-                        loss surface with scroll parallax, faded behind the reading column;
-                        gradient-descent runs θ₀ → θ* trace in the margins when first
-                        seen; no idle loop; drawn complete under reduced motion).
+    background/         LossLandscape (gold aura div + two fixed canvases: contour lines of a
+                        seeded, non-repeating loss surface with scroll parallax, faded behind
+                        the reading column, gradient-descent runs θ₀ → θ* traced in the
+                        margins when first seen; plus a sparkle canvas — glints at minima
+                        and gold dust — at ~30 fps, paused when hidden, static under
+                        reduced motion).
                         Rendered by the pages that want it, NOT the root layout
                         (rendering it in the layout caused a hydration mismatch on /fun).
     layout/             Header (active link from scroll position), Footer (#contact)
@@ -223,8 +232,8 @@ route importing it fails hard without env. Vercel env changes need a redeploy.
   `providers.tsx`, and everything under `os/`.
 - Named exports for components (`export function Hero`); default exports only where
   Next requires them (pages).
-- SefOS looks like a general macOS desktop, not the site's Paper & Red style: no
-  hard borders/shadows and no red. The root has class `.sefos`, which re-points
+- SefOS looks like a general macOS desktop, not the site's Ivory & Gold style: no
+  gold borders/sheens or sparkles. The root has class `.sefos`, which re-points
   the site tokens (white surfaces, hairline borders, soft shadows, system blue
   `#0a84ff` accent, system font) plus `--os-*` vars (titlebar, sidebar, menu,
   popover, hover), with `.dark .sefos` overrides. Use `.os-btn` / `.os-btn-primary`

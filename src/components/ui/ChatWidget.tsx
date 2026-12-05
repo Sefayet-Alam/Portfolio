@@ -90,7 +90,7 @@ export function ChatWidget() {
           type="button"
           aria-label="Open AI chat"
           onClick={() => setOpen(true)}
-          className="inline-flex h-14 w-14 items-center justify-center rounded-full border-2 border-line bg-accent text-accent-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--line)]"
+          className="inline-flex h-14 w-14 items-center justify-center rounded-full border border-line bg-gold text-accent-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-lift)]"
         >
           <MessageCircle className="h-6 w-6" />
         </button>
@@ -98,7 +98,7 @@ export function ChatWidget() {
 
       {/* Panel */}
       {open && (
-        <div className="w-[calc(100vw-40px)] max-w-[390px] overflow-hidden rounded-[20px] border-2 border-line bg-card shadow-[var(--shadow-hard)]">
+        <div className="w-[calc(100vw-40px)] max-w-[390px] overflow-hidden rounded-[20px] border border-line bg-card shadow-[var(--shadow-hard)]">
           {/* Header */}
           <div className="flex items-center justify-between border-b-2 border-line bg-paper-2 px-4 py-3">
             <div className="min-w-0">
@@ -114,7 +114,7 @@ export function ChatWidget() {
               type="button"
               aria-label="Close"
               onClick={() => setOpen(false)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-line bg-card text-ink transition-colors duration-200 hover:bg-accent hover:text-accent-ink"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-ink transition-colors duration-200 hover:bg-accent hover:text-accent-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -171,12 +171,12 @@ export function ChatWidget() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about skills, projects, salary…"
-              className="h-11 flex-1 rounded-full border-2 border-line bg-paper px-4 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
+              className="h-11 flex-1 rounded-full border border-line bg-paper px-4 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-line bg-accent text-accent-ink transition-[transform,opacity] duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-accent text-accent-ink transition-[transform,opacity] duration-200 hover:scale-105 disabled:opacity-40 disabled:hover:scale-100"
             >
               <Send className="h-4 w-4" />
             </button>

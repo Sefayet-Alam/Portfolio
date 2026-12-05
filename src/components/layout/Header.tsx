@@ -77,7 +77,7 @@ export function Header({ resumeHref }: HeaderProps) {
           href="#about"
           onClick={go("about")}
           aria-label="Sefayet Alam, back to top"
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border-2 border-line bg-accent text-sm font-extrabold tracking-tight text-accent-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--line)]"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line bg-gold text-sm font-extrabold tracking-tight text-accent-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-lift)]"
         >
           SA
         </a>
@@ -112,7 +112,7 @@ export function Header({ resumeHref }: HeaderProps) {
             href="/fun"
             aria-label="Open the desktop version"
             title="Desktop version"
-            className="hidden h-11 w-11 place-items-center rounded-full border-2 border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[1px_1px_0_var(--line)] lg:grid"
+            className="hidden h-11 w-11 place-items-center rounded-full border border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-lift)] lg:grid"
           >
             <Monitor size={17} />
           </Link>
@@ -131,7 +131,7 @@ export function Header({ resumeHref }: HeaderProps) {
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
-            className="grid h-11 w-11 place-items-center rounded-full border-2 border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] xl:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] xl:hidden"
           >
             {open ? <X size={18} /> : <Menu size={18} />}
           </button>
