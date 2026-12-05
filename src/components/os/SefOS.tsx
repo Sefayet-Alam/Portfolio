@@ -11,6 +11,7 @@ import { BootScreen } from "./BootScreen";
 import { Desktop } from "./Desktop";
 import { Dock } from "./Dock";
 import { MenuBar } from "./MenuBar";
+import { Spotlight } from "./Spotlight";
 import { LAUNCHERS, OSProvider, useOS } from "./OSContext";
 import { Window } from "./Window";
 import { AppTile, FolderIcon } from "./icons";
@@ -64,11 +65,12 @@ function DesktopShell() {
       ))}
       <MenuBar />
       <Dock />
+      <Spotlight />
     </>
   );
 }
 
-const SPRINGBOARD = ["projects", "experience", "research", "gallery", "about", "resume", "terminal", "settings"];
+const SPRINGBOARD = ["projects", "experience", "achievements", "research", "gallery", "about", "resume", "terminal", "settings"];
 const MOBILE_DOCK = ["finder", "photos", "safari"];
 
 function MobileIcon({ id, onOpen, light }: { id: string; onOpen: (id: string) => void; light: boolean }) {

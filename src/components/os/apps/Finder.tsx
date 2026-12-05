@@ -11,6 +11,7 @@ const FAVOURITES = [
   { label: "Home", path: "" },
   { label: "Projects", path: "/Projects" },
   { label: "Experience", path: "/Experience" },
+  { label: "Achievements", path: "/Achievements" },
   { label: "Research", path: "/Research" },
   { label: "Gallery", path: "/Gallery" },
   { label: "Documents", path: "/Documents" },

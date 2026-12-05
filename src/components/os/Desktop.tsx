@@ -11,10 +11,15 @@ const POS_KEY = "sefos:icons";
 const CELL_W = 96;
 const CELL_H = 104;
 
-function defaultPositions(width: number): Pos {
-  // Column on the right edge, like a fresh desktop.
-  const x = Math.max(16, width - CELL_W - 24);
-  return Object.fromEntries(os.desktop.map((id, i) => [id, { x, y: MENU_H + 18 + i * CELL_H }]));
+function defaultPositions(width: number, height: number): Pos {
+  // Columns from the right edge, like a fresh desktop; wrap before the dock.
+  const rows = Math.max(1, Math.floor((height - MENU_H - 18 - 110) / CELL_H));
+  return Object.fromEntries(
+    os.desktop.map((id, i) => [
+      id,
+      { x: Math.max(16, width - CELL_W - 24 - Math.floor(i / rows) * CELL_W), y: MENU_H + 18 + (i % rows) * CELL_H },
+    ]),
+  );
 }
 
 function DesktopGlyph({ id }: { id: string }) {
@@ -33,7 +38,7 @@ export function Desktop() {
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const fallback = defaultPositions(window.innerWidth);
+    const fallback = defaultPositions(window.innerWidth, window.innerHeight);
     let saved: Pos = {};
     try {
       saved = JSON.parse(localStorage.getItem(POS_KEY) ?? "{}");

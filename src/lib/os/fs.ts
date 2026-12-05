@@ -1,12 +1,17 @@
 import world from "@/content/fun.world.json";
 import {
+  awards,
   certifications,
+  cpProfiles,
+  ordinal,
   profile,
+  topPercent,
   projects,
   publications,
   splitOrg,
   studies,
   work,
+  type Award,
   type Entry,
   type Project,
   type Publication,
@@ -105,6 +110,49 @@ function projectFiles(project: Project, path: string): FsNode[] {
   return nodes;
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** One document per contest result, newest first, plus the judge ratings. */
+function achievementFiles(path: string): FsNode[] {
+  const results = awards
+    .filter((award) => award.contest)
+    .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || (b.month ?? 0) - (a.month ?? 0));
+  const rank = (a: Award) => (typeof a.rank === "number" ? ordinal(a.rank) : (a.rank ?? ""));
+  const files = results.map((a) => {
+    const when = a.month ? `${MONTHS[a.month - 1]} ${a.year}` : String(a.year ?? "");
+    const field = a.field ? `${a.field.toLocaleString("en-US")}${a.fieldExact ? "" : "+"} ${a.team === "Individual" ? "coders" : "teams"}` : "";
+    const top = topPercent(a.rank, a.field);
+    const facts = [
+      `Rank: ${rank(a)}${field ? ` of ${field}` : ""}${top ? ` (${top})` : ""}`,
+      `Team: ${a.team ?? "—"}`,
+      `Category: ${a.category ?? "—"}`,
+      `Date: ${when}`,
+    ];
+    const doc: DocPayload = {
+      heading: `${a.contest} ${a.year ?? ""} — ${rank(a)}`.trim(),
+      subheading: [field ? `${rank(a)} of ${field}` : "", a.team && a.team !== "Individual" ? `Team ${a.team}` : "Individual"].filter(Boolean).join(" · "),
+      meta: [when, a.category, top].filter(Boolean).join(" · "),
+      logo: a.logo || undefined,
+      bullets: [...facts, ...(a.bullets ?? [])],
+      links: (a.links ?? []).filter((l) => l.url).map((l) => ({ label: "Standings / certificate", url: l.url! })),
+    };
+    return file(path, `${a.year ?? "----"}-${slug(a.contest ?? a.title)}.md`, "doc", {
+      doc,
+      text: [doc.heading, doc.subheading ?? "", doc.meta ?? "", "", ...doc.bullets!.map((b) => `- ${b}`)].join("\n"),
+    });
+  });
+  const ratings: DocPayload = {
+    heading: "Competitive programming ratings",
+    subheading: "Online judges",
+    bullets: cpProfiles.map((cp) => `${cp.judge}: ${cp.value} (${cp.label}) · @${cp.handle}`),
+    links: cpProfiles.map((cp) => ({ label: cp.judge, url: cp.url })),
+  };
+  return [
+    file(path, "Ratings.md", "doc", { doc: ratings, text: [ratings.heading, "", ...ratings.bullets!.map((b) => `- ${b}`)].join("\n") }),
+    ...files,
+  ];
+}
+
 function paperDoc(paper: Publication): DocPayload {
   return {
     heading: paper.title,
@@ -197,6 +245,7 @@ function buildTree(): FsNode {
           });
         }),
       ),
+      dir("", "Achievements", (path) => achievementFiles(path)),
       dir("", "Research", (path) =>
         publications.map((paper) =>
           file(path, `${slug(paper.title.split(":")[0]).slice(0, 40)}.paper`, "paper", {

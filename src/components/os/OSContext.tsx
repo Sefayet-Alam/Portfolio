@@ -24,6 +24,7 @@ export const LAUNCHERS: Record<string, { label: string; app: AppId; props?: WinP
   finder: { label: "Finder", app: "finder", props: { path: "" } },
   projects: { label: "Projects", app: "finder", props: { path: "/Projects" }, folder: true },
   experience: { label: "Experience", app: "finder", props: { path: "/Experience" }, folder: true },
+  achievements: { label: "Achievements", app: "finder", props: { path: "/Achievements" }, folder: true },
   research: { label: "Research", app: "finder", props: { path: "/Research" }, folder: true },
   gallery: { label: "Gallery", app: "photos", props: { album: "recent" }, folder: true },
   photos: { label: "Photos", app: "photos", props: { album: "recent" } },

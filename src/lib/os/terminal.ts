@@ -1,5 +1,5 @@
 import os from "@/content/os.json";
-import { profile, projects, publications, work } from "@/lib/content";
+import { awards, ordinal, profile, projects, publications, work } from "@/lib/content";
 import { displayPath, joinPath, resolvePath, type FsNode } from "./fs";
 
 /*
@@ -35,6 +35,7 @@ const HELP: [usage: string, desc: string][] = [
   ["projects", "list projects"],
   ["experience", "list roles"],
   ["research", "list papers"],
+  ["achievements", "list contest results"],
   ["wallpaper list", "show wallpapers"],
   ["wallpaper next|<id>", "change wallpaper"],
   ["theme light|dark", "switch theme"],
@@ -53,6 +54,7 @@ const APP_ALIASES: Record<string, string> = {
   projects: "projects",
   experience: "experience",
   research: "research",
+  achievements: "achievements",
   gallery: "gallery",
   photos: "photos",
   terminal: "terminal",
@@ -148,6 +150,13 @@ export function run(line: string, ctx: ShellCtx): Line[] {
       return work.map((w) => out(`- ${w.title} · ${w.org} · ${w.date}`));
     case "research":
       return publications.map((p) => out(`- [${p.status}] ${p.title}`));
+    case "achievements":
+      return awards
+        .filter((a) => a.contest)
+        .sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || (b.month ?? 0) - (a.month ?? 0))
+        .map((a) =>
+          out(`- ${a.year}  ${(typeof a.rank === "number" ? ordinal(a.rank) : (a.rank ?? "")).padEnd(7)} ${a.contest}${a.field ? ` (of ${a.field}${a.fieldExact ? "" : "+"})` : ""}`),
+        );
     case "wallpaper": {
       const ids = os.wallpapers.map((w) => w.id);
       if (!arg || arg === "list") {
