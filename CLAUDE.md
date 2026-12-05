@@ -159,8 +159,11 @@ paper, BanglaCyberBench, is in preparation. It is currently hidden with `"hidden
 **ViT-B/32** (not ViT-L/14).
 
 Achievements (`highlights.achievements`) entries carry `contest`, `year`, `rank`
-(number or "Top 20"), `field`, `team`, `category`, `featured`; the percentile is
-computed from rank/field (`topPercent` in `content.ts`). Judge ratings live in
+(number or "Top 20"), `field`, `team`, `category`, `featured`, and optional `month`
+(1-12, only when verified; shown as "Dec 2025") and `fieldExact` (no "+" after the
+field size); the percentile is computed from rank/field (`topPercent` in `content.ts`).
+The full standings table (`StandingsTable.tsx`, client) has Year / Category / Format
+filter chips with live counts; chips that would return nothing are disabled. Judge ratings live in
 `highlights.cpProfiles`. Certificates (`certifications[]`) need an `image` in
 `public/certs/` to show a picture.
 
@@ -237,7 +240,7 @@ route importing it fails hard without env. Vercel env changes need a redeploy.
 ## Conventions
 
 - Server-first: components are RSC unless they need state/effects/browser APIs.
-  `"use client"` is on the chat widget, ThemeToggle, Header, ResearchField, Certificates, the
+  `"use client"` is on the chat widget, ThemeToggle, Header, ResearchField, Certificates, StandingsTable, the
   motion primitives, Experience/Research (scroll-linked), VideoFacade,
   `providers.tsx`, and everything under `os/`.
 - Named exports for components (`export function Hero`); default exports only where

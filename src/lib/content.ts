@@ -34,8 +34,12 @@ export type Publication = Entry & {
 export type Award = Entry & {
   contest?: string;
   year?: number;
+  /** 1-12, optional; shown as "Apr 2024" in the standings table. */
+  month?: number;
   rank?: number | string;
   field?: number;
+  /** true when `field` is an exact count (no "+" suffix). */
+  fieldExact?: boolean;
   team?: string;
   category?: string;
   featured?: boolean;

@@ -89,10 +89,52 @@
         "featured": true
       },
       {
+        "logo": "",
+        "title": "CUET IUPC 2025 — 38th",
+        "org": "130+ teams • Team: Insoluble_Heralds",
+        "date": "Dec 2025",
+        "bullets": [
+          "Placed 38th of 130+ teams at the CUET IUPC"
+        ],
+        "links": [
+          {
+            "url": "https://toph.co/c/cuet-iupc-2025/standings"
+          }
+        ],
+        "contest": "CUET IUPC",
+        "year": 2025,
+        "month": 12,
+        "rank": 38,
+        "field": 130,
+        "team": "Insoluble_Heralds",
+        "category": "National IUPC"
+      },
+      {
+        "logo": "",
+        "title": "KUET IUPC 2025 — 29th",
+        "org": "160 teams • Team: RUET_Bitmasks_of_Phantasm",
+        "date": "2025",
+        "bullets": [
+          "Placed 29th of 160 teams at the KUET onsite IUPC"
+        ],
+        "links": [
+          {
+            "url": "https://bapsoj.org/contests/miaki-presents-kuet-iupc-onsite-2025/standings"
+          }
+        ],
+        "contest": "KUET IUPC",
+        "year": 2025,
+        "rank": 29,
+        "field": 160,
+        "team": "RUET_Bitmasks_of_Phantasm",
+        "category": "National IUPC",
+        "fieldExact": true
+      },
+      {
         "logo": "/logos/iut.png",
         "title": "IUT IUPC 2024 — 20th",
         "org": "100+ teams • Team: RUET_Onirban",
-        "date": "2024",
+        "date": "Apr 2024",
         "bullets": [
           "Top 20 finish"
         ],
@@ -106,7 +148,8 @@
         "rank": 20,
         "field": 100,
         "team": "RUET_Onirban",
-        "category": "National IUPC"
+        "category": "National IUPC",
+        "month": 4
       },
       {
         "logo": "/logos/buet.png",
@@ -297,7 +340,7 @@
       {
         "logo": "/logos/ruet.png",
         "title": "Codespark 2022 — 1st Runner-up",
-        "org": "Intra RUET fresher team contest • 100+ teams",
+        "org": "Intra RUET fresher team contest • 100+ teams • Team: NeverEndingHope",
         "date": "2022",
         "bullets": [
           "Runner-up finish"
@@ -306,21 +349,21 @@
         "contest": "Codespark (RUET freshers, team)",
         "year": 2022,
         "rank": 2,
-        "team": "RUET",
+        "team": "NeverEndingHope",
         "category": "Intra-university",
         "field": 100
       },
       {
         "logo": "/logos/ruet.png",
-        "title": "Codesmash 2021 — 2nd Runner-up",
+        "title": "Codesmash 2022 — 2nd Runner-up",
         "org": "Intra RUET fresher contest • 100+ teams",
-        "date": "2021",
+        "date": "2022",
         "bullets": [
           "Runner-up finish"
         ],
         "links": [],
         "contest": "Codesmash (RUET freshers, individual)",
-        "year": 2021,
+        "year": 2022,
         "rank": 3,
         "team": "Individual",
         "category": "Intra-university",
