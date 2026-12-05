@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowDown, Menu, Monitor, Sparkles, X } from "lucide-react";
+import { ArrowDown, Menu, Monitor, X } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { scrollToId } from "@/lib/motion/lenis";
 
@@ -112,27 +112,18 @@ export function Header({ resumeHref }: HeaderProps) {
             href="/fun"
             aria-label="Open the desktop version"
             title="Desktop version"
-            className="hidden h-11 w-11 place-items-center rounded-full border border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-lift)] 2xl:grid"
+            className="hidden h-11 w-11 place-items-center rounded-full border border-line bg-card text-ink shadow-[var(--shadow-hard-sm)] transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-accent hover:shadow-[var(--shadow-lift)] lg:grid"
           >
             <Monitor size={17} />
           </Link>
           <ThemeToggle />
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new Event("open-chat"))}
-            aria-label="Ask my AI assistant"
-            className="hard-btn hard-btn-accent px-3 sm:px-4"
-          >
-            <Sparkles size={16} />
-            <span className="hidden sm:inline">Ask AI</span>
-          </button>
           <a
             href={resumeHref}
             target="_blank"
             rel="noreferrer"
             className="hard-btn hidden sm:inline-flex"
           >
-            Résumé
+            Résumé PDF
             <ArrowDown size={16} />
           </a>
           <button

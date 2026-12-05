@@ -17,8 +17,9 @@ Three surfaces in one Next.js app:
    a working Terminal, a video player for project demos, and wallpaper switching.
    (It replaced the old canvas village in Dec 2026; the village is in git history.)
 3. **"Sef-AI-yet"** — a floating chat widget backed by RAG over a MongoDB knowledge base.
-   Launcher is a gold "Ask my AI" pill with a pulsing ring; the header "Ask AI" button
-   opens it via `window.dispatchEvent(new Event("open-chat"))`.
+   Launcher is a gold "Ask my AI" pill with a pulsing ring (no header button: the
+   header keeps the SefOS link, theme toggle and résumé). Anything can open it with
+   `window.dispatchEvent(new Event("open-chat"))`.
 
 Design intent: a recruiter should get the picture in 10–20 seconds. Keep the main
 site professional, minimal and fast: show impact (ranks, metrics, statuses) instead of
