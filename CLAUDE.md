@@ -23,13 +23,13 @@ site professional, minimal and fast: show impact (ranks, metrics, statuses) inst
 long prose. Keep the playful, innovative parts confined to `/fun`.
 
 Design system ("Paper & Red", Dec 2026; inspired by aahil-khan.xyz for `/` and
-akshayabraham.vercel.app for `/fun`): warm paper background with a CSS dot
-grid plus a canvas git commit graph in the side margins (`CommitGraph`), Geist + Geist Mono, 2px ink borders with hard offset shadows
+akshayabraham.vercel.app for `/fun`): warm paper background with a canvas
+loss-landscape contour map and gradient-descent runs (`LossLandscape`), Geist + Geist Mono, 2px ink borders with hard offset shadows
 (`.hard-card`, `.hard-btn`, `.hard-btn-accent`, `.kicker` in `globals.css`), and a
 single signal-red accent used sparingly. Light theme is the default; dark ("ink")
 is available via the toggle. Tokens live at the top of `globals.css` (`--paper`,
 `--paper-2`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--accent-ink`,
-`--grid`, `--grid-glow`, `--grid-dot`); older token names (`surface`, `raised`, `rule`, `signal`)
+`--grid`, `--grid-glow`); older token names (`surface`, `raised`, `rule`, `signal`)
 are kept as aliases. No meta labels like "SECTION 01", no emoji, no AI-generated
 images.
 
@@ -61,7 +61,7 @@ There is no test suite. Verification = `npm run build` + `npm run lint` + clicki
 src/
   app/
     layout.tsx          fonts, ThemeProvider, SmoothScroll, ScrollRefresher, ChatWidgetGate
-    page.tsx            home — CommitGraph + Header + sections + Footer
+    page.tsx            home — LossLandscape + Header + sections + Footer
     fun/page.tsx        SefOS (no header, no chat widget, no Lenis)
     publication/page.tsx  full research notebook (all papers + figures)
     api/
@@ -69,9 +69,10 @@ src/
       admin/route.ts    POST — reseed kb_chunks from portfolio.seed.json (token-gated in prod)
       media/route.ts    POST — Higgsfield image/video generation (UNCOMMITTED, unguarded)
   components/
-    background/         CommitGraph (fixed canvas: a git-style commit graph in the page
-                        margins; commits above the reading line fill in, HEAD pulses;
-                        dot grid is CSS; no pulse under reduced motion).
+    background/         LossLandscape (fixed canvas: contour lines of a seeded, non-repeating
+                        loss surface with scroll parallax, faded behind the reading column;
+                        gradient-descent runs θ₀ → θ* trace in the margins when first
+                        seen; no idle loop; drawn complete under reduced motion).
                         Rendered by the pages that want it, NOT the root layout
                         (rendering it in the layout caused a hydration mismatch on /fun).
     layout/             Header (active link from scroll position), Footer (#contact)
@@ -217,7 +218,7 @@ route importing it fails hard without env. Vercel env changes need a redeploy.
 ## Conventions
 
 - Server-first: components are RSC unless they need state/effects/browser APIs.
-  `"use client"` is on the chat widget, ThemeToggle, Header, CommitGraph, Certificates, the
+  `"use client"` is on the chat widget, ThemeToggle, Header, LossLandscape, Certificates, the
   motion primitives, Experience/Research (scroll-linked), VideoFacade,
   `providers.tsx`, and everything under `os/`.
 - Named exports for components (`export function Hero`); default exports only where

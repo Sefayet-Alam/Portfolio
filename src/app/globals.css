@@ -21,7 +21,6 @@
   --accent-ink: #ffffff;
   --accent-soft: rgba(214, 40, 40, 0.1);
   --grid: rgba(20, 20, 20, 0.065);
-  --grid-dot: rgba(20, 20, 20, 0.14);
   --grid-glow: 214, 40, 40;
   --shadow-hard: 6px 6px 0 var(--line);
   --shadow-hard-sm: 3px 3px 0 var(--line);
@@ -61,7 +60,6 @@
   --accent-ink: #0f0f10;
   --accent-soft: rgba(255, 75, 62, 0.14);
   --grid: rgba(255, 255, 255, 0.05);
-  --grid-dot: rgba(255, 255, 255, 0.09);
   --grid-glow: 255, 75, 62;
 
   --raised-soft: rgba(27, 27, 30, 0.82);

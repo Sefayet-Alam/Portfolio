@@ -25,7 +25,7 @@ const LINES: React.ReactNode[] = [
   </>,
   <>
     {"  "}
-    <P>papers</P>: {"{ "}<P>accepted</P>: <S>ICCIT 2026</S>, <P>review</P>: <S>IEEE Access</S>{" }"},
+    <P>accepted</P>: <S>MAGE-SBF @ ICCIT 2026</S>,
   </>,
   <>
     {"  "}
