@@ -1,6 +1,12 @@
 import Image from "next/image";
 import { Reveal, ScaleIn, ScrubText } from "@/components/motion/primitives";
 import { profile } from "@/lib/content";
+import { Sparkles } from "@/components/ui/Sparkles";
+
+const ABOUT_SPARKLES = [
+  { top: "-20px", left: "96%", size: 13, delay: 0.6, duration: 3.8 },
+  { top: "calc(100% - 4px)", left: "84%", size: 9, delay: 2.2, duration: 4.4 },
+];
 
 /** Portrait in a hard-shadow frame, bio that sharpens as you scroll, stats. */
 export function About() {
@@ -37,10 +43,14 @@ export function About() {
             </p>
           </Reveal>
           {lead ? (
-            <ScrubText
-              text={lead}
-              className="mt-6 text-[clamp(1.2rem,1.9vw,1.5rem)] font-medium leading-[1.3] tracking-[-0.02em] text-ink"
-            />
+            <div className="relative mt-6">
+              <ScrubText
+                text={lead}
+                className="text-[clamp(1.2rem,1.9vw,1.5rem)] font-medium leading-[1.3] tracking-[-0.02em] text-ink"
+              />
+              {/* Two glints only: the lead is a paragraph, not a heading. */}
+              <Sparkles items={ABOUT_SPARKLES} />
+            </div>
           ) : null}
 
           <Reveal className="mt-8 space-y-5">

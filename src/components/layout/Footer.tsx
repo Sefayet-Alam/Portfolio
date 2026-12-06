@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/motion/primitives";
 import { profile } from "@/lib/content";
+import { headingSparkles, Sparkles } from "@/components/ui/Sparkles";
 
 const socials = [
   { label: "GitHub", href: profile.links.github },
@@ -21,9 +22,10 @@ export function Footer() {
           </p>
           <h2
             data-reveal
-            className="mt-5 text-[clamp(2rem,4.2vw,3.2rem)] font-black leading-[0.95] tracking-[-0.05em] text-ink"
+            className="relative mt-5 w-fit text-[clamp(2rem,4.2vw,3.2rem)] font-black leading-[0.95] tracking-[-0.05em] text-ink"
           >
             Let’s build something<span className="text-gold">.</span>
+            <Sparkles items={headingSparkles("Contact")} />
           </h2>
           <p data-reveal className="mt-6 max-w-xl text-lg leading-8 text-muted">
             Open to engineering and research conversations. Email is the fastest way to reach me.

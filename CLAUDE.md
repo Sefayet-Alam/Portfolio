@@ -43,7 +43,9 @@ a gold top sheen. Gold usage: `bg-accent`/`.bg-gold` (gradient) for fills with
 gold text — never `text-accent` for small text on white (fails contrast);
 `.text-gold-grad` (shimmer) only for large decorative text; `<Sparkles>`
 (`components/ui/Sparkles.tsx`, fixed positions, CSS twinkle) used sparingly (hero
-name, achievement highlights). Light theme is the default; dark ("noir", warm black
+name, achievement highlights, and three slow glints on every section heading via
+`headingSparkles(seed)` in SectionHead, the About lead and the Contact heading; the owner
+wants them on every section but professional, so do not add more). Light theme is the default; dark ("noir", warm black
 + gold) via the toggle. Tokens live at the top of `globals.css` (`--paper`,
 `--paper-2`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--accent-text`,
 `--accent-ink`, `--gold-1..3`, `--gold-grad`); older token names (`surface`, `raised`,
