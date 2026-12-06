@@ -14,7 +14,7 @@ export const APPS: Record<AppId, { name: string; size: { w: number; h: number };
   safari: { name: "Browser", size: { w: 1100, h: 700 }, singleton: true },
   settings: { name: "Settings", size: { w: 760, h: 520 }, singleton: true },
   resume: { name: "Résumé", size: { w: 760, h: 680 }, singleton: true },
-  about: { name: "About Sefayet", size: { w: 560, h: 460 }, singleton: true },
+  about: { name: "About Sefayet", size: { w: 560, h: 540 }, singleton: true },
   preview: { name: "Preview", size: { w: 680, h: 600 }, singleton: false },
   video: { name: "Player", size: { w: 860, h: 540 }, singleton: false },
 };

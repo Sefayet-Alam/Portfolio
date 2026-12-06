@@ -17,11 +17,12 @@
       "resume": "/resume.pdf"
     },
     "phone": "+8801919030974",
-    "statement": "Software engineer at **Frontier Semiconductor**, building **AI systems and research-backed software** that hold up outside the demo.",
+    "statement": "A **problem solver** who designs **intelligent systems** with **LLMs**, and researches **NLP and multimodal detection**: work that holds up outside the demo.",
     "about": [
-      "I write C++ and MFC desktop software at Frontier Semiconductor Bangladesh. So far that has meant a standalone data analyzer and a roughness-measurement probe added to the company’s main software.",
-      "On the research side, my paper MAGE-SBF, an offline and leakage-audited detector for images paired with misleading captions, was accepted at ICCIT 2026. My undergraduate thesis on sarcasm detection is under review at IEEE Access.",
-      "I studied CSE at RUET, where competitive programming took over most evenings: two ICPC Dhaka Regionals, Codeforces Expert, and time spent mentoring juniors at RAPL."
+      "I am a problem solver first. I design intelligent systems around LLMs, and my research is in NLP and multimodal detection, where a model has to be right for the right reasons, not only on the benchmark.",
+      "My paper MAGE-SBF, an offline, leakage-audited detector for images paired with misleading captions, was accepted at ICCIT 2026. My undergraduate thesis on cross-corpus Bengali sarcasm detection is under review at IEEE Access.",
+      "On the systems side I build LLM applications end to end: a multi-agent crop-planning system with LangGraph, LangChain tooling that turns chats into structured records, and the RAG assistant on this site. I have also worked as a contract LLM evaluator.",
+      "The problem-solving habit comes from competitive programming at RUET: two ICPC Dhaka Regionals, Codeforces Expert, 3,500+ problems solved, and mentoring juniors at RAPL. Today I am a software engineer at Frontier Semiconductor, writing C++ desktop software."
     ],
     "stats": [
       {

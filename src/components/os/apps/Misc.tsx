@@ -89,8 +89,9 @@ export function About() {
   const { launch } = useOS();
   return (
     <div className="flex h-full flex-col items-center overflow-auto px-6 py-7 text-center">
-      <span className="relative h-24 w-24 overflow-hidden rounded-full shadow-[0_4px_14px_rgba(0,0,0,.2)]">
-        <Image src={profile.portrait ?? "/images/portrait.jpg"} alt="Sefayet Alam" fill sizes="96px" className="object-cover object-top" />
+      {/* shrink-0: in a short window the flex column would otherwise squash the photo. */}
+      <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full shadow-[0_4px_14px_rgba(0,0,0,.2)]">
+        <Image src={profile.portrait ?? "/images/portrait.jpg"} alt="Sefayet Alam" fill sizes="96px" className="object-cover object-[50%_22%]" />
       </span>
       <h1 className="mt-4 text-2xl font-bold tracking-[-0.02em]">{profile.name}</h1>
       <p className="mt-1 text-[14px] text-muted">

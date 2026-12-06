@@ -26,11 +26,15 @@ const LINES: React.ReactNode[] = [
   </>,
   <>
     {"  "}
-    <P>role</P>: <S>Software Engineer</S>,
+    <P>solves</P>: <S>hard problems</S>,
   </>,
   <>
     {"  "}
-    <P>at</P>: <S>Frontier Semiconductor</S>,
+    <P>builds</P>: <S>intelligent systems</S>,
+  </>,
+  <>
+    {"  "}
+    <P>research</P>: [<S>LLMs</S>, <S>NLP</S>, <S>multimodal</S>],
   </>,
   <>
     {"  "}
