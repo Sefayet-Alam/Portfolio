@@ -77,7 +77,7 @@ export async function seedKbFromPortfolio() {
 
   // Experience (work + studies)
   const exp = p.experience || {};
-  (exp.work || []).forEach((e: any, i: number) => {
+  (exp.work || []).filter((e: any) => !e.hidden).forEach((e: any, i: number) => {
     chunks.push(
       chunk(
         `work_${i}_${e.title}`,

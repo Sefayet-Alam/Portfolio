@@ -162,7 +162,7 @@ Never present a submission as accepted/published until it is. MAGE-SBF is
 Cox's Bazar), confirmed by the owner in Nov 2026. Do not call it "published" or
 add an IEEE Xplore link until the proceedings are out. The IEEE Access manuscript
 is still under review (thesis: Bengali sarcasm cross-corpus transfer). The third
-paper, BanglaCyberBench, is in preparation. It is currently hidden with `"hidden": true`
+paper, BanglaCyberBench, is in preparation. It is currently hidden with `"hidden": true` (work entries in `experience.work` support the same flag; the SRBD internship is hidden that way)
 (filtered in `content.ts` and the KB seeder; remove the flag to show it again). MAGE-SBF's accepted version uses CLIP
 **ViT-B/32** (not ViT-L/14).
 

@@ -687,6 +687,7 @@
         ]
       },
       {
+        "hidden": true,
         "logo": "/logos/SRBD.png",
         "title": "Software Engineering Intern",
         "org": "Samsung R&D Institute Bangladesh (SRBD) · Dhaka",

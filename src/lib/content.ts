@@ -5,6 +5,8 @@ import portfolio from "@/content/portfolio.seed.json";
 export type LinkItem = { label?: string; url: string };
 
 export type Entry = {
+  /** true = kept in the JSON but not shown anywhere (site, SefOS, chat KB). */
+  hidden?: boolean;
   logo?: string;
   title: string;
   org: string;
@@ -83,7 +85,7 @@ export type Profile = typeof portfolio.profile & {
 const data = portfolio as any;
 
 export const profile = data.profile as Profile;
-export const work = data.experience.work as Entry[];
+export const work = (data.experience.work as Entry[]).filter((entry) => !entry.hidden);
 export const studies = data.experience.studies as Entry[];
 /** Entries with `"hidden": true` in the JSON are kept but not shown anywhere (site, SefOS, chat KB). */
 export const publications = (data.highlights.publications as Publication[]).filter((paper) => !paper.hidden);
